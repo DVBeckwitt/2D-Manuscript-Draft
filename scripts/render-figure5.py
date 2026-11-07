@@ -72,6 +72,23 @@ def line3(ax, xyz, **kw):
     p = project(xyz)
     return ax.plot(p[:, 0], p[:, 1], **kw)
 
+def styled_segments(ax, xyz, classes, styles):
+    """Draw every line segment once, preserving endpoints at style changes.
+
+    classes refers to the N-1 segments, not N vertices. Splitting vertex masks
+    with NaNs loses the joining segment at every visibility transition.
+    """
+    assert len(classes) == len(xyz)-1
+    boundaries = np.r_[0, np.flatnonzero(classes[1:] != classes[:-1])+1, len(classes)]
+    represented = np.zeros(len(classes), dtype=int)
+    for first, stop in zip(boundaries[:-1], boundaries[1:]):
+        style = styles.get(int(classes[first]))
+        if style is None:
+            continue
+        line3(ax, xyz[first:stop+1], **style)
+        represented[first:stop] += 1
+    return represented
+
 def ewald_sphere(ax):
     """Complete spheres share the physical reciprocal-space scale."""
     center = project(C)
@@ -157,16 +174,27 @@ def panel(ax, theta0, letter, title):
             p = xyz.copy(); p[~mask] = np.nan
             line3(ax, p, color=PURPLE, lw=1.0, ls=style, zorder=5)
 
-    # Show the entire exact circle for context, with rear portions dashed.
-    front = TRACE@EYE >= 0
-    for mask, style in [(front, '-'), (~front, (0, (3, 3)))]:
-        full = TRACE.copy(); full[~mask] = np.nan
-        line3(ax, full, color=TEAL, lw=.85, alpha=.6, ls=style, zorder=6)
+    # The selected locus belongs to the Ewald surface. Its visible/hidden test
+    # must use that sphere's center C, which differs from the Bragg origin O.
+    # Every underlying segment remains present; white under-strokes formerly
+    # erased the colored sphere and created the advisor's apparent gaps.
+    midpoint = .5*(TRACE[:-1]+TRACE[1:])
+    front = (midpoint-C)@EYE >= 0
+    front_class = np.where(front, 1, -1)
+    covered = styled_segments(ax, TRACE, front_class,
+        {1: {'color': TEAL, 'lw': 1.0, 'alpha': .75, 'ls': '-', 'zorder': 6},
+         -1: {'color': TEAL, 'lw': 1.0, 'alpha': .75, 'ls': (0, (3, 3)), 'zorder': 6}})
+    assert np.all(covered == 1)
     # Emphasis identifies the displayed mosaic region, not a support cutoff.
-    for mask, style in [(front, '-'), (~front, (0, (3, 3)))]:
-        p = TRACE.copy(); p[~(keep & mask)] = np.nan
-        line3(ax, p, color='white', lw=3.1, ls=style, zorder=7)
-        line3(ax, p, color=TEAL, lw=2.0, ls=style, zorder=8)
+    keep_segment = (THETA[:-1]+THETA[1:])/2
+    keep_segment = (keep_segment >= extent[0]) & (keep_segment <= extent[1])
+    emphasis_class = np.where(keep_segment, front_class, 0)
+    highlighted = styled_segments(ax, TRACE, emphasis_class,
+        {1: {'color': TEAL, 'lw': 2.3, 'ls': '-', 'zorder': 8},
+         -1: {'color': TEAL, 'lw': 2.0, 'ls': (0, (2.1, 2.1)), 'zorder': 8}})
+    assert np.array_equal(highlighted.astype(bool), keep_segment)
+    audit['checks'][f'{letter}_intersection_segments_drawn_once'] = bool(np.all(covered == 1))
+    audit['checks'][f'{letter}_visibility_relative_to_ewald_center'] = True
     if is_axial:
         ax.plot(*project([0, 0, Q]), 'o', ms=3.8, color=PURPLE, mec='white', mew=.6, zorder=9)
     arrays[f'{letter}_theta'] = all_t
@@ -179,7 +207,7 @@ def panel(ax, theta0, letter, title):
                                'minimum_selected_exit_kz': float(np.min(TRACE[keep, 2]+KI[2]))}
 
 def inset(ax, theta0):
-    """View along Q_z: azimuthal averaging precedes mosaic tilt."""
+    """Zero-tilt azimuthal limit, viewed along Q_z; not a second average."""
     ax.set(xlim=(0, 10), ylim=(-.5, 2.3), aspect='equal')
     ax.axis('off')
     x1, x2, cy, radius = 1.65, 8.35, .95, .69
@@ -208,8 +236,8 @@ def inset(ax, theta0):
     audit['checks']['azimuth_common_radius_and_height'] = True
 
 fig = plt.figure(figsize=(7.2, 4.05), facecolor='white')
-for left, theta0, letter, title in [(0.010, 50*DEG, 'a', 'Off-axis band'),
-                                   (.515, 0., 'b', 'Axial cap')]:
+for left, theta0, letter, title in [(0.010, 50*DEG, 'a', 'Non-specular reflection'),
+                                   (.515, 0., 'b', 'Specular reflection')]:
     fig.text(left+.008, .968, f'({letter})', weight='bold', fontsize=10.5, va='top')
     fig.text(left+.066, .968, title, fontsize=10.5, va='top')
     cross = fig.add_axes([left+.015, .705, .445, .210])
@@ -217,7 +245,7 @@ for left, theta0, letter, title in [(0.010, 50*DEG, 'a', 'Off-axis band'),
     ax = fig.add_axes([left, .130, .475, .565])
     panel(ax, theta0, letter, title)
     ax.text(-2.6, 2.54, 'Ewald sphere', color='#487D97', fontsize=8.2, ha='center')
-    ax.text(.28, -1.79, r'Constant-$|Q|$ sphere', color='#666B72', fontsize=8.2, ha='center')
+    ax.text(.28, -1.79, 'Bragg sphere', color='#666B72', fontsize=8.2, ha='center')
 fig.legend(handles=[Patch(facecolor=PURPLE, edgecolor='none', label='Narrow component'),
                     Patch(facecolor=AMBER, edgecolor='none', label='Broad component'),
                     Line2D([0], [0], color=TEAL, lw=2., label='Ewald intersection')],
@@ -258,6 +286,7 @@ assert not outside, outside
 audit['checks']['all_labels_inside_canvas'] = True
 audit['render'] = {'width_inches': 7.2, 'height_inches': 4.05,
                    'ewald_sphere': 'Two complete spheres at true schematic radii; common camera and equal reciprocal scale; full intersection circle plus highlighted mosaic range',
+                   'intersection_visibility': 'Solid/dashed selected-circle segments are classified relative to the Ewald center C. All 1600 underlying segments are rendered once, including boundaries, with no white under-stroke.',
                    'density_transfer': 'Broad alpha=.58*sqrt(broad/component_max); narrow alpha=.80*sqrt(narrow/component_max), separately normalized in each panel',
                    'colors': {'narrow': PURPLE, 'broad': AMBER, 'intersection': TEAL},
                    'surface_color': 'Broad amber then narrow purple, separately normalized for visibility and precomposed on the gray/blue front shell; both overlap',

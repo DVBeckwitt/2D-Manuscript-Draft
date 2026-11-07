@@ -1,61 +1,91 @@
+\Needspace{0.65\textheight}
 \subsection{Mosaicity}
 \label{sec:mosaicity}
-A two-dimensional powder is already random in in-plane azimuth. Mosaicity adds a distribution of crystallite tilts about the mean film normal. Its role is visible in the measured detector image in Fig.~\ref{fig:hk0_low_l_star}, where it explains features that are otherwise incompatible with a single incident vector and one perfectly aligned crystallite.
-
-Figure~\ref{fig:hk0_low_l_star} shows the $r=0$ region of a Bi$_2$Se$_3$ image collected at the nominal incident angle $\theta_i=5^\circ$. That incident condition places the Ewald intersection near the $003$ condition. Surprisingly, intensity is also visible near the $006$ location, at approximately twice the radial $2\theta$ coordinate of $003$. The $003$ feature is also strongly anisotropic: its long extension follows the radial $2\theta$ direction, whereas its transverse width follows the outgoing-ray azimuth $\phi_f$.
-
-For the $003$ peak, the transverse $\phi_f$ width constrains mosaicity. The radial extension is a separate observable whose interpretation must account for finite-stack scattering and instrumental broadening. The unexpected $006$ intensity motivates testing a broad component in the mosaic distribution. The strong low-angle feature is treated separately in Sec.~\ref{sec:reflectivity}.
-
+\begin{reviewchange}{M01}{PFM29-10,19-22 and author follow-up: introduce a Bragg point, its mosaic spread and the azimuthal band before the normalized direction density.}
+Mosaicity describes the spread of crystallite-normal tilts about the substrate normal $\hat{\mathbf n}_s$. Figure~\ref{fig:mosaic_construction} shows how a crystallite rotation changes its reciprocal-vector direction. The azimuthally symmetric measured scattering motivates equally probable tilt directions, together with the independent uniform basal orientation already described by $\beta$. Tilting a crystallite carries all its reciprocal vectors together, including the non-specular rings and $(00\ell)$ points.
+\end{reviewchange}
 
 \begin{figure}[H]
   \centering
-  \begin{minipage}{0.92\linewidth}
+  \reviewfigure{PFM26-01}{Use alpha-G for each vector's polar angle and Delta alpha-G for the illustrated finite change. The coplanar equality with normal tilt remains visible in the artwork.}{\includegraphics[width=\linewidth]{figures/mosaic/mosaic_normals_and_tilt_journal.pdf}}
+  \caption{\reviewtext{M03}{PFM29-10,20-21 and author follow-up: distinguish the finite illustrated change from the absolute Bragg-vector polar angle; omit the illustrative numerical angle values. The 2026-10-16 author revision explains the crystallite tilt and resulting arc, adds sample axes in (a), and labels the horizontal reciprocal coordinate G_R in (b).}{Mosaicity is a spread of crystallite-normal orientations. (a) Crystallites tilt by $\alpha$ from the substrate normal $\hat{\mathbf n}_s$ (black), with their tilted normals $\hat{\mathbf n}_c$ shown in teal. The axes show an $xz$ section, with $y$ into the page. (b) The same rotations change the angle $\alpha_G$ between $\mathbf G$ and $\hat{\mathbf n}_s$ while preserving $|\mathbf G|$. The teal arc illustrates the resulting spread of Bragg-vector directions, with darker shading indicating greater angular weight. \reviewtext{PFM26-01}{Distinguish the fixed reference direction from the variable Bragg-vector polar angle and restrict the equality with normal tilt to the illustrated coplanar rotation.}{Each vector's polar angle $\alpha_G$ is measured from the vertical $G_z$ axis. The tilted vectors have changes $-\Delta\alpha_G$ and $+\Delta\alpha_G$ relative to the black reference vector.}}}
+  \label{fig:mosaic_construction}
+\end{figure}
+
+\begin{reviewchange}{M04}{PFM29-19-21 and author explanation order: define the arc and azimuth before their probabilities, and collect the vector map at the end of Mosaicity.}
+The normal tilt $\alpha\in[0,\pi]$ is the angle between $\hat{\mathbf n}_c$ and $\hat{\mathbf n}_s$. Rotation through $\phi\in[0,2\pi)$ carries the tilted normal and its complete ring configuration about the sample $z$ axis. \reviewcontinuation{PFM26-01}{The Bragg-vector polar angle $\alpha_G$ varies with crystallite orientation and is measured from $\hat{\mathbf n}_s$. In Fig.~\ref{fig:mosaic_construction}, $\Delta\alpha_G$ denotes the magnitude of its illustrated change from the black reference vector.}
+\end{reviewchange}
+
+\begin{reviewchange}{M14}{PFM29-23 and author correction: show the already beta-averaged ring with a tilted crystallite, then carry the complete configuration through normal azimuth phi at fixed alpha.}
+\reviewtext{PFM21-07}{Retain beta for basal rotation and phi for normal azimuth, explaining the initially coincident rotation axes.}{The angles $\alpha$ and $\phi$ specify the crystallite normal, while $\beta$ rotates the lattice about that fixed normal. In the construction of Fig.~\ref{fig:bragg_components_rotation}, the $\beta$ axis lies along the substrate normal. Tilt carries the local $\beta$ axis with $\hat{\mathbf n}_c$, while the $\phi$ axis remains along $\hat{\mathbf n}_s$.} Figure~\ref{fig:mosaic_combo}(a) shows how tilt carries the crystallite, its already $\beta$-averaged ring and its $(00\ell)$ point together. At fixed $\alpha$, changing $\phi$ rotates this whole configuration about sample $z$ [Fig.~\ref{fig:mosaic_combo}(b)]. Upper and lower views show the crystallites and their reciprocal-space geometry. Averaging these configurations with the normal probabilities preserves the total reflection weight and produces the bands and caps in (c).
+\end{reviewchange}
+
+\begin{figure}[H]
+  \centering
+  \captionsetup{font={footnotesize,stretch=1.0}}
+  \reviewfigure{PFM26-03-Fig}{Name A_hkl in the Figure 7(c) title and caption, directly connecting the displayed bands and caps to the normalized direction average. All geometry and density arrays are preserved.}{\includegraphics[width=\linewidth]{figures/mosaic/mosaic_antipodal_construction.pdf}}
+  \caption{\reviewtext{M16}{Author correction of 2026-10-15: explain the already formed rings and the common phi rotation of crystallite, normal and ring at fixed alpha. The 2026-10-16 author revision follows three groups: (a) alpha tilt, (b) phi rotation of the complete configuration, (c) normalized bands and caps. Beta is already included in each ring; the final average is over alpha and phi.}{Mosaic averaging redistributes the gold $(hk\ell)$ rings already formed by normalized in-plane $\beta$ averaging about the crystallite normal $\hat{\mathbf n}_c$. (a) Tilt through $\alpha$ away from the substrate normal $\hat{\mathbf n}_s$ carries the crystallite, ring and teal $(00\ell)$ point together. (b) Uniform azimuthal rotation $\phi$ about sample $z\parallel\hat{\mathbf n}_s$, at fixed $\alpha$, makes the $(hk\ell)$ rings overlap while the $(00\ell)$ points trace a ring. Upper and lower views in (a,b) show crystallites and their reciprocal-space distributions. \reviewcontinuation{PFM26-03-Fig}{(c) Averaging continuously over $\alpha$ and $\phi$ with the normal probabilities gives each reflection's direction density $A_{hk\ell}(\alpha_G)$, forming $(hk\ell)$ bands and $(00\ell)$ caps. The two reflections lie on distinct Bragg spheres. Darker shading indicates higher probability per solid angle. Each full-sphere density integrates to one before Ewald selection.}}}
+  \label{fig:mosaic_combo}
+\end{figure}
+
+\begin{reviewchange}{M05}{PFM29-11-14 and meeting 00:30-00:33: separate transverse arcing, radial broadening, and unexpected (006) intensity.}
+Figure~\ref{fig:hk0_low_l_star} shows three distinct features in the Bi$_2$Se$_3$ detector image at incidence $\theta_i=5^\circ$. These are transverse arcing near the $(003)$ peak, a streak along the radial $2\theta$ direction, and intensity near $(006)$. The $(00\ell)$ reciprocal vectors follow each crystallite's layer normal. Tilted crystallites can therefore scatter away from the substrate specular direction. The strong low-angle feature is due to reflectivity and is considered separately in Sec.~\ref{sec:reflectivity}.
+\end{reviewchange}
+
+% Keep the detector comparison with its following discussion.
+\Needspace{0.65\textheight}
+\begin{figure}[H]
+  \centering
+  \begin{minipage}{\linewidth}
     \centering
-    \includegraphics[width=\linewidth]{figures/results_ordered/00L_region_compact.pdf}
+    \reviewfigure{M06}{PFM29-11,13 and author follow-up on Figure 5: show both images in native detector coordinates with equal pixel scales. Retain the measured phi profile on its own calibrated axis and map the integration boundary onto the detector detail.}{\includegraphics[width=\linewidth]{figures/results_ordered/00L_region_compact.pdf}}
   \end{minipage}
-  \caption{Measured axial ($r=0$) scattering from Bi$_2$Se$_3$ at nominal incidence $\theta_i=5^\circ$. The bracket identifies the extended radial streak beside $003$ along $2\theta$. The double-headed arrow marks its transverse mosaic width along the outgoing-ray azimuth $\phi_f$, which is sensitive to the spread of crystallite tilts. In the retained model, finite-stack axial scattering between Bragg positions is concentrated near the mean specular direction by crystallite-orientation weighting and detector projection, producing the radial streak. Intensity is also visible near $006$. The strong low-angle feature on the left is treated in Sec.~\ref{sec:reflectivity}. The image retains its original color mapping.}
+  \captionsetup{font={footnotesize,stretch=1.0}}
+  \caption{\reviewtext{M07}{PFM29-11-18 and author follow-up: distinguish the detector detail from the calibrated phi profile and define its integration boundary. The 2026-10-16 author revision centers the caption on the three visible features and the transverse signature of mosaicity, retaining integration and display settings in SI S3. The profile remains descriptive; intrinsic mosaic-width and mechanism validation remain open.}{Bi$_2$Se$_3$ $(00\ell)$ scattering at incidence $\theta_i=5^\circ$. (a) The detector image shows three distinct features: low-angle reflectivity, the $(003)$ and $(006)$ reflections, and a radial streak near $(003)$. (b) A close-up of $(003)$ and its averaged intensity profile versus detector azimuth $\phi_f$ show the transverse arcing associated with mosaicity. Dashed curves bound the region integrated for the profile. Integration and display settings: SI Sec.~S3.}}
   \label{fig:hk0_low_l_star}
 \end{figure}
 
-Off-specular detector arcs and the transverse $\phi_f$ width of off-condition axial intensity probe different parts of the same orientation distribution. Strong off-specular arcs mainly constrain crystallites whose normals are close to the mean film normal. Weak $r=0$ intensity farther from the specular direction is more sensitive to the small population at larger tilt.
+\begin{reviewchange}{M08}{PFM29-12-14: give transverse broadening its own physical inference.}
+The transverse arcing is the usual signature of mosaicity. Crystallites with differently tilted normals satisfy the diffraction condition at different outgoing azimuths. Its width probes the tilt distribution. The Ewald condition selects the contributing orientations for each reflection and incidence. Non-specular features near their aligned positions mainly probe the central tilt population. Scattering from $(00\ell)$ reflections farther from the substrate specular direction probes larger normal tilts.
+\end{reviewchange}
 
-To apply the crystallite mosaic tilt, we rotate each point on the powder cylinder through $\alpha$ about its local in-plane tilt axis,
-\begin{equation}
-  \mathbf Q_{hk}(\alpha,\beta,L)
-  =\mathbf R_{\widehat{\mathbf b}_t(\beta)}(\alpha)
-   \mathbf Q^{\mathrm{cyl}}_{hk}(\beta,L),
-  \label{eq:mosaic_orientation_map}
-\end{equation}
-where $\alpha$ is the crystallite-tilt magnitude and $\beta$ is the cylinder azimuth. The local unit tilt axis is
-\[
-  \widehat{\mathbf b}_t(\beta)
-  =\mathbf C\,\mathbf R_{\widehat{\mathbf c}^{\,*}}(\beta)
-   \widehat{\mathbf b}_t^{\,0},
-\]
-where $\widehat{\mathbf b}_t^{\,0}$ is the reference in-plane unit axis. Thus, the tilt axis rotates with the cylinder azimuth $\beta$. At $\alpha=0$, Eq.~\eqref{eq:mosaic_orientation_map} reduces to the powder cylinder in Eq.~\eqref{eq:powder_cylinder}.
+\begin{reviewchange}{M09}{PFM29-13,15-18, MTG29-08, PFM13-12 and author follow-up of 2026-10-15: defer the radial-extension discussion and retain the author's requested placeholder. Evidence and unresolved mechanism checks remain in MANUSCRIPT_STATUS.md.}
+[ discuss radial extention near 003]
+\end{reviewchange}
 
-We parameterize the tilt profile with a narrow core and a broad component,
+\begin{reviewchange}{M12}{PFM29-12,23, PFM13-10/11 and author decision of 2026-10-14: show the wrapped Gaussian series and analytic Lorentzian shape, briefly state normalization, and retain the normalized mixture.}
+The third observation is intensity near $(006)$ even though the incident condition selects the vicinity of $(003)$ for crystallites at zero tilt. Within the orientation model, this observation motivates a population of more strongly tilted crystallites. We describe the normal distribution by Gaussian and Lorentzian components $\omega_{\mathrm G}(\alpha)$ and $\omega_{\mathrm L}(\alpha)$, following phenomenological orientation-profile modeling.\cite{Breiby2008} $\sigma$ is the Gaussian standard deviation and $\Gamma$ is the Lorentzian half-width at half-maximum. \reviewtext{PFM21-08}{Explain the retained normal-tilt argument and its distinction from the reflection-dependent Bragg-direction density.}{Their argument $\alpha$ measures the normal tilt from $\hat{\mathbf n}_s$. Each reflection's Bragg-direction distribution follows by rotating its ring with this common normal population.}
+
+\Needspace{9\baselineskip}
+The construction figures assign equal weight to opposite normal directions. The comparison in Fig.~\ref{fig:reflectivity_profile} treats finite layer sequences, or finite stacks, with separate probabilities for the two normal directions (SI Sec.~S4). For the equal-weight construction, summing copies indexed by the integer $m$ and separated by $\pi$ gives the Gaussian series and the analytic Lorentzian form\cite{Levy1939Circular}\reviewanchor{PFM21-08}{KEPT: The component functions describe crystallite-normal tilt. Replacing their argument by alpha minus alpha-G would change the orientation model to a reflection-direction prescription.}
 \begin{equation}
-  \omega_{\mathrm w}(\alpha;p_{\mathrm{tail}},\Gamma,\sigma)
-  =p_{\mathrm{tail}}L_{\mathrm w}(\alpha;\Gamma)
-  +(1-p_{\mathrm{tail}})G_{\mathrm w}(\alpha;\sigma),
-  \qquad 0\le p_{\mathrm{tail}}\le1,
-  \label{eq:mosaic_two_component_maintext}
+\begin{aligned}
+ \omega_{\mathrm G}(\alpha)&\propto
+ \sum_{m=-\infty}^{\infty}
+ \exp\!\left[-\frac{(\alpha+m\pi)^2}{2\sigma^2}\right],\\
+ \omega_{\mathrm L}(\alpha)&\propto
+ \frac{\sinh(2\Gamma)}{\cosh(2\Gamma)-\cos(2\alpha)}.
+\end{aligned}
+\label{eq:mosaic_component_shapes_maintext}
 \end{equation}
-with the normalized angular probability density
+Each component is normalized to unit probability using $\sin\alpha\,d\alpha$ on $[0,\pi]$, with normalizers given in SI Sec.~S3. Numerical evaluation of the wrapped Gaussian is described by Kurz~et~al.\cite{Kurz2014WrappedNormal} The Lorentzian fraction $\rho\in[0,1]$ gives the normalized mixture
 \begin{equation}
-  p_m(\alpha,\beta)=\frac{2\omega_{\mathrm w}(\alpha;p_{\mathrm{tail}},\Gamma,\sigma)}{2\pi},
-  \qquad
-  \int_0^\pi\!\int_0^{2\pi}p_m(\alpha,\beta)\,d\beta\,d\alpha=1.
+ \omega(\alpha)=(1-\rho)\omega_{\mathrm G}(\alpha)
+   +\rho\omega_{\mathrm L}(\alpha).
+ \label{eq:mosaic_two_component_maintext}
+\end{equation}
+\end{reviewchange}
+
+\begin{reviewchange}{M13}{PFM29-22,30, MTG29-13, PFM13-11 and author decision of 2026-10-14: keep the sine factor explicit and average beta-normalized rings over the normal probability.}
+\begin{samepage}
+\reviewtext{PFM21-09}{Retain phi in the normal probability and identify the physical angle receiving the uniform azimuthal weight.}{The angle $\phi$ locates the crystallite normal around $\hat{\mathbf n}_s$. Uniform $\phi$ assigns each interval $d\phi$ the fraction $d\phi/(2\pi)$, giving the normalized normal-orientation probability}
+\begin{equation}
+  dP_{\mathrm{normal}}=\omega(\alpha)\sin\alpha\,d\alpha\,\frac{d\phi}{2\pi}.
   \label{eq:mosaic_orientation_density}
 \end{equation}
-The product $p_m\,d\alpha\,d\beta$ gives the probability of a crystallite orientation within that angular interval. Here $G_{\mathrm w}$ is the Gaussian-like narrow core, $L_{\mathrm w}$ is the Lorentzian-like broad component, and $p_{\mathrm{tail}}$ is its weight. Both wrapped components are normalized on the signed angular domain. The factor two folds their even density onto the nonnegative tilt magnitude $\alpha$ (Supporting Information Sec.~S3). The two components share one center but have independent widths. The Lorentzian-like form provides a phenomenological description of the broad component.
+\end{samepage}
+\Needspace{2\baselineskip}
+\reviewtext{PFM26-03}{Define the Bragg-direction density immediately after the normal probability, connect it to Figure 7(c), and distinguish a common normal population from each reflection's direction distribution.}{Equation~\eqref{eq:mosaic_orientation_density} assigns probabilities to crystallite normals. Averaging each reflection's $\beta$-normalized ring over these normals gives its Bragg-vector direction density $A_{hk\ell}(\alpha_G)$, shown as the band or cap in Fig.~\ref{fig:mosaic_combo}(c). Here $A_{hk\ell}\,d\Omega_G$ is the probability in a solid-angle element of reciprocal-vector directions, with $\int A_{hk\ell}\,d\Omega_G=1$. For a positive $(00\ell)$ reflection, its reciprocal vector is parallel to $\hat{\mathbf n}_c$, so $A_{00\ell}(\alpha_G)=\omega(\alpha_G)/(2\pi)$. Non-specular vectors sweep a ring about each normal, giving a reflection-dependent angular distribution. SI Sec.~S3 gives the normalized angular average.}
 
-Figure~\ref{fig:mosaic_combo} explains the geometric sensitivity to a broad component. For $r\neq0$, the strong detector arcs sample the orientation range near the nominal reciprocal vector. The transverse extent of off-condition axial intensity probes larger tilts. Establishing that the broad component is necessary still requires a same-fit no-tail comparison and a fairly re-optimized Gaussian-only model, with residuals and uncertainty across the measured incident angles.
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=\linewidth]{figures/mosaic/mosaic_integrated_journal.pdf}
-  \caption{Azimuthal averaging, mosaic tilt, and Ewald selection for off-axis (a) and axial (b) reflections. The upper insets look along the film-normal reciprocal axis $Q_z$. Random in-plane azimuth distributes off-axis Bragg points with the same radial-family label $r$ and the same $Q_z$ around a common ring, where their intensity contributions add. An axial point ($r=0$) is unchanged by this rotation. Mosaic tilt then broadens the ring into a band and the axial point into a cap, with narrow (purple) and broad (orange) contributions. The lower views show these distributions on a gray constant-$|Q|$ sphere intersected by the blue Ewald sphere. Thin teal curves show the full intersection, with thicker segments emphasizing the illustrated mosaic region. The purple ring or point marks zero tilt, and rear curve segments are dashed.}
-  \label{fig:mosaic_combo}
-\end{figure}
+In the narrow limit, the normal axes concentrate along $\hat{\mathbf n}_s$ and each reflection forms rings or points. \reviewtext{PFM21-10}{Identify the normal-direction sphere and distinguish its area element from rotation of a lattice about a fixed normal.}{The solid-angle element $d\Omega=\sin\alpha\,d\alpha\,d\phi$ measures a patch of crystallite-normal directions. Basal rotation through $\beta$ leaves that normal fixed and is already included in each ring.} When every component with nonzero mixture weight becomes infinitely broad, $\omega\to\tfrac12$ and $dP_{\mathrm{normal}}=d\Omega/(4\pi)$. \reviewcontinuation{PFM26-03}{Together with uniform $\beta$, this gives $A_{hk\ell}=1/(4\pi)$ for every reflection, the isotropic three-dimensional powder limit.}
+\end{reviewchange}

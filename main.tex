@@ -8,8 +8,10 @@
 \usepackage{setspace}
 \usepackage{array}
 \usepackage{subcaption}
+\captionsetup{labelsep=period}
 \usepackage{graphicx}
 \usepackage{float} % provides [H] float placement specifier
+\usepackage{needspace} % keep figure introductions beside their artwork
 \graphicspath{{figures/}{../figures/}}
 \setstretch{1.1}
 \usepackage{tikz-3dplot}
@@ -29,6 +31,7 @@
 % if you want PRB-like superscripts instead:
 \setcitestyle{super,comma,numbers,sort&compress}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\input{advisor_review_macros.tex}
 
 % Keep paragraph headings at their semantic level, but display them as
 % unnumbered block headings rather than run-in headings.
@@ -103,8 +106,8 @@
 
 \begin{document}
 
-\title{Two-dimensional powder diffraction in layered van der Waals films:\\
-quantitative X-ray area-detector modeling}
+\title{Quantitative X-ray area-detector modeling of\\
+two-dimensional powder diffraction in layered van der Waals films}
 \author{}
 \date{}
 \maketitle

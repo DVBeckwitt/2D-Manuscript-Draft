@@ -1,93 +1,139 @@
-\subsection{Ewald selection and mapping to the detector}
+\Needspace{8\baselineskip}
+\subsection{Projecting the Ewald sphere onto the area detector}
 \label{sec:correlated_effects}
 \label{sec:refraction}
 \label{sec:bandwidth_mosaic_cap}
 \label{sec:detector_mapping}
 
-Four quantities define the intensity before elastic selection. The structural rod intensity $S_{hk}(L,\lambda_s)$ is a scalar intensity density along the crystallite-frame rod containing the crystallographic amplitude. The location map $\mathbf Q_{hk}(\alpha,\beta,L)$ assigns each rod coordinate and crystallite orientation a point in three-dimensional reciprocal space. The orientation weight $p_m(\alpha,\beta)$ gives the probability density of that crystallite orientation and multiplies the rod intensity. The reciprocal-volume Jacobian $J_{\mathrm{vol},hk}$ converts the weighted measure in $(\alpha,\beta,L)$ coordinates into a physical density per reciprocal-space volume. The selected intensity is then mapped to a 2D area detector.
+\begin{reviewchange}{P09}{Author question 12: motivate the outgoing direction and intensity, then define the Ewald sphere before introducing the rotation map.}
+To determine how the structure factor, mosaic distribution and incidence angle form the diffraction pattern, we seek the outgoing wavevector $\mathbf k_f$ and the intensity carried in its direction. For a single incident ray, we find the allowed directions from the intersection of the Ewald and Bragg spheres.
 
-For one source state $s$, a small pre-Ewald parameter element therefore carries
+\begin{samepage}
+For this construction, incident, outgoing and reciprocal vectors are expressed in the sample frame, whose $z$ axis follows $\hat{\mathbf n}_s$. SI Sec.~S1 gives their conversion to laboratory coordinates for the detector map.\par
+\end{samepage}
+
+\Needspace{7\baselineskip}
+Let $k=|\mathbf k_i|=2\pi/\lambda$. An oriented reciprocal vector $\mathbf G'$ gives the outgoing wavevector $\mathbf k_f=\mathbf k_i+\mathbf G'$. Elastic scattering requires
 \begin{equation}
-  dI^{\mathrm{pre}}_{hk,s}
-  =S_{hk}(L,\lambda_s)p_m(\alpha,\beta)
-   \,d\alpha\,d\beta\,dL
-  \quad\text{at}\quad
-  \mathbf Q_{hk}(\alpha,\beta,L).
-  \label{eq:pre_ewald_measure_main}
+  \left|\mathbf k_i+\mathbf G'\right|^2=k^2.
+  \label{eq:ewald_point_condition_main}
 \end{equation}
-The location map changes the associated volume element according to
+This defines the Ewald sphere of radius $k$ \reviewtext{PFM21-12}{AGREE. The former E label denoted the sphere center, but could be mistaken for the sphere name. The center is now labeled directly by its reciprocal-space position, minus the incident wavevector, and the sphere name appears on its surface.}{centered at $-\mathbf k_i$}.
+\end{reviewchange}
+
+\begin{reviewchange}{P10}{Author question 12 and author notation simplification of 2026-10-14: explain Ewald selection using the oriented reciprocal vector.}
+The Bragg sphere has fixed radius $G=|\mathbf G_{hk\ell}|$. Combining $|\mathbf G'|=G$ with Eq.~\eqref{eq:ewald_point_condition_main} gives
 \begin{equation}
-  d^3Q
-  =J_{\mathrm{vol},hk}\,d\alpha\,d\beta\,dL,
-  \qquad
-  J_{\mathrm{vol},hk}
-  =\left|\det\frac{\partial\mathbf Q_{hk}}
-  {\partial(\alpha,\beta,L)}\right|.
-  \label{eq:reciprocal_volume_measure_main}
+  \mathbf k_i\cdot\mathbf G'=-\frac{G^2}{2}.
+  \label{eq:ewald_cut_plane_main}
 \end{equation}
-Consequently, the reciprocal-space intensity density is the sum of the weighted rod contributions divided by $J_{\mathrm{vol},hk}$. In compact form,
-\begin{equation}
-  \rho_{Q,s}(\mathbf Q)
-  =\sum_{\substack{(h,k),j\\
-  \mathbf Q_{hk}(\alpha_j,\beta_j,L_j)=\mathbf Q}}
-  \frac{S_{hk}(L_j,\lambda_s)
-  p_m(\alpha_j,\beta_j)}{J_{\mathrm{vol},hk,j}}.
-  \label{eq:pre_ewald_reciprocal_density_main}
-\end{equation}
-$S_{hk}$ supplies the structural intensity, $\mathbf Q_{hk}$ supplies its location, $p_m$ supplies its statistical weight, and $J_{\mathrm{vol},hk}$ preserves that intensity under the coordinate transformation.
+Equation~\eqref{eq:ewald_cut_plane_main} selects the allowed directions of $\mathbf G'$. It describes a plane a distance $G^2/(2k)$ from the reciprocal origin. For $0<G<2k$, this plane cuts the Bragg sphere in a circle of allowed scattering directions. At $G=2k$, the two spheres are tangent at one point.
+\end{reviewchange}
 
-After the incident optical boundary condition is applied, let $\mathbf k'_{i,s}$ be the real internal phase wavevector for source state $s$, with $K_s=|\mathbf k'_{i,s}|$. The imaginary optical component describes attenuation separately (Supporting Information Sec.~S5). Before elastic selection, the three coordinates $(\alpha,\beta,L)$ are independent: $\alpha$ and $\beta$ set the crystallite orientation, while $L$ sets the position along the rod. For a fixed source state, rod, and Ewald-intersection branch $j$, the Ewald condition supplies one scalar equation. Solving that equation removes one unknown by determining the compatible intrinsic rod coordinate $L=L_{hk,j,s}(\alpha,\beta)$:
-\begin{equation}
-  \left|\mathbf k'_{i,s}+\mathbf Q_{hk}(\alpha,\beta,L)\right|=K_s,
-  \qquad
-  \mathbf Q^{E}_{hk,j,s}(\alpha,\beta)
-  =\mathbf Q_{hk}\!\left[\alpha,\beta,L_{hk,j,s}(\alpha,\beta)\right].
-  \label{eq:ewald_surface_parameterization_main}
-\end{equation}
-The Ewald restriction therefore reduces the three-coordinate reciprocal-space description to a two-coordinate surface chart: $L$ becomes the dependent coordinate selected by elasticity, and $(\alpha,\beta)$ remain as the two independent parameters of a local Ewald-surface patch embedded in three-dimensional reciprocal space.
+\Needspace{9\baselineskip}
+\begin{reviewchange}{M17}{Author question 12 and author notation simplification of 2026-10-14: retain the Bragg-vector polar angle for pixel integration and omit the separate Bragg-vector azimuth.}
+\reviewcontinuation{PFM26-03}{The density $A_{hk\ell}(\alpha_G)$ introduced after Eq.~\eqref{eq:mosaic_orientation_density} describes the bands and caps in Fig.~\ref{fig:mosaic_combo}(c). Multiplication by $I_{hk\ell}$ gives the structural weight per Bragg-direction solid angle. The Ewald condition restricts the contributing directions to the intersection circle.}
+\end{reviewchange}
 
-The intensity decorating that patch is obtained by evaluating the rod intensity at the selected $L$ and weighting it by the crystallite-orientation density, the population of the individual $(h,k)$ rod, and the source-dependent optical factors. Schematically,
-\begin{equation}
-  \rho^{E}_{hk,j,s}(\alpha,\beta)
-  \propto
-  \frac{p_m(\alpha,\beta)\,
-  S_{hk}\!\left[L_{hk,j,s}(\alpha,\beta),\lambda_s\right]W_{hk,j,s}}
-  {J_{\mathrm{vol},hk}}.
-  \label{eq:ewald_surface_density_main}
-\end{equation}
-Here $\rho^{E}$ is intensity per unit Ewald-surface area.
+Figure~\ref{fig:mosaic_ewald_selection}(a) shows the mosaic distribution on the Bragg sphere and the intersection selected by the Ewald sphere.
 
-Each selected momentum transfer defines the internal exit vector $\mathbf k'_{f,s}=\mathbf k'_{i,s}+\mathbf Q^{E}$. The exit boundary condition converts this vector to the outgoing wavevector in air, and the calibrated detector geometry maps that ray to continuous detector coordinates. This final coordinate change introduces the detector Jacobian $J_{\mathrm{det},s}$, which converts intensity per Ewald-surface area into intensity per detector area. $J_{\mathrm{vol},hk}$ first establishes the reciprocal-space density, and $J_{\mathrm{det},s}$ then maps the selected surface density to the detector. Their net geometric contribution is $J_{\mathrm{det},s}/J_{\mathrm{vol},hk}$. The detector Jacobian includes the solid-angle correction through its dependence on pixel solid angle, detector pose and distance, and the angular area change associated with exit refraction.
-
-Figure~\ref{fig:ewald_to_detector_mapping} illustrates this mapping with a calculated Bi$_2$Se$_3$ example at $10^\circ$ incidence. The sphere displays directional intensity per unit solid angle, which differs from intensity per unit Ewald-surface area by the fixed squared wavevector magnitude. The two detector maps show detector-coordinate density for the reference pose and an additional detector tilt. Both maps are viewed face-on so that their geometric differences can be compared without perspective foreshortening.
-
-\begin{figure}[H]
+\begin{figure}[!htbp]
   \centering
-  \includegraphics[width=\linewidth]{figures/geometry/ewald_intensity_to_detector_mapping_v2.pdf}
-  \caption{Ewald-to-detector mapping for a calculated Bi$_2$Se$_3$ example at $10^\circ$ incidence. (a) Non-specular directional intensity on the internal-film Ewald sphere, with zero-support intensity displayed in black. (b) Detector-coordinate density at the reference pose. Matching A markers identify one selected sphere point and its projected detector pixel after exit refraction. (c) Independently calculated density after an additional $20^\circ$ detector row-axis rotation. Both detector maps use equal pixel scales and the same logarithmic color normalization. Gray detector regions lie outside the valid exit-ray support.}
+  \captionsetup{font={footnotesize,stretch=1.0}}
+  \reviewfigure{PFM26-05}{The ordinate identifies intensity per polar angle. The plotted density includes the explicit wavelength-dependent conversion derived in SI S1.3, with unchanged pixel geometry.}{\includegraphics[width=\linewidth]{figures/mosaic/bragg_arc_pixel_integration.pdf}}
+  \reviewanchor{PFM21-13}{AGREE. The solid and dashed circle segments previously encoded depth, which obscured their physical meaning. Translucent surfaces now show one continuous geometric intersection. Purple shading represents mosaic probability, and orange identifies the portion accepted by the pixel.}
+  \caption{Finding a detector pixel's intensity from the Ewald--Bragg intersection for one incident ray and reflection. \reviewtext{PFM21-13}{The caption now separates the geometric intersection from the mosaic probability and pixel acceptance. The sphere geometry and intensity arrays are unchanged. The full circle is visible through the translucent spheres, and its uniform line style carries no probability weight.}{(a) The translucent blue Ewald sphere intersects the Bragg sphere along the solid teal circle. Purple shading on the upper Bragg hemisphere shows the mosaic probability. Orange dashed guides map outgoing wavevectors $\mathbf k_f$ from the center $-\mathbf k_i$ to the pixel edges, and the orange patch marks the pixel's angular acceptance.} \reviewcontinuation{PFM26-06}{(b) The four pixel edges determine the illustrated segment's two polar endpoints $\alpha_{G,-}$ and $\alpha_{G,+}$ independently.} \reviewcontinuation{PFM26-05}{(c) $I(\alpha_G)$ is the selected intensity per radian of polar angle. Its integral between these endpoints gives one segment's contribution.} The full pixel intensity sums all accepted segments and reflections. Parameters and display: SI Sec.~S1.}
+  \label{fig:mosaic_ewald_selection}
+\end{figure}
+
+
+
+\Needspace{10\baselineskip}
+\begin{reviewchange}{P13}{PFM29-32 through PFM29-36 and author decision of 2026-10-14: define the full pixel integral over outgoing solid angle before the single-segment example.}
+A pixel collects all outgoing rays that reach its area. Let $\Omega_p$ denote the outgoing solid angle subtended by the pixel at the scattering point. Its four edges map to the boundary of the accepted Ewald-sphere patch through the momentum transfer, written here as $\mathbf q=\mathbf k_f-\mathbf k_i$ (SI Sec.~S1). \reviewtext{PFM26-02}{Connect outgoing intensity to the differential cross section and distinguish it from the structural reflection weight.}{The differential cross section $d\sigma/d\Omega_f$ specifies scattering into an outgoing direction. The corresponding signal density $dI/d\Omega_f$ is proportional to this cross section. The structure factor enters this cross section through the reciprocal-space distribution.\cite{Gasser2026Lorentz} SI Sec.~S1.3 gives this connection.} The pixel intensity is
+\begin{equation}
+  I_p=\int_{\Omega_p}\frac{dI}{d\Omega_f}(\mathbf k_f)\,d\Omega_f.
+  \label{eq:full_pixel_integral_main}
+\end{equation}
+\end{reviewchange}
+
+\begin{reviewchange}{P27}{Author question 11 and author correction of 2026-10-14: replace the two-endpoint equation with the complete four-sided pixel map, retaining polar limits only for the Figure 9 segment.}
+To map the full pixel, let $x'$ and $z'$ be signed distances in the detector plane from its calibrated reference point, measured along its horizontal and upward axes, respectively. These axes rotate with the detector and are parallel to laboratory $x$ and $z$ in the reference pose. The vector $\mathbf r(x',z')$ runs from the scattering point to detector position $(x',z')$ and is expressed in the sample frame. Its normalized direction gives the outgoing wavevector.\cite{Kriegner2013} For horizontal bounds $x'_-,x'_+$ and vertical bounds $z'_-,z'_+$, the map is
+\begin{equation}
+  \begin{aligned}
+    \mathbf q(x',z')
+    &=\mathbf k_f(x',z')-\mathbf k_i
+      =k\frac{\mathbf r(x',z')}{|\mathbf r(x',z')|}-\mathbf k_i,\\
+    &x'_-\leq x'\leq x'_+,\qquad z'_-\leq z'\leq z'_+.
+  \end{aligned}
+  \label{eq:pixel_ewald_patch_main}
+\end{equation}
+The four sides follow by fixing $x'$ at either bound or $z'$ at either bound while varying the other coordinate. Together they enclose the accepted Ewald-sphere patch. \reviewtext{PFM21-14}{AGREE. An ideal reflection here has a fixed reciprocal-vector magnitude. Mosaicity redistributes its directions while preserving that magnitude. The definition now appears at the boundary-crossing calculation where the phrase was previously left unexplained.}{For a discrete reflection with fixed magnitude $G$, mosaicity spreads its directions over the Bragg sphere. Solving $|\mathbf q(x',z')|=G$ along all four pixel sides gives its boundary crossings.}
+
+Figure~\ref{fig:mosaic_ewald_selection} shows one segment of the reflection's intersection circle inside this patch. \reviewtext{PFM21-11}{AGREE WITH MODIFICATION. The two limits are absolute Bragg-vector polar angles measured from the substrate normal. They are not normal-tilt offsets. The text now states their reference explicitly and retains the monotonic-segment condition required by the polar-angle integral.}{Its two crossings have absolute polar angles $\alpha_{G,-}$ and $\alpha_{G,+}$ measured from $\hat{\mathbf n}_s$, with $\alpha_G$ varying monotonically along the illustrated segment. The crystallite-normal tilt $\alpha$ enters the orientation average that sets the intensity along this circle.}
+\Needspace{7\baselineskip}
+\reviewtext{PFM26-03}{Identify the already defined reflection-direction density and its measure at the point of use.}{Here $A_{hk\ell}$ is the normalized probability per Bragg-direction solid angle, obtained from the common normal population and the basal-ring average.}
+\reviewtext{PFM26-04}{Replace elastic-selection shorthand by the explicit physical constraint.}{The condition $|\mathbf k_i+\mathbf G'|=k$ restricts the contributing directions to the intersection circle. Equal polar-angle intervals generally cover different lengths along this circle.}
+\reviewtext{PFM26-05}{Define the selected line density operationally before giving its factors.}{Define $I(\alpha_G)$ by $dI_{\mathrm{arc}}=I(\alpha_G)\,d\alpha_G$, the signal in a small interval along a monotonic segment. It is an intensity per radian of polar angle. Let $\gamma$ measure angle around the intersection circle. For the Bragg construction specified in SI Sec.~S1.3,}
+\begin{reviewchange}{PFM26-02-E}{The Ewald-to-solid-angle conversion keeps the wavelength dependence explicit, with the common signal scale implicit in the proportionality.}
+\begin{equation}
+  I(\alpha_G)\propto I_{hk\ell}A_{hk\ell}(\alpha_G)J_E(\alpha_G),
+  \qquad J_E(\alpha_G)=\frac{1}{k^2G}\left|\frac{d\gamma}{d\alpha_G}\right|.
+  \label{eq:selected_arc_intensity_main}
+\end{equation}
+This geometric conversion supplies the Lorentz weighting for the stated integration measure. SI Sec.~S1.3 derives it from the reciprocal-space delta function. The factor $k^{-2}$ remains explicit when averaging wavelengths.
+\end{reviewchange}
+\reviewtext{PFM26-06}{Retain physical endpoint angles and label the one-segment contribution separately from the full pixel signal.}{The pixel edges determine $\alpha_{G,-}$ and $\alpha_{G,+}$ independently. The signal $I_{p,hk\ell}^{(j)}$ from accepted monotonic segment $j$ of this reflection is}
+\begin{reviewchange}{PFM26-06-E}{The left side now denotes one segment, with the same pixel-derived endpoints.}
+\begin{equation}
+  I_{p,hk\ell}^{(j)}=\int_{\alpha_{G,-}}^{\alpha_{G,+}} I(\alpha_G)\,d\alpha_G.
+  \label{eq:pixel_curve_integral_main}
+\end{equation}
+\end{reviewchange}
+\begin{samepage}
+\reviewcontinuation{PFM26-06}{The shaded area in Fig.~\ref{fig:mosaic_ewald_selection}(c) is this contribution. Summing $I_{p,hk\ell}^{(j)}$ over all accepted segments and reflections gives the full $I_p$ of Eq.~\eqref{eq:full_pixel_integral_main}. At a polar turning point, the circle coordinate $\gamma$ supplies a regular integration variable (SI Sec.~S1.3).}\par
+\end{samepage}
+
+\begin{samepage}
+Figure~\ref{fig:ewald_to_detector_mapping} shows this mapping across a detector region and its change under detector tilt. Measured and calculated images use the same finite detector integration regions.\par
+\end{samepage}
+\end{reviewchange}
+
+
+\begin{figure}[!htbp]
+  \centering
+  \reviewfigure{PFM26-02-F10}{The illustrative count arrays use the explicit inverse-square wavevector conversion. At this fixed wavelength it is a common scale, so normalized detector colors and relative reflection intensities are preserved.}{\includegraphics[width=\linewidth]{figures/geometry/ewald_bragg_to_detector_mapping.pdf}}
+  \caption{A calculated example of how mosaic scattering forms a detector image. \reviewtext{PFM21-18}{AGREE. The caption now identifies the schematic hexagonal reciprocal lattice, equal reflection weights, Gaussian normal-profile width and incidence. These are the generating settings. The illustration uses one monochromatic ray, a point source, unit optical weights and straight exit rays.}{The schematic hexagonal reciprocal lattice uses equal reflection weights, Gaussian normal-profile width $\sigma=3^\circ$, independent uniform basal rotation and incidence $20^\circ$. One monochromatic incident ray illuminates a single point, with unit optical weights and straight exit rays.} (a) Mosaicity sets the intensity along the reflection arcs selected by the Ewald sphere. (b) Outgoing wavevectors $\mathbf k_f$ carry this intensity to an untilted flat detector, where pixels integrate the accepted rays. (c) Accounting for detector tilts gives the image that would be recorded for the same scattered rays. A marks the same ray in all panels. Detector colors share a logarithmic relative-intensity scale. Reflection, mosaic and detector settings: SI Sec.~S1.}
   \label{fig:ewald_to_detector_mapping}
 \end{figure}
-\enlargethispage{\baselineskip}
 
-The calculation is repeated independently for every incident state, and the detector densities are summed with their source weights. The resulting image is in the same measurement space as the experimental detector image, so measured and calculated intensities are integrated over identical finite detector regions. Coordinates such as $2\theta$, $\phi_f$, $Q_R$, and $Q_z$ are downstream representations of this detector intensity. Here $Q_z$ is the momentum-transfer component along the mean film normal and $c$ is the crystallographic repeat length along that direction. The detector-derived projected coordinate used below is
-\begin{equation}
-  L_{\mathrm{proj}}=\frac{Q_zc}{2\pi}.
-  \label{eq:lproj_detector_mapping}
-\end{equation}
-The crystallite-frame coordinate $L$ identifies where $S_{hk}(L,\lambda_s)$ is evaluated and follows the individual crystallite normal. The projected coordinate $L_{\mathrm{proj}}$ follows the mean film normal and is formed after orientation, Ewald selection, and detector mapping. The two coincide only in the ideally aligned limit. Supporting Information Sec.~S4 gives the Ewald-root derivation, sequential Jacobians, and finite-region profile construction.
+\begin{reviewchange}{P27S}{Author question 11: introduce multiple incident rays only after the single-ray detector construction.}
+\begin{samepage}
+\reviewtext{PFM21-19}{AGREE. Figure 10 contains no finite-source position, direction or wavelength distributions. The text now states that it is a single-ray example and introduces beam averaging as the subsequent extension. This clarification preserves the existing calculation and plotted arrays.}{Beam size, divergence and wavelength spread broaden the pattern beyond the single-ray example in Fig.~\ref{fig:ewald_to_detector_mapping}. To include them, we repeat the construction for sampled incident positions, directions and wavelengths, then average their pixel intensities (SI Sec.~S1).}\par
+\end{samepage}
+\end{reviewchange}
 
-\subsection{Reflectivity}
+\clearpage
+\begin{samepage}
+\subsection{\reviewtext{P26}{PFM29-41 and PFM29-43: use specular reflectivity terminology with the local crystallite normal defined in the text.}{Specular reflectivity}}
 \label{sec:reflectivity}
 
-The measured axial ($r=0$) scattering in Fig.~\ref{fig:hk0_low_l_star} contains a strong low-angle feature in addition to the $003$ and $006$ diffraction features. Figure~\ref{fig:reflectivity_profile}(a) places these features on one background-subtracted intensity scale for Bi$_2$Se$_3$ at nominal incidence $\theta_i=5^\circ$. The shaded low-angle interval is enlarged in panel (b), where the intensity decreases rapidly with detector scattering angle $2\theta$. This low-angle response motivates a separate optical treatment and is excluded from evidence for a broad mosaic tail.
-
-Reflectivity is calculated relative to the normal of each crystallite. Tilted crystallites can therefore contribute axial scattering away from the mean film's specular direction. We use $Q_{\mathrm{loc}}$ for the local momentum transfer and $Q_z$ for its component along the mean film normal. In the near-critical, low-$Q_{\mathrm{loc}}$ region, a Parratt recursion accounts for refraction, absorption, evanescence, and multiple reflections at the interfaces.\cite{Parratt1954} Interfacial roughness modifies the Fresnel amplitudes through the N\'evot--Croce factor.\cite{NevotCroce1980} At higher $Q_{\mathrm{loc}}$, the kinematic branch describes finite-stack diffraction, including the $003$ and $006$ features. A quantitative comparison requires both calculations on the same detector-derived coordinate, background treatment, and intensity scale. Their smooth matching over a declared overlap interval is the Parratt-to-kinematic crossover. Supporting Information Sec.~S5 gives the optical equations and conversion from reflectivity to axial structural strength.
-
-The orange curve in Fig.~\ref{fig:reflectivity_profile} joins the cyan and purple curves smoothly over $3^\circ\leq2\theta\leq5^\circ$ on the same intensity scale.
+\begin{reviewchange}{P15}{PFM29-41 through PFM29-44: describe the measured profile. Its acquisition identity with the earlier image remains CHECK; empirical guides do not establish optical-model agreement.}
+Figure~\ref{fig:reflectivity_profile} shows the measured Bi$_2$Se$_3$ profile from $1^\circ$ to $15^\circ$ in detector $2\theta$ at the $5^\circ$ incidence setting after subtraction of the archived background. A strong low-angle response decreases rapidly with scattering angle, alongside the $(003)$ diffraction peak. This observation motivates an optical treatment of the low-angle intensity. Its contribution must be separated before the same intensity can constrain a broad mosaic distribution. We describe the low-angle response by Parratt recursion, which includes multiple reflections and absorption in the film.\cite{Parratt1954} At higher transfer, the kinematic approximation sums waves scattered once by the layers.
+\end{reviewchange}
+\par
+\end{samepage}
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\linewidth]{figures/correlated_effects/fig_bi2se3_reflectivity_profile.pdf}
-  \caption{Measured axial ($r=0$) scattering from Bi$_2$Se$_3$ at nominal incidence $\theta_i=5^\circ$. (a) Overview containing low-angle reflectivity and the $003$ and $006$ diffraction features. Shading identifies the $1^\circ\leq2\theta\leq5^\circ$ interval enlarged in (b). Black points are measured intensities after subtraction of the archived background. The orange dashed curve joins the cyan dotted and purple dash-dotted curves smoothly over $3^\circ\leq2\theta\leq5^\circ$. Both panels use the same intensity scale with an inverse-hyperbolic-sine transform of width 3 counts per pixel, preserving zero and negative background-subtracted values.}
+  \reviewfigure{P17}{PFM29-41 through PFM29-44 and latest author request of 2026-10-16: fit and display only 1--15 degrees, excluding (006) from fitting and candidate selection. Preserve corrected source, geometry, native-pixel processing and one shared scale.}{\includegraphics[width=\linewidth]{figures/correlated_effects/fig_bi2se3_reflectivity_profile.pdf}}
+  \caption{\reviewtext{P18}{Author caption annotation of 2026-10-16: explain the low-angle Parratt response, dashed transition to kinematic (003), and enlarged stitch region in simple physical terms.}{Bi$_2$Se$_3$ specular region at the $5^\circ$ incidence setting. Black points show background-subtracted data. (a) Low-angle scattering near $2\theta=1^\circ$ is attributed to reflectivity and described by the blue Parratt fit. The dashed stitch joins it to the orange kinematic response, which contains the $(003)$ peak. (b) Closer view of the boxed region where the two descriptions are stitched. Gray shading and vertical dashed lines mark the joining-angle range across wavelengths before detector projection and beam averaging. Both panels use an inverse-hyperbolic-sine intensity scale of width 3 counts per pixel. Model details: SI Sec.~S4.}}
   \label{fig:reflectivity_profile}
 \end{figure}
+
+\begin{reviewchange}{P16}{PFM29-41 and PFM29-44, and the author's reopened physical-model decision of 2026-10-16: retain directed spherical orientations and explicitly qualify the accessible-local-interface assumption used to restore reflectivity.}
+We assume that the reflecting interfaces follow the crystallite layers, with local normal $\hat{\mathbf n}_c$. The incident and reflected rays make equal angles with each local interface. At fixed sample incidence, tilted interfaces therefore spread the reflected intensity across detector angles. For Fig.~\ref{fig:reflectivity_profile}, the calculation retains each finite stack's direction and where its layer sequence is cut at the surface, called its termination. The directed distribution in SI Sec.~S4 assigns separate probabilities to opposite normal directions.
+
+For each source wavelength, the incident and outgoing rays determine the momentum transfer at the local interface. Refraction changes the phase accumulated between layers. The kinematic finite-stack response uses the real refracted phase without a separate absorption factor. An empirical interpolation joins the optical and kinematic limits, including interface roughness (SI Sec.~S4).
+
+\end{reviewchange}

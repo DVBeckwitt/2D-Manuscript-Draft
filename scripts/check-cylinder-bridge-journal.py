@@ -2,9 +2,11 @@
 from pathlib import Path
 import json
 import numpy as np
+from scipy.signal import find_peaks
+from scipy.stats import norm
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / 'output/cylinder_bridge_journal'
+OUT = ROOT / 'output/gaussian_bragg_bridge_20261008/figure'
 a = np.load(OUT / 'geometry_arrays.npz')
 checks = {}
 tol = 1e-12
@@ -16,16 +18,31 @@ for ell in [1, 2, 3]:
     assert checks[f'ring_{ell}_sphere_error'] < tol
     assert checks[f'ring_{ell}_cylinder_error'] < tol
 
-# Independent closed-form geometric-series identity against the plotted direct sum.
+# Verify the exported Gaussian profile and the absence of secondary fringe peaks.
 L, S = a['profile_L'], a['profile_S']
-d = L-np.rint(L)
-expected = (np.sinc(8*d)/np.sinc(d))**2
-checks['finite_stack_profile_error'] = float(np.max(np.abs(expected-S)))
-assert checks['finite_stack_profile_error'] < tol
-x = np.arange(8192)/8192
-period = (np.sinc(8*(x-np.rint(x)))/np.sinc(x-np.rint(x)))**2
-checks['period_mean_error'] = float(abs(period.mean()-1/8))
-assert checks['period_mean_error'] < tol
+centers = a['profile_centers']
+sigma = float(a['profile_sigma_L'])
+assert np.array_equal(centers, [1., 2., 3.]) and sigma == .16
+def expected_profile(x):
+    return sum(norm.pdf(x, center, sigma) for center in centers) / sum(
+        norm.pdf(2., center, sigma) for center in centers)
+checks['gaussian_profile_error'] = float(np.max(np.abs(expected_profile(L)-S)))
+checks['selected_profile_error'] = float(np.max(np.abs(
+    expected_profile(a['selected_L'])-a['selected_profile_S'])))
+assert checks['gaussian_profile_error'] < tol and checks['selected_profile_error'] < tol
+peaks, _ = find_peaks(S, prominence=1e-6)
+checks['profile_maxima_L'] = L[peaks].tolist()
+assert len(peaks) == 3 and np.max(abs(L[peaks]-centers)) < L[1]-L[0]
+widths = []
+for center, peak in zip(centers, peaks):
+    left = np.flatnonzero((L >= center-.5) & (L <= L[peak]))
+    right = np.flatnonzero((L >= L[peak]) & (L <= center+.5))[::-1]
+    x_left = np.interp(S[peak]/2, S[left], L[left])
+    x_right = np.interp(S[peak]/2, S[right], L[right])
+    widths.append(x_right-x_left)
+checks['profile_fwhm_L'] = widths
+assert np.max(abs(np.array(widths)-2*np.sqrt(2*np.log(2))*sigma)) < 1e-5
+assert np.all(S >= 0) and np.max(S) <= 1 and np.max(S) > .999
 
 ki = a['ki']; K = np.linalg.norm(ki)
 q = a['selected_q']; valid = a['selected_valid']
@@ -72,16 +89,39 @@ assert checks['archived_valid_mask_identical'] and checks['archived_valid_coordi
 assert checks['archived_orientation_masses_identical']
 checks['exit_marker_ewald_error'] = float(abs(np.linalg.norm(a['exit_marker_q']+ki)-K))
 assert checks['exit_marker_ewald_error'] < tol
-previous = OUT / 'before_compaction'
-if previous.exists():
-    old_layout = np.load(previous / 'geometry_arrays.npz')
-    checks['compaction_all_arrays_identical'] = bool(set(a.files) == set(old_layout.files)
-        and all(np.array_equal(a[k], old_layout[k], equal_nan=True) for k in a.files))
-    checks['compaction_caption_identical'] = (OUT/'caption.tex').read_bytes() == (previous/'caption.tex').read_bytes()
-    assert checks['compaction_all_arrays_identical'] and checks['compaction_caption_identical']
-    old_size = json.loads((previous/'provenance.json').read_text())['print_size_inches']
-    new_size = json.loads((OUT/'provenance.json').read_text())['print_size_inches']
-    checks['canvas_area_reduction_percent'] = 100*(1-np.prod(new_size)/np.prod(old_size))
+
+# The drawn vector triangle must connect its actual endpoints, and the normal
+# guide must show the same crystallite tilt as the representative cylinder.
+transfer = a['transfer_end']-a['transfer_start']
+incident = a['incident_vector_end']-a['incident_vector_start']
+outgoing = a['outgoing_vector_end']-a['outgoing_vector_start']
+checks['vector_triangle_error'] = float(np.max(np.abs(incident+transfer-outgoing)))
+checks['incident_vector_error'] = float(np.max(np.abs(incident-ki)))
+checks['transfer_selected_point_error'] = float(np.max(np.abs(transfer-a['exit_marker_q'])))
+checks['vector_endpoint_error'] = float(max(
+    np.max(np.abs(a['transfer_start']-a['incident_vector_end'])),
+    np.max(np.abs(a['transfer_end']-a['outgoing_vector_end'])),
+    np.max(np.abs(a['incident_vector_start']-a['outgoing_vector_start']))))
+normal_s, normal_c = a['tilt_normal_s'], a['tilt_normal_c']
+checks['normal_tilt_error'] = float(abs(
+    np.arccos(np.clip(normal_s@normal_c, -1, 1))-float(a['tilt_angle_rad'])))
+checks['tilted_normal_rotation_error'] = float(np.max(np.abs(
+    normal_c-a['representative_rotation_1']@normal_s)))
+guide = a['tilt_guide']; radius = np.linalg.norm(guide[0])
+checks['tilt_guide_endpoint_error'] = float(max(
+    np.max(np.abs(guide[0]/radius-normal_s)),
+    np.max(np.abs(guide[-1]/radius-normal_c))))
+checks['tilt_guide_radius_error'] = float(np.max(np.abs(np.linalg.norm(guide, axis=1)-radius)))
+assert all(checks[key] < tol for key in [
+    'vector_triangle_error', 'incident_vector_error', 'transfer_selected_point_error',
+    'vector_endpoint_error', 'normal_tilt_error', 'tilted_normal_rotation_error',
+    'tilt_guide_endpoint_error', 'tilt_guide_radius_error'])
+previous = np.load(ROOT / 'output/g_vector_notation_20261006/cylinder/geometry_arrays.npz')
+geometry_keys = [key for key in previous.files if key != 'profile_S']
+checks['prior_geometry_arrays_identical'] = all(
+    np.array_equal(a[key], previous[key], equal_nan=True) for key in geometry_keys)
+checks['prior_geometry_array_count'] = len(geometry_keys)
+assert checks['prior_geometry_arrays_identical']
 checks['pass'] = True
 (OUT/'verification.json').write_text(json.dumps(checks, indent=2)+'\n', encoding='utf-8')
 print(json.dumps(checks, indent=2))

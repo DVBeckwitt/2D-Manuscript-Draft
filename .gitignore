@@ -40,6 +40,8 @@ presentation_asset_library/releases/2026-09-11_v10/assets/cylinder_bridge_v3/Cyl
 !figures/intro/area_detector_overview_v2.pdf
 !figures/geometry/ewald_intensity_to_detector_mapping_v2.pdf
 !figures/mosaic/mosaic_integrated_journal.pdf
+!figures/mosaic/mosaic_signed_tilt_journal.pdf
+!figures/mosaic/mosaic_fibre_journal.pdf
 !figures/intro/area_detector_overview_classic.pdf
 !figures/intro/orientational_limits_journal.pdf
 !figures/intro/orientational_limits_compact.pdf
@@ -52,10 +54,22 @@ presentation_asset_library/releases/2026-09-11_v10/assets/cylinder_bridge_v3/Cyl
 !figures/results_ordered/presentation_v10_cases/bi2se3_profiles.pdf
 !figures/results_ordered/presentation_v10_cases/bi2te3_profiles.pdf
 !2D_Supplemental/figures/mosaic_measure_guide.pdf
+!2D_Supplemental/figures/mosaic_orientation_angles.pdf
 !2D_Supplemental/figures/profile_construction_guide.pdf
 !figures/correlated_effects/fig_bi2se3_reflectivity_profile.pdf
 !figures/geometry/cylinder_bridge_journal.pdf
 !figures/intro/area_detector_overview_journal.pdf
+!figures/geometry/ewald_selection_worked.pdf
+!figures/geometry/system_geometry_journal.pdf
+!figures/geometry/sample_goniometer_journal.pdf
+!figures/mosaic/mosaic_construction_20260929.pdf
+!figures/mosaic/mosaic_normals_and_tilt_journal.pdf
+!figures/mosaic/mosaic_orientation_angles_journal.pdf
+!figures/mosaic/radial_selection_20260929.pdf
+!figures/mosaic/radial_mechanisms_journal.pdf
+!figures/mosaic/bragg_arc_pixel_integration.pdf
+!figures/geometry/bragg_components_rotation.pdf
+!figures/geometry/ewald_sphere_introduction.pdf
 
 # Editor / OS temporary files.
 .DS_Store

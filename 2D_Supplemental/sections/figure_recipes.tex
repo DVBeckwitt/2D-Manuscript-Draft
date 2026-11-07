@@ -1,0 +1,68 @@
+\Needspace{10\baselineskip}
+\section{Mosaic distributions and figure settings}
+\label{sec:si_figure_recipes}
+\label{sec:si_mosaic_distribution}
+
+Normal tilts spread each basal-orientation ring into a band or cap on its Bragg sphere. The distribution of crystallite normals supplies the weights for this average. Figure settings and measured-profile extraction are specified separately below.
+
+\subsection{Normal distribution and orientation averaging}
+The crystallite-normal tilt $\alpha$ is measured from the substrate normal $\hat{\mathbf n}_s$. The azimuth $\phi$ rotates the tilted crystallite about sample $z$, and the basal angle $\beta$ rotates its lattice about the local normal $\hat{\mathbf n}_c$. \reviewtext{PFM21-07}{Carry the distinct basal and normal-azimuth rotation axes into the SI definition.}{The axes coincide when $\alpha=0$. Tilt carries the $\beta$ axis with $\hat{\mathbf n}_c$, while the $\phi$ axis remains along $\hat{\mathbf n}_s$.} All reciprocal vectors rotate together. The construction figures assign equal statistical weight to opposite normal directions. The directed finite-stack calculation for main-text Fig.~11 is specified separately in Sec.~\ref{subsec:si_joined_profile_fit}.
+
+Let $\sigma>0$ be the standard deviation of the unwrapped Gaussian and $\Gamma>0$ the half-width at half-maximum of the unwrapped Lorentzian. The integer $m$ labels periodic copies, and $Z_{\mathrm G}$ and $Z_{\mathrm L}$ are spherical normalization constants. With angles in radians, the wrapped Gaussian and Lorentzian profiles $\omega_{\mathrm G}$ and $\omega_{\mathrm L}$ are\cite{Levy1939Circular}
+\begin{equation}
+\begin{aligned}
+ \omega_{\mathrm G}(\alpha)
+ &=\frac{1}{Z_{\mathrm G}}\sum_{m=-\infty}^{\infty}
+       e^{-(\alpha+m\pi)^2/(2\sigma^2)},\\
+ \omega_{\mathrm L}(\alpha)
+ &=\frac{1}{Z_{\mathrm L}}
+       \frac{\sinh(2\Gamma)}{\cosh(2\Gamma)-\cos(2\alpha)}.
+\end{aligned}
+\label{eq:si_wrapped_mosaic_components}
+\end{equation}
+The Lorentzian expression is the closed form of the wrapped sum. \reviewtext{PFM21-08}{Preserve the common normal population and distinguish it from a prescribed profile for an individual reciprocal vector.}{Both profiles describe the same crystallite-normal population for every reflection. The Bragg-direction density follows from the orientation average below.}
+
+A tilt interval covers spherical area proportional to $\sin\alpha$. The constants $Z_{\mathrm G}$ and $Z_{\mathrm L}$ therefore satisfy
+\begin{equation}
+ \int_0^\pi\omega_{\mathrm G}(\alpha)\sin\alpha\,d\alpha
+ =\int_0^\pi\omega_{\mathrm L}(\alpha)\sin\alpha\,d\alpha=1.
+\label{eq:si_mosaic_component_normalization}
+\end{equation}
+For Lorentzian fraction $\rho\in[0,1]$, the mixed profile and probability for a normal direction are
+\begin{equation}
+\begin{aligned}
+ \omega(\alpha)&=(1-\rho)\omega_{\mathrm G}(\alpha)+\rho\omega_{\mathrm L}(\alpha),
+ \\[3pt]
+ dP_{\mathrm{normal}}&=\omega(\alpha)\sin\alpha\,d\alpha\,
+       \frac{d\phi}{2\pi}.
+\end{aligned}
+\label{eq:si_mosaic_orientation_probability}
+\end{equation}
+
+\begin{reviewchange}{PFM26-03-SI}{Replace the implicit angular part of an intensity average by the explicit normalized direction average. Separate the normal probability from the reflection-dependent density and retain one basal average.}
+For a fixed normal, uniform basal rotation with weight $d\beta/(2\pi)$ gives a non-specular ring or a $(00\ell)$ point. Let $\mathbf G'(\alpha,\beta,\phi)$ be the reciprocal vector after the common crystallite rotation, with fixed magnitude $G$. For a trial unit direction $\hat{\mathbf u}$ at polar angle $\alpha_G$, the spherical delta function $\delta_\Omega(\hat{\mathbf u},\hat{\mathbf v})$ selects $\hat{\mathbf u}=\hat{\mathbf v}$ and has unit integral over $d\Omega_G$. The Bragg-direction probability per solid angle is
+\begin{equation}
+ A_{hk\ell}(\alpha_G)=\int dP_{\mathrm{normal}}
+ \left[\frac{1}{2\pi}\int_0^{2\pi}
+ \delta_\Omega\!\left(\hat{\mathbf u},
+ \frac{\mathbf G'(\alpha,\beta,\phi)}{G}\right)d\beta\right].
+ \label{eq:si_mosaic_intensity_average}
+\end{equation}
+The normal integral covers $0\leq\alpha\leq\pi$ and $0\leq\phi<2\pi$ with the probability in Eq.~\eqref{eq:si_mosaic_orientation_probability}. The bracket is the normalized basal ring. Averaging it over the normals gives the bands and caps in main-text Fig.~7(c). Azimuthal symmetry makes the result a function of $\alpha_G$ alone. Integrating the spherical delta over $d\Omega_G$ gives $\int A_{hk\ell}\,d\Omega_G=1$.
+
+For positive $(00\ell)$, the reciprocal vector follows the normal and $A_{00\ell}(\alpha_G)=\omega(\alpha_G)/(2\pi)$. For non-specular reflections, the basal ring produces a reflection-dependent density from the same normal population. The isotropic limit $\omega=1/2$ gives $A_{hk\ell}=1/(4\pi)$ for every reflection. Ewald selection and the pixel boundary then select contributions from this density, as described in Sec.~\ref{subsec:si_pixel_acceptance}.
+\end{reviewchange}
+
+\subsection{Figure parameters and display settings}
+
+The schematics isolate how geometry and orientation change the scattering pattern. The following settings specify their physical construction and the separate intensity-to-color conversions.
+
+\paragraph{Mosaic construction.}
+The Gaussian construction ($\rho=0$) uses schematic reciprocal-space radii 1.00 for $(hk\ell)$ and 1.40 for $(00\ell)$. Panel (a) pairs one tilted platelet and its already $\beta$-averaged ring with the reciprocal-space tilt construction below. Panel (b) pairs three equally spaced azimuthal snapshots with their reciprocal-space rings below. Each ring is raised along its normal for clarity, with platelet and ring drawn at independent scales. Both undergo the same rotation about sample $z$. The $\alpha$ arc joins sample $z$ to the normal. Dashed initial and solid current normals share a pivot. Horizontal $\phi$ arcs follow their tips about sample $z$. The lower view in (a) compares the tilted ring and axial point with the gray untilted reference. Each ring in (b) retains the full $\beta$ average, and the axial point traces the teal circle. The examples illustrate a continuous ensemble. Equal opacity and the thicker ring tracking (a) carry no probability weight. The reciprocal-space views in (a--c) show only the upper hemisphere.
+
+Panel (c) displays the continuous Bragg-direction density, with black labels and leaders identifying the cap and band. Where visible surfaces overlap, the larger front- or back-surface value is shown. The density integrates to one over the full sphere, with half in each hemisphere. Gold and teal identify the reflections. For density $A$ in sr$^{-1}$, both colors use the dimensionless color coordinate $t=\ln(1+A/0.05)/\ln(1+25/0.05)$ and are mixed with white using fraction $0.94t$. The display hides values below $10^{-4}$ sr$^{-1}$ and leaves the density unchanged. The dashed neutral ring marks the rear surface.
+
+\Needspace{10\baselineskip}
+\subsection{Measured Bi\texorpdfstring{$_2$}{2}Se\texorpdfstring{$_3$}{3} transverse profile}
+\label{subsec:si_measured_transverse_profile}
+The $(003)$ azimuthal profile measures transverse spreading within a fixed scattering-angle band. At $5^\circ$ incidence, the selected region is $9.1^\circ\leq2\theta\leq9.6^\circ$ and $-8^\circ\leq\phi_f\leq6^\circ$. After subtracting the recorded dark pedestal of $12.418$ counts/pixel, intensity is averaged over accepted native-pixel area in $0.5^\circ$ bins of $\phi_f$. Images retain native proportions. For intensity $I$ in counts/pixel, the overview and detail display weak and strong features using the inverse-hyperbolic-sine transformations $\operatorname{asinh}(I/10)$ and $\operatorname{asinh}(I/100)$, with color limits 20--800 and 0--90000, respectively. The profiles use the counts before these display transformations.

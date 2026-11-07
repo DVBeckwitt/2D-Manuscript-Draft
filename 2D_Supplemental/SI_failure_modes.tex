@@ -28,6 +28,8 @@
 \setcitestyle{super,comma,numbers,sort&compress}
 \usepackage[dvipsnames]{xcolor}
 \usepackage[hidelinks]{hyperref}
+\usepackage{embedfile}
+\input{../advisor_review_macros.tex}
 
 % Keep paragraph headings at their semantic level, but display them as
 % unnumbered block headings rather than run-in headings.
@@ -57,26 +59,20 @@ quantitative X-ray area-detector modeling}
 \date{}
 
 
-% Explicit placeholders never load scientific results automatically.
-\newcommand{\siplaceholder}[2]{%
-  \fbox{\begin{minipage}[c][0.14\textheight][c]{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
-  \centering\small\textbf{Figure placeholder}\\[0.5em]
-  \textbf{#1}\\[0.6em]#2
-  \end{minipage}}%
-}
 \setcounter{tocdepth}{1}
 
 \begin{document}
+\embedfile[filespec={Bi2Se3\string_reference.cif},mimetype=chemical/x-cif,desc={Reference coordinates for the ordered-film structure illustration}]{data/Bi2Se3_reference.cif}
 \maketitle
-This Supporting Information follows the physical and experimental sequence of the main manuscript. Sections S1--S5 develop the diffraction model and its detector observable. Section S6 covers the ordered-film comparisons, followed by the PbI$_2$ extension in S7 and calibration, refinement, and uncertainty in S8.
+Measured profiles combine structural scattering, beam spread, crystallite orientations and detector acceptance. This supplement specifies their calculation, comparison with measurements, and figure settings.
 \tableofcontents
 \clearpage
 \input{sections/s1_geometry}
 \input{sections/s2_structure}
-\input{sections/s3_mosaic}
-\input{sections/s4_detector_profiles}
+\input{sections/figure_recipes}
 \input{sections/s5_optics}
 \input{sections/s6_ordered_results}
+\input{sections/continuous_rods}
 \input{sections/s7_pbi2}
 \input{sections/s8_refinement}
 \FloatBarrier

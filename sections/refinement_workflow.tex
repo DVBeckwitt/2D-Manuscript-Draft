@@ -1,13 +1,11 @@
 \section{Refinement workflow}
 \label{sec:refinement_workflow}
 
-Several parameter groups affect the same detector features. Detector distance changes their positions, sample alignment changes the incident condition, and mosaicity and source spread can both change widths. Refinement is staged to reduce compensation between parameter groups. Beam and detector quantities are established first, followed by sample alignment and orientation. Intensity differences are interpreted structurally after these geometric and angular constraints are established.
+Refinement is staged because geometry, source spread and mosaicity can change the same detector features. Table~\ref{tab:refinement_workflow} first uses beam measurements and diffraction from a calibrant with known reflection positions to constrain the instrument,\cite{Kieffer2020} then indexed reflections to establish sample alignment.\cite{SmilgiesLi2026IndexGIXS} Angular profiles constrain crystallite tilts before intensity differences are interpreted through the ordered structure or stacking correlations. Instrumental quantities are shared across measurements made in the same configuration, and each film has its own structural parameters.
 
-Table~\ref{tab:refinement_workflow} identifies the data and observables used at each stage. Instrumental parameters can be shared by measurements made in the same configuration. Sample-dependent parameters describe the film orientation, structural intensity, and, for PbI$_2$, stacking correlations.
-
-\begin{table}[!ht]
+\begin{table}[H]
   \centering
-  \caption{Staged refinement workflow. Steps 1--5 describe the ordered Bi$_2$Se$_3$ and Bi$_2$Te$_3$ test cases. Step 6 is the added PbI$_2$ extension for stacking-fault diffuse scattering. All sample images are dark-subtracted before the listed observables are formed. A quantitative comparison requires measured and directly calculated profiles to use the same calibrated coordinate map, finite integration limits, and normalization.}
+  \caption{Staged refinement workflow. Steps 1--5 organize the ordered Bi$_2$Se$_3$ and Bi$_2$Te$_3$ analysis. Step 6 adds the PbI$_2$ stacking-fault extension. Each acquisition requires specified background and detector corrections and intensity normalization. Parameters and objectives: SI Sec.~S8. A quantitative comparison uses measured and directly calculated observables with the same calibrated coordinate map, finite integration limits and normalization.}
   \label{tab:refinement_workflow}
   \scriptsize
   \setlength{\tabcolsep}{3pt}
@@ -19,39 +17,33 @@ Table~\ref{tab:refinement_workflow} identifies the data and observables used at 
     1 &
     Beam characterization &
     Direct-beam images at several detector distances &
-    Beam widths $w_x$, $w_z$ and divergences $\Delta\theta_x$, $\Delta\theta_z$ &
-    Incident phase space \\
+    Horizontal and vertical beam widths and angular divergences &
+    Incident beam distribution \\
     2 &
     Detector geometry calibration &
     Powder calibrant image &
-    Detector distance $D$, detector tilts $(\beta_D,\gamma_D)$, and beam center $(x_0,y_0)$ &
+    Sample-to-detector distance, detector tilts and beam center &
     Detector mapping \\
     3 &
     Sample alignment and goniometer misalignment &
     Indexed reflection centers from sample images &
-    Sample geometry $(\theta_i,z_B,z_S)$, in-plane rotation $\chi$, goniometer misalignment $(\alpha,\psi)$ &
+    Sample mounting, beam and sample heights, and goniometer-axis alignment &
     Detector-space peak positions \\
     4 &
     Mosaicity/profile refinement &
-    Selected off-specular ROIs, transverse $\phi_f$ profiles, and off-condition $r=0$ regions &
+    \reviewtext{G01}{PFM29-26: replaces compressed region labels with non-specular and (00l) terminology, explicitly locating the selected (00l) signal relative to the substrate specular direction.}{Selected non-specular regions, transverse $(00\ell)$ profiles in $\phi_f$, and $(00\ell)$ regions away from the substrate specular direction} &
     Narrow-core plus broad-component mosaic parameters &
-    Off-specular arc widths, transverse $\phi_f$ widths, and off-condition axial intensity \\
+    \reviewtext{G02}{PFM29-23 and PFM29-26: state which widths and intensities constrain mosaicity using the same physical reflection convention as the revised manuscript and supplement.}{Non-specular arc widths, transverse $\phi_f$ widths, and $(00\ell)$ intensity away from the substrate specular direction} \\
     5 &
     Ordered-film comparison &
-    Selected detector-space Bragg regions and $Q_z$ projections from fixed-$r$ trajectories &
-    Image-wise nuisance scales and constrained ordered-intensity parameters &
+    Selected Bragg regions and profiles along the reflection families &
+    Image intensity scales and ordered structural parameters &
     Selected Bragg-feature locations and apparent line shapes \\
     6 &
     PbI$_2$ diffuse extension &
-    Fixed-$Q_R$ diffuse regions, ordered-baseline residuals, and projected $Q_z$ profiles &
+    Diffuse rod regions and deviations from the ordered profiles &
     Stacking-fault probabilities or layer-pair correlation parameters &
-    Diffuse intensity along $Q_z$ and separation of ordered and disorder-derived scattering \\
+    Intensity redistribution between Bragg maxima \\
     \bottomrule
   \end{tabularx}
 \end{table}
-
-Direct-beam measurements constrain the beam distributions, and a powder calibrant establishes the detector mapping. Indexed sample reflections then constrain the sample pose. This geometric stage is related to detector-space indexing: it establishes where the scattering should appear before profile widths are interpreted.\cite{SmilgiesLi2026IndexGIXS}
-
-With geometry established, off-specular and transverse axial profiles constrain the orientation distribution. Radial axial intensity depends on finite-stack scattering, orientation selection, the source distribution, and the optical response. In the model controls described in Supporting Information Sec.~S3, the radial extension persists when the source is reduced to a single monochromatic incident ray. This result does not support assigning that extension to wavelength dispersion alone.
-
-A quantitative test of the ordered-film model requires directly calculated profiles integrated over the same finite regions as the measurements (Supporting Information Secs.~S4 and S6). For PbI$_2$, stacking variables are introduced after establishing each specimen's geometry and orientation. The added variables describe layer correlations and their effect on intensity along the rods. Source sampling is defined in Sec.~S1, finite integration in Sec.~S4, and refinement objectives, numerical convergence, and uncertainty propagation in Sec.~S8 of the Supporting Information.

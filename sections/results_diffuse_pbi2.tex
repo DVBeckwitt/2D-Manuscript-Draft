@@ -1,7 +1,9 @@
-\section{Results: diffuse scattering and stacking disorder in PbI\texorpdfstring{$_2$}{2}}
+\begin{samepage}
+\section{Diffuse-scattering results and stacking disorder in PbI\texorpdfstring{$_2$}{2}}
 \label{sec:results_pbi2}
 
-Figure~\ref{fig:pbi2_diffuse_cylinders} shows a CVD-grown PbI$_2$ film and a crop spanning the $r=0$ and $r=1$ reciprocal rods. The $r=1$ rod contains measurable intensity between the integer Bragg maxima, whereas the $r=0$ rod is dominated by sharp peaks and finite-thickness oscillations. This rod-dependent redistribution is the experimental motivation for the stacking-disorder model. The cylinder construction in Fig.~\ref{fig:continuous_rod_bridge} applies to both ordered and faulted stacks. Stacking faults change the correlations among trilayers and redistribute intensity within the existing continuous rod profile.
+Figure~\ref{fig:pbi2_diffuse_cylinders} shows a PbI$_2$ film grown by chemical vapor deposition and a reciprocal-space crop. A reciprocal rod follows the crystallite-normal direction at fixed basal indices $(h,k)$. The crop spans the $r=0$ and $r=1$ rods. The $r=1$ rod contains measurable intensity between the integer Bragg maxima, whereas the $r=0$ rod is dominated by sharp peaks and finite-thickness oscillations. This rod-dependent redistribution motivates the stacking-disorder model. Each structural layer is an I--Pb--I trilayer.\cite{Palosz1990} The model permits two trilayer orientations that exchange the upper and lower iodine-plane positions at fixed Pb position. Stacking faults change the correlations among these trilayers and redistribute intensity within the continuous rod profile.\par
+\end{samepage}
 
 \begin{figure}[H]
   \centering
@@ -9,66 +11,84 @@ Figure~\ref{fig:pbi2_diffuse_cylinders} shows a CVD-grown PbI$_2$ film and a cro
     \centering
     \includegraphics[width=\linewidth]{figures/results_pbi2/PbI2_detector.png}
   \end{minipage}
-  \caption{Measured PbI$_2$ diffraction image (right) and an enlarged region of interest (left). The direct-beam position defines the vertical $r=0$ trajectory. Diffuse intensity is visible between the ordered maxima on the neighboring $r=1$ rod, while the $r=0$ profile is insensitive to the basal-plane shifts included in the stacking model.}
+  \caption{Measured PbI$_2$ diffraction image (right) and an enlarged region of interest (left). The direct-beam position defines the vertical $r=0$ trajectory. Diffuse intensity is visible between the ordered maxima on the neighboring $r=1$ rod, while the $r=0$ profile is invariant under the basal-plane shifts included in the stacking model.}
   \label{fig:pbi2_diffuse_cylinders}
 \end{figure}
 
-The contrast between the two rods identifies the structural information carried by the diffuse intensity. A forward basal-plane shift $\mathbf s=(1/3,2/3)$ multiplies the amplitude of one $(h,k)$ rod by
+The contrast between the two rods identifies the structural information carried by the diffuse intensity. A trilayer's lateral position is called its registry. A forward fractional basal-plane shift $\mathbf s=(s_x,s_y)=(1/3,2/3)$ has components along the two basal lattice vectors. It multiplies the amplitude of one $(h,k)$ rod by the registry phase $\omega_{hk}$,
 \begin{equation}
   \omega_{hk}=\exp\!\left[2\pi i(hs_x+ks_y)\right]
   =\exp\!\left[\frac{2\pi i}{3}(h+2k)\right].
   \label{eq:pbi2_registry_phase}
 \end{equation}
-For rods satisfying $h+2k=3m$, with integer $m$, the registry phase is unity and the two trilayer orientations have identical amplitudes in the present model. These rods, including the $r=0$ and $r=3$ families, are insensitive to the included stacking changes at fixed stack length and trilayer structure. On stacking-sensitive rods, including $r=1$, faults modify layer-pair interference and redistribute intensity between the ordered maxima.
+For integer $m$, rods satisfying $h+2k=3m$ have unity registry phase and identical amplitudes for the two trilayer orientations in the present model. These rods, including the $r=0$ and $r=3$ families, retain the same intensity under the included stacking changes at fixed stack length and trilayer structure. On stacking-sensitive rods, including $r=1$, faults modify layer-pair interference and redistribute intensity between the ordered maxima.
 
 \subsection{From stacking faults to rod intensity}
 \label{sec:pbi2_transition_model}
 
-The structural unit is one I--Pb--I trilayer. Its state is described by a basal-plane position $\rho\in\{0,1,2\}$ and an orientation $\sigma\in\{+,-\}$. The ordered 2H, 4H, and 6H parents are deterministic sequences of these six possible layer states. Figure~\ref{fig:pbi2_transition_states} renders the corresponding cycles as projected I--Pb--I stacks. Read from bottom to top, they are $0F_+\rightarrow0F_+$ for 2H, $0F_+\rightarrow1F_-\rightarrow0F_+$ for 4H, and $0F_+\rightarrow1F_+\rightarrow2F_+\rightarrow0F_+$ for 6H. The existence and crystallographic stacking sequences of these parent polytypes are established experimentally.\cite{Minagawa1975,Palosz1990}
+Polytypes are ordered structures that differ in their layer-stacking sequence. Figure~\ref{fig:pbi2_transition_states} shows the 2H, 4H and 6H polytypes used as parent sequences in the model. Experimental studies establish the 2H and 4H structures\cite{Minagawa1975,Palosz1990} and identify 6H-PbI$_2$ during perovskite degradation.\cite{Alberti2019}
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\linewidth]{figures/results_pbi2/transition_matrix/pbi2_parent_stacking_redesigned.pdf}
-  \caption{Ordered PbI$_2$ parent stacks: (a) 2H, (b) 4H, and (c) 6H. Each shows six I--Pb--I trilayers, read upward along $c$. Gray and purple circles denote Pb and I, and solid segments connect projected Pb--I neighbors. In $\rho F_\sigma$, $\rho=0,1,2$ denotes fractional basal translations $(0,0)$, $(1/3,2/3)$, and $(2/3,1/3)$, respectively. The upper key compares orientations $F_+$ and $F_-$, which exchange the upper and lower iodine-plane positions at fixed Pb registry. Labels $a$, $d_+$, and $b_+$ identify one parent interface event in each panel, as defined in the text. Brackets enclose repeats of one, two, and three trilayers, respectively.}
+  \caption{Ordered PbI$_2$ parent stacks for (a) 2H, (b) 4H, and (c) 6H. Each shows six I--Pb--I trilayers, read upward along $c$. Gray and purple circles denote Pb and I, and solid segments connect projected Pb--I neighbors. The two orientations $\sigma=+,-$ have trilayer amplitudes $F_\sigma$. The position label $\rho=0,1,2$ denotes fractional basal translations $(0,0)$, $(1/3,2/3)$, and $(2/3,1/3)$, respectively. Each state is labeled $\rho F_\sigma$. The upper key compares the corresponding orientations, which exchange the upper and lower iodine-plane positions at fixed Pb registry. The parent interface $a$ preserves position and orientation, $d_+$ shifts the next trilayer and reverses its orientation, and $b_+$ shifts it while preserving orientation. Brackets enclose repeats of one, two, and three trilayers, respectively.}
   \label{fig:pbi2_transition_states}
 \end{figure}
 
-Adjacent trilayers are connected by five allowed interface events. The event $a$ leaves the basal-plane position and orientation unchanged. The events $b_+$ and $b_-$ shift the next trilayer forward or backward without changing its orientation, while $d_+$ and $d_-$ combine those shifts with an orientation change. A change of orientation without a basal-plane shift is excluded. The parent events are $a$ for 2H, $d_+$ for 4H, and $b_+$ for 6H. Reversing the shift direction gives the symmetry-related handed counterparts.
+A stacking fault changes the next trilayer's position or orientation relative to its parent sequence. Repeated faults change the phase relation between separated layers. A transition matrix propagates these interface events to calculate the correlation (SI Sec.~S7).\mbox{\cite{HendricksTeller1942,KakinokiKomura1954,KakinokiKomura1965,Hart2018}}
 
-A stacking fault is represented as a local departure from the selected parent event. For a parent-rich population $j\in\{2H,4H,6H\}$, the equal-alternative template is
+Let $L$ be the dimensionless continuous coordinate along the crystallite-normal reciprocal rod, with integer Bragg orders at $L=\ell$. The rod intensity follows from correlations between trilayers separated by $\Delta$ interfaces. For a parent-rich population $j\in\{2H,4H,6H\}$, let $C_{hk}^{(j)}(\Delta,L)$ be the disorder-averaged scattering correlation, averaged over all layer pairs at that separation. Let $N$ be the number of trilayers, $d$ their normal separation, and $q_z=2\pi L/c$ the crystallite-frame momentum-transfer component along the rod. Write the finite-stack rod intensity per trilayer and per unit $L$ as $S_{hk}^{(j)}(L)$ and its individual-trilayer contribution as $S_{\mathrm{self},hk}^{(j)}(L)$. With $\operatorname{Re}$ denoting the real part,
 \begin{equation}
-  p_j(\text{parent event})=1-\epsilon_j,
-  \qquad
-  p_j(\text{each alternative})=\frac{\epsilon_j}{4}.
-  \label{eq:pbi2_fault_parameterization}
-\end{equation}
-Thus $\epsilon_j$ is the effective per-interface probability of departing from the selected parent event under this template. Its interpretation depends on the selected transition template. The transition matrix propagates these events over multiple layer separations and calculates the phase-weighted pair correlation for each $(h,k)$ rod. The complete six-state construction, its exact rod-dependent reduction, and the finite-stack derivation are given in Supporting Information Sec.~S7.\cite{HendricksTeller1942,KakinokiKomura1954,KakinokiKomura1965,Hart2018}
-
-The main physical quantity is the correlation between trilayers separated by $\Delta$ interfaces. Let $C_{hk}^{(j)}(\Delta;L,\lambda_s)$ be the disorder-averaged scattering correlation, averaged over all layer pairs at that separation, for population $j$. Let $N$ be the number of trilayers, $d$ their normal separation, and $q_z=2\pi L/c$ the crystallite-frame momentum-transfer component along the rod. The corresponding finite-stack rod intensity can be written as
-\begin{equation}
-  S_{hk}^{(j)}(L,\lambda_s)
-  =S_{\mathrm{self},hk}^{(j)}(L,\lambda_s)
+  S_{hk}^{(j)}(L)
+  =S_{\mathrm{self},hk}^{(j)}(L)
   +\frac{2}{N}\operatorname{Re}\sum_{\Delta=1}^{N-1}
-  (N-\Delta)C_{hk}^{(j)}(\Delta;L,\lambda_s)e^{iq_zd\Delta}.
+  (N-\Delta)C_{hk}^{(j)}(\Delta,L)e^{iq_zd\Delta}.
   \label{eq:pbi2_pair_correlation_intensity}
 \end{equation}
-The first term is the intensity scattered by the individual trilayers. The second is their interference, grouped by separation $\Delta$. An ordered parent preserves a periodic correlation over long separations and gives sharp maxima with finite-stack fringes. Fault events dephase or shorten that periodic correlation and transfer intensity into the diffuse regions between the maxima.
+The second term is interference between trilayers, grouped by separation $\Delta$. An ordered parent preserves a periodic correlation over long separations and gives sharp maxima with finite-stack fringes. Fault events dephase or shorten that periodic correlation and transfer intensity into the diffuse regions between the maxima.
 
-The 2H-, 4H-, and 6H-rich populations are treated as mutually incoherent, so their intensities are combined as
+\Needspace{5\baselineskip}
+Let $w_j$ be the fraction of the population associated with parent $j$. These populations scatter incoherently, so their intensities add to give the population-averaged rod intensity $S_{hk}(L)$:
 \begin{equation}
-  S_{hk}(L,\lambda_s)=
-  \sum_{j\in\{2H,4H,6H\}}w_jS_{hk}^{(j)}(L,\lambda_s),
+  S_{hk}(L)=
+  \sum_{j\in\{2H,4H,6H\}}w_jS_{hk}^{(j)}(L),
   \qquad w_{2H}+w_{4H}+w_{6H}=1.
   \label{eq:pbi2_population_sum}
 \end{equation}
-This population-weighted $S_{hk}(L,\lambda_s)$ replaces the ordered finite-stack rod intensity introduced in Sec.~\ref{sec:structure_factor}. The subsequent powder-cylinder formation, mosaic broadening, Ewald selection, optical weighting, detector mapping, and finite-region integration are unchanged.
+This population-weighted $S_{hk}(L)$ supplies the rod intensity for the orientation average and detector mapping in Sec.~\ref{sec:continuous_rod_bridge}.
 
+\subsection{Continuous rod intensity and Ewald selection}
+\label{sec:continuous_rod_bridge}
+
+\begin{reviewchange}{R04}{Author follow-up 2026-10-16: develop continuous-rod geometry after the diffuse-scattering and stacking discussion, before the selected PbI2 cases. Retain the illustrative Gaussian profile and SI normalization.}
+The continuous intensity supplied by stacking correlations must be mapped to outgoing directions before calculating a detector image. The reciprocal vector $\mathbf G_{hk}(L)$ at coordinate $L$ is
+\begin{equation}
+  \mathbf G_{hk}(L)=h\mathbf a^*+k\mathbf b^*+L\mathbf c^*,
+  \label{eq:continuous_reciprocal_rod}
+\end{equation}
+with integer Bragg orders at $L=\ell$. This intrinsic coordinate follows the crystallite normal, while $L_{\mathrm{proj}}$ follows the substrate normal. The structural intensity per unit $L$, $S_{hk}(L)$, assigns weight $S_{hk}(L)dL$ to a small rod interval. For a non-specular rod, uniform basal rotation spreads this weight around a ring at fixed $L$. The rings at successive $L$ form a cylinder. SI Sec.~S6.2 gives the normalization and conversion to cylinder surface density.
+
+Crystallite-normal tilts rotate the entire cylinder and its intensity profile about the reciprocal origin. Each point moves on its own Bragg sphere. The same crystallite-normal distribution averages these rotations, preserving each rod interval's weight before Ewald selection and detector acceptance. Basal rotation is already included in the cylinder.
+
+\Needspace{0.95\textheight}
+Figure~\ref{fig:continuous_rod_bridge} shows this geometry using a prescribed Gaussian profile along the rod. Its longitudinal width is an input to the construction. Normal tilt rotates that profile together with the crystallite.
+\end{reviewchange}
+
+\begin{figure}[H]
+  \centering
+  \captionsetup{font={footnotesize,stretch=1.0}}
+  \includegraphics[width=5.5in]{figures/geometry/cylinder_bridge_journal.pdf}
+  \caption[Continuous rod scattering and Ewald selection]{Continuous-rod intensity and Ewald selection. (a) Uniform basal rotation forms a ring at each Bragg order. Reflections with the same $r$ share a radius, while different orders $\ell$ lie at different heights. The gray Bragg sphere through $\ell=1$ is centered at $O$. (b) The prescribed Gaussian profile $S_{hk}(L)$, scaled to unit maximum, weights the rod and its basal average into an $r=1$ cylinder. (c) Three representative orientations rotate the complete cylinder and profile. The angle $\alpha$ separates the substrate and crystallite normals, $\hat{\mathbf n}_s$ and $\hat{\mathbf n}_c$. Teal curves show the tilted intersections with the Ewald sphere. (d) Rod intensity and orientation probability weight intersections across the orientation ensemble, producing localized bright regions. Matching dashed curves in (c,d) identify the aligned reference. Blue and orange arrows are $\mathbf k_i$ and $\mathbf k_f$, and the black arrow completes $\mathbf k_i+\mathbf G'=\mathbf k_f$. Drawing weights, profile normalization and parameters are given in SI Sec.~S6.}
+  \label{fig:continuous_rod_bridge}
+\end{figure}
+
+\par
+
+\Needspace{0.95\textheight}
 \subsection{Selected PbI$_2$ cases}
 \label{sec:pbi2_model_hierarchy}
 
-Figure~\ref{fig:pbi2_disorder_hierarchy} compares the 2H specimens GD1 with little mosaic disorder and SiD1 with stronger mosaic spread. Figure~\ref{fig:pbi2_polytype_cases} groups B4 with 2H and 6H contributions and Clean1 with a description including 4H. Each case pairs measured-minus-background and simulated detector images with rod profiles. The cases distinguish changes in angular spread from changes in the sequence of off-axis maxima associated with stacking.
-
-The off-axis rows show both detector sides of the $r=1$, $r=3$, and $r=4$ families against projected $L_{\mathrm{proj}}$. The axial row uses detector $2\theta$. Dark points and connecting lines denote data minus background. Gray bands show the source-labeled data uncertainty, while pale gray regions lie outside the comparison interval. Dashed vertical lines mark the ideal Bragg positions of the indicated parent polytypes.
+The specimen labels GD1, SiD1, B4 and Clean1 identify the four selected PbI$_2$ films. Figure~\ref{fig:pbi2_disorder_hierarchy} compares the 2H specimens GD1 with little mosaic disorder and SiD1 with stronger mosaic spread. Figure~\ref{fig:pbi2_polytype_cases} groups B4 with 2H and 6H contributions and Clean1 with a description including 4H. Each case pairs measured-minus-background and simulated detector images with rod profiles. The cases distinguish changes in angular spread from changes in the sequence of non-specular maxima associated with stacking.
 
 \begin{figure}[H]
   \centering
@@ -76,9 +96,9 @@ The off-axis rows show both detector sides of the $r=1$, $r=3$, and $r=4$ famili
   \begin{subfigure}{\linewidth}
     \phantomsubcaption\label{fig:pbi2_case_a}
     \phantomsubcaption\label{fig:pbi2_case_b}
-    \includegraphics[width=\linewidth]{figures/results_pbi2/pbi2_2h_compact.pdf}
+    \reviewfigure{PFM21-22-PbI2-figure}{CHANGED: Solid fit lines, a 0.01 display floor, every visible decade and clearer uncertainty display. Detector panels, numerical arrays and selection masks are preserved.}{\includegraphics[width=\linewidth]{figures/results_pbi2/pbi2_2h_compact.pdf}}
   \end{subfigure}
-  \caption{Mosaic-disorder comparison for 2H PbI$_2$: (a) GD1 with little mosaic disorder and (b) SiD1 with strong mosaic disorder. The upper pairs show measured intensity minus background and simulated detector intensity, with a separate asinh color scale for each specimen. SiD1 shows more extended angular arcs. Below, $-$ and $+$ distinguish detector branches. Each row shares one intensity scale across both specimens. Dark curves show data minus background, gray bands show conditional $\pm1\sigma$ uncertainty, and gray regions are excluded. Blue dashed guides mark ideal 2H positions. Off-axis profiles use projected $L$, and $r=0$ uses detector $2\theta$. All profile ordinates use signed asinh scaling with width 1 count per pixel area, retaining the original intensity units.}
+  \caption{\reviewtext{PFM21-22-PbI2}{CHANGED: Extend solid fit lines, the 0.01 display floor, clear uncertainty labels and removal of exclusion shading to the PbI2 comparisons; all numerical arrays and selections are preserved.}{Mosaic-disorder comparison for 2H PbI$_2$ using (a) GD1 with little mosaic disorder and (b) SiD1 with strong mosaic disorder. The upper pairs show measured intensity minus background and simulated detector intensity, as $12\times12$-pixel area averages on a common logarithmic color scale within each specimen. SiD1 shows more extended angular arcs. Below, $-$ and $+$ distinguish detector branches. Corresponding rows share axes across specimens and sides. Dark markers show accepted measured bins after background subtraction, with thin bars for counting uncertainty $\pm\sigma_{\mathrm{count}}$, including dark-frame noise where applicable. Orange solid lines show the fitted simulation. Faint gray bands span $\pm\sigma$, combining counting uncertainty and background sensitivity (SI Sec.~S8.3). Blue dashed guides mark ideal 2H positions. Non-specular profiles use $L_{\mathrm{proj}}$ (Projected $L$), and $r=0$ uses $L=2c\sin\theta/\lambda$. Ordinates are logarithmic in net counts per native-pixel area, displayed from 0.01 upward. Bars and bands extending below the plotting range terminate at its lower edge.}}
   \label{fig:pbi2_disorder_hierarchy}
 \end{figure}
 
@@ -88,8 +108,8 @@ The off-axis rows show both detector sides of the $r=1$, $r=3$, and $r=4$ famili
   \begin{subfigure}{\linewidth}
     \phantomsubcaption\label{fig:pbi2_case_c}
     \phantomsubcaption\label{fig:pbi2_case_d}
-    \includegraphics[width=\linewidth]{figures/results_pbi2/pbi2_polytypes_compact.pdf}
+    \reviewfigure{PFM21-22-polytypes-figure}{CHANGED: Apply the same profile-display revision to B4 and Clean1, preserving detector panels, numerical arrays and selection masks.}{\includegraphics[width=\linewidth]{figures/results_pbi2/pbi2_polytypes_compact.pdf}}
   \end{subfigure}
-  \caption{PbI$_2$ cases with additional polytype contributions: (a) B4 and (b) Clean1. Conventions follow Fig.~\ref{fig:pbi2_disorder_hierarchy}, with shared profile axes and a separate detector color scale for each specimen. The $r=1$ row is logarithmic, and the other rows use signed asinh scaling. Blue, teal, and purple dashed guides identify ideal 2H, 6H, and 4H positions. Coincident positions use interleaved colors. Additional off-axis maxima motivate stacking descriptions beyond a single ordered 2H parent.}
+  \caption{\reviewtext{PFM21-22-polytypes}{CHANGED: Apply the same profile-display revision and fitted simulation terminology while preserving all source values.}{PbI$_2$ cases (a) B4 and (b) Clean1 with additional polytype contributions. Conventions follow Fig.~\ref{fig:pbi2_disorder_hierarchy}, with logarithmic profile ordinates, shared corresponding-row axes and separate detector color limits for each specimen. Orange solid lines show the fitted simulation. Blue, teal, and purple dashed guides identify ideal 2H, 6H, and 4H positions. Coincident positions use interleaved colors. Additional non-specular maxima motivate stacking descriptions beyond a single ordered 2H parent.}}
   \label{fig:pbi2_polytype_cases}
 \end{figure}

@@ -36,50 +36,10 @@ def export(fig, name):
                    'minimum_line_width_pt':0.5, 'png_dpi':600}
     plt.close(fig)
 
-# The angle density is normalized on the full periodic domain, before cropping.
-sigma, gamma, tail = np.deg2rad(1), np.deg2rad(2), .2
-def gaussian(a):
-    return sum(np.exp(-.5*((np.asarray(a)+2*np.pi*q)/sigma)**2)/(np.sqrt(2*np.pi)*sigma) for q in range(-2,3))
-def lorentzian(a):
-    return np.sinh(gamma)/(2*np.pi*(np.cosh(gamma)-np.cos(a)))
-rad_per_degree = np.pi/180
-signed_x = np.linspace(-12,12,2401)
-folded_x = np.linspace(0,12,1201)
-def curves(x, fold):
-    g = fold*(1-tail)*gaussian(np.deg2rad(x))*rad_per_degree
-    l = fold*tail*lorentzian(np.deg2rad(x))*rad_per_degree
-    return g, l, g+l
-fig, axes = plt.subplots(1,3,figsize=(WIDTH_IN,2.6))
-fig.subplots_adjust(left=.09,right=.975,bottom=.23,top=.76,wspace=.51)
-for i,(ax,x,fold) in enumerate(zip(axes,[signed_x,folded_x,folded_x],[1,2,2])):
-    for y,color,label,style in zip(curves(x,fold),[purple,amber,'#202020'],
-                                 ['Weighted Gaussian','Weighted Lorentzian','Sum'],['--','-.','-']):
-        ax.plot(x,y,color=color,lw=1.1,ls=style,label=label)
-    ax.set_title(f'({chr(97+i)})',loc='left',pad=7,fontweight='bold')
-    ax.set_xlabel(r'$\Delta\theta$ (deg)' if i==0 else r'$\alpha$ (deg)')
-    ax.set_xlim(x[0],x[-1])
-    ax.set_xticks([-10,0,10] if i==0 else [0,4,8,12])
-    ax.spines[['top','right']].set_visible(False)
-    if i<2:
-        ax.set_ylim(0,.8)
-        ax.set_yticks([0,.2,.4,.6,.8])
-    else:
-        ax.set_yscale('log'); ax.set_ylim(1e-5,1)
-        ax.set_yticks([1e-5,1e-3,1e-1,1])
-axes[0].set_ylabel(r'Density (deg$^{-1}$)')
-axes[2].set_ylabel(r'Density (deg$^{-1}$)')
-fig.legend(*axes[0].get_legend_handles_labels(),loc='upper center',bbox_to_anchor=(.5,1),ncol=3)
-export(fig,'mosaic_measure_guide')
-mass_g = 2*quad(gaussian,0,np.pi,epsabs=1e-11)[0]
-mass_l = 2*quad(lorentzian,0,np.pi,epsabs=1e-11)[0]
-assert abs(mass_g-1)<1e-10 and abs(mass_l-1)<1e-10
-checks['mosaic_probabilities']={'gaussian_mass':mass_g,'lorentzian_mass':mass_l,
-                              'mixture_mass':(1-tail)*mass_g+tail*mass_l,
-                              'parameters_are_illustrative':True,
-                              'sigma_deg':1,'gamma_deg':2,'tail_weight':tail}
-np.savez(QA/'mosaic_guide_analytic_curves.npz',signed_angle_deg=signed_x,
-         signed_curves=np.array(curves(signed_x,1)),folded_angle_deg=folded_x,
-         folded_curves=np.array(curves(folded_x,2)))
+# Keep the mosaic guide consistent with the spherical law in SI S3.
+import runpy
+mosaic_renderer = runpy.run_path(str(ROOT / 'scripts/render-mosaic-measure-guide.py'))
+checks['mosaic_probabilities'] = mosaic_renderer['render_mosaic_guide'](OUT, QA / 'spherical_mosaic')
 
 # Geometric band mapping: v=y-f(x), projected drawing coordinate=x. No synthetic intensity is used.
 fig = plt.figure(figsize=(WIDTH_IN,2.35))

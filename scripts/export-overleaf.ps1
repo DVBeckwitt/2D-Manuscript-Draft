@@ -284,6 +284,10 @@ function Rewrite-StagedTeX {
     param([string]$StagedTexPath)
 
     $text = Get-Content -Raw -LiteralPath $StagedTexPath
+    # Inline the shared review helpers so the package retains three root files.
+    $reviewMacros = Get-Content -Raw -LiteralPath (Join-Path $repoRoot 'advisor_review_macros.tex')
+    $text = $text.Replace('\input{advisor_review_macros.tex}', $reviewMacros)
+    $text = $text.Replace('\input{../advisor_review_macros.tex}', $reviewMacros)
     $rasterReferencePattern = '(?<path>(?:\.\./)?(?:[A-Za-z0-9_.-]+/)*[A-Za-z0-9_.-]+)\.(?:png|jpe?g|eps)'
     $text = [System.Text.RegularExpressions.Regex]::Replace(
         $text,
@@ -447,7 +451,8 @@ if (-not $cacheVersionMatches) {
 $sourceFiles = @(
     'main.tex',
     'latexmkrc',
-    'bibliography/references.bib'
+    'bibliography/references.bib',
+    '2D_Supplemental/data/Bi2Se3_reference.cif'
 )
 $sourceFiles += Get-ChildItem -LiteralPath (Join-Path $repoRoot 'sections') -Filter '*.tex' -File |
     ForEach-Object { 'sections/' + $_.Name }
@@ -539,6 +544,7 @@ $supplementText = Get-Content -Raw -LiteralPath $supplementPath
 $supplementText = $supplementText.Replace('\input{sections/', '\input{2D_Supplemental/sections/')
 $supplementText = $supplementText.Replace('\bibliography{../bibliography/references}', '\bibliography{bibliography/references}')
 $supplementText = $supplementText.Replace('\graphicspath{{figures/}{../figures/}{./}}', '\graphicspath{{2D_Supplemental/}{figures/}{./}}')
+$supplementText = $supplementText.Replace('{data/Bi2Se3_reference.cif}', '{2D_Supplemental/data/Bi2Se3_reference.cif}')
 Set-Content -LiteralPath (Join-Path $PackageDirectory 'supporting_information.tex') -Value $supplementText -Encoding utf8
 Remove-Item -LiteralPath $supplementPath
 

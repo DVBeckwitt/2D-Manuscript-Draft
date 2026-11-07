@@ -4,7 +4,7 @@ Builds the complete Supporting Information, or the archived note on request.
 
 .DESCRIPTION
 Keeps incremental LaTeX build state under build_codex/supplement. The active SI
-uses eight editable sections and no longer appends the historical note PDF.
+uses seven editable sections and no longer appends the historical note PDF.
 Use -NoteOnly to rebuild that preserved archive separately. Figure-regeneration
 scripts are optional and are not run by this helper.
 

@@ -1,0 +1,75 @@
+% Review markup is inert in the clean manuscript and active in review wrappers.
+\newif\ifreviewedits
+\ifdefined\AdvisorReviewMode\revieweditstrue\else\revieweditsfalse\fi
+\definecolor{reviewred}{RGB}{172,24,36}
+% A dated review can select one comment prefix without exposing old markup.
+\newif\ifreviewthis
+\def\reviewtakeprefix#1-#2\relax{#1}
+\newcommand{\reviewselect}[1]{%
+  \reviewthisfalse
+  \ifreviewedits
+    \ifdefined\AdvisorReviewPrefix
+      \edef\reviewidprefix{\reviewtakeprefix#1-\relax}%
+      \ifnum\pdfstrcmp{\reviewidprefix}{\AdvisorReviewPrefix}=0
+        \reviewthistrue
+      \fi
+    \else\reviewthistrue\fi
+  \fi
+}
+\newcommand{\reviewanchor}[2]{%
+  \begingroup\reviewselect{#1}%
+  \ifreviewthis
+    % Exact-layout reviews must not start a paragraph before display math.
+    \ifdefined\AdvisorReviewExactLayout\else\leavevmode\fi
+    \pdfannot width 0pt height 0pt depth 0pt {%
+      /Subtype /Text
+      /T (Advisor revision)
+      /Contents (\pdfescapestring{#1: \detokenize{#2}})
+      /NM (\pdfescapestring{#1})
+      /Name /Comment /C [0.675 0.094 0.141] /F 4
+    }%
+  \fi
+  \endgroup
+}
+\newenvironment{reviewchange}[2]{%
+  \par\begingroup
+  \reviewselect{#1}\ifreviewthis\color{reviewred}\reviewanchor{#1}{#2}\fi
+}{\par\endgroup}
+\DeclareRobustCommand{\reviewtext}[3]{%
+  \begingroup
+  \reviewselect{#1}\ifreviewthis\color{reviewred}\reviewanchor{#1}{#2}\fi
+  #3\endgroup
+}
+% Continue a change already explained nearby without repeating its side card.
+\DeclareRobustCommand{\reviewcontinuation}[2]{%
+  \begingroup
+  \reviewselect{#1}\ifreviewthis\color{reviewred}\fi
+  #2\endgroup
+}
+\newsavebox{\reviewfigurebox}
+\newcommand{\reviewfigure}[3]{%
+  \begingroup\reviewselect{#1}%
+  \ifreviewthis
+    \begingroup\color{reviewred}\reviewanchor{#1}{#2}%
+    \setlength{\fboxsep}{1.5pt}\setlength{\fboxrule}{0.8pt}%
+    \ifdefined\AdvisorReviewExactLayout
+      % Box the original once at its clean width. The frame has zero layout
+      % dimensions, so it cannot shrink the figure or alter float placement.
+      \sbox{\reviewfigurebox}{#3}%
+      \leavevmode
+      \smash{\rlap{\kern-\dimexpr\fboxsep+\fboxrule\relax
+        \fbox{\phantom{\usebox{\reviewfigurebox}}}}}%
+      \usebox{\reviewfigurebox}%
+    \else
+      \fbox{\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}%
+        \centering #3\end{minipage}}%
+    \fi
+    \endgroup
+  \else #3\fi
+  \endgroup
+}
+\pdfstringdefDisableCommands{%
+  \def\reviewtext#1#2#3{#3}%
+  \def\reviewcontinuation#1#2{#2}%
+  \def\reviewanchor#1#2{}%
+}
