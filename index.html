@@ -16,11 +16,17 @@
     a:hover { color: #8d3c12 }
     a:focus-visible { outline: 3px solid #ad5228; outline-offset: .3rem }
     .file { display: flex; gap: .5rem 1rem; flex-wrap: wrap; align-items: baseline; justify-content: space-between; border-top: 1px solid #bdcdcf; padding: 1.1rem 0 }
-    .file a { font-size: 1.14rem; font-weight: 600 }
+    .read { font-size: 1.14rem; font-weight: 600 }
+    .download { font-size: .9rem; white-space: nowrap }
+    .meta { display: block; margin-top: .25rem }
     .meta { font-size: .88rem; color: #496072 }
     aside { border-top: 1px solid #bdcdcf; padding-top: 1.4rem; margin-top: 1rem }
-    aside p { max-width: 62ch; margin: .45rem 0 0 }
+    aside p { max-width: 62ch; margin: .8rem 0 0; color: #385365; font-size: .94rem }
     aside .file { border: 0; padding: 0 }
+    @media (max-width: 26rem) {
+      main { padding: 1.25rem }
+      .file { align-items: flex-start; flex-direction: column; gap: .35rem }
+    }
   </style>
 </head>
 <body>
@@ -30,19 +36,28 @@
       <h1>Quantitative X-ray area-detector modeling of two-dimensional powder diffraction in layered van der Waals films</h1>
     </header>
     <div class="file">
-      <a href="main.pdf" type="application/pdf">Manuscript</a>
-      <span class="meta">PDF · 34 pages · 16.5 MB</span>
+      <div>
+        <a class="read" href="view.html?file=main.pdf">Manuscript</a>
+        <span class="meta">34 pages · 16.5 MB</span>
+      </div>
+      <a class="download" href="main.pdf" download aria-label="Download the manuscript PDF">Download PDF</a>
     </div>
     <div class="file">
-      <a href="SI_failure_modes.pdf" type="application/pdf">Supporting information</a>
-      <span class="meta">PDF · 34 pages · 1.4 MB</span>
-    </div>
-    <aside aria-label="Figure preview">
-      <div class="file">
-        <a href="Manuscript-synthetic-figure-preview.pdf" type="application/pdf">Synthetic figure preview</a>
-        <span class="meta">PDF · 34 pages · 16.8 MB</span>
+      <div>
+        <a class="read" href="view.html?file=SI_failure_modes.pdf">Supporting information</a>
+        <span class="meta">34 pages · 1.4 MB</span>
       </div>
-      <p>This layout preview includes synthetic illustrations and empirical fits. See the note on page 34 for details. Use the manuscript above to compare the measurements with the model calculations.</p>
+      <a class="download" href="SI_failure_modes.pdf" download aria-label="Download the supporting information PDF">Download PDF</a>
+    </div>
+    <aside aria-label="Beta manuscript">
+      <div class="file">
+        <div>
+          <a class="read" href="view.html?file=beta_main.pdf">Beta manuscript</a>
+          <span class="meta">34 pages · 16.8 MB</span>
+        </div>
+        <a class="download" href="beta_main.pdf" download aria-label="Download the beta manuscript PDF">Download PDF</a>
+      </div>
+      <p>The beta includes synthetic illustrations and empirical fits for figure review. See the <a href="view.html?file=beta_main.pdf#page=34">note on page 34</a>. Use the main manuscript for comparisons with the physics model.</p>
     </aside>
   </main>
 </body>
