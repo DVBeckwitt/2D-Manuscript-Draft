@@ -1,20 +1,39 @@
 %
 %
 %
-\begin{tikzpicture}[inner sep=0pt,outer sep=0pt,font=\footnotesize]
+\begingroup
+\definecolor{pbInk}{HTML}{142E42}
+\definecolor{pbFocus}{HTML}{FFF2AF}
+\begin{tikzpicture}[x=1bp,y=1bp,inner sep=0,outer sep=0,font=\sffamily\fontsize{10}{12}\selectfont,text=pbInk,
+    fine/.style={-{Stealth[length=3.8bp,width=3.1bp]},line width=.72bp,draw=white,line cap=round,line join=round}]
+  \path[use as bounding box] (-2,-2) rectangle (376.7,195.91);
   \begin{scope}
-    \clip (.35636\linewidth,0) rectangle (\linewidth,.515\linewidth);
-    \node[anchor=south east] at (\linewidth,0)
-      {\includegraphics[height=.515\linewidth]{figures/results_pbi2/detector_overview.png}};
+    \clip (0,0) rectangle (225,180);
+    \node[anchor=south east] at (225,0) {\includegraphics[height=180bp]{figures/results_pbi2/detector_overview.png}};
   \end{scope}
-  \node[anchor=south west] (detail) at (0,0)
-    {\includegraphics[width=.515\linewidth,angle=-90]{figures/results_pbi2/detector_detail.png}};
-  \begin{scope}[x={(detail.south east)},y={(detail.north west)}]
-    \draw[yellow!87!orange,line width=.8pt] (.12106,.02560) rectangle (.45627,.76844);
-    \draw[yellow!87!orange,line width=.8pt] (.61564,.02560) rectangle (.95085,.93785);
-    \node[white] at (.28867,.81) {$r=1$};
-    \node[white] at (.78325,.97) {$r=0$};
-    \node[white,rotate=90] at (.534,.207) {$2\theta=0$};
-    \draw[white,-{Stealth[length=3.5pt]},line width=.65pt] (.538,.110) -- (.716,.15);
+  \node at (112.5,189) {(a)\enspace PbI$_2$ diffraction};
+  \node[white] at (24,135) {$r=1$};
+  \node[white] at (64,135) {$r=0$};
+  \begin{scope}
+    \clip (230,0) rectangle (302.05,180);
+    \node[anchor=south west] at (230,-20) {\includegraphics[width=210bp,angle=-90]{figures/results_pbi2/detector_detail.png}};
+  \end{scope}
+  \begin{scope}
+    \clip (307.05,0) rectangle (374.70,180);
+    \node[anchor=south west] at (235,-20) {\includegraphics[width=210bp,angle=-90]{figures/results_pbi2/detector_detail.png}};
+  \end{scope}
+  \node at (266.025,189) {(b)\enspace $r=1$};
+  \node at (340.875,189) {(c)\enspace $r=0$};
+  \begin{scope}[every node/.style={text=white,align=center,font=\sffamily\fontsize{8.5}{9.8}\selectfont}]
+    \node[text=pbFocus] at (250,68) {Diffuse\\intensity};
+    \draw[fine,draw=pbFocus] (251,56)--(269,34);
+    \node at (288.2,33) {Peaks};
+    \draw[fine] (288.2,40)--(277,51);
+    \draw[fine] (288.2,26)--(279,16);
+    \foreach \order/\labelheight/\tipheight in {1/34/17.5,2/115/99.5,3/149/164.5}{
+      \node (order\order) at (341,\labelheight) {$(00\order)$};
+      \draw[fine,shorten <=2bp] (order\order)--(341,\tipheight);
+    }
   \end{scope}
 \end{tikzpicture}%
+\endgroup%
