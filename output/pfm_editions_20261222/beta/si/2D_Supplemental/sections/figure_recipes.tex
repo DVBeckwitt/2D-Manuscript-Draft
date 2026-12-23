@@ -181,7 +181,7 @@ At $15^\circ$ the mean contrast within $0.14^\circ$ of $(003)$ changes from $376
 \paragraph{Display of the measured images.}
 We calculated the profiles before smoothing or rescaling the images. In Fig.~8 we retained the detector proportions and used $\operatorname{asinh}(I/10)$ for the overview and $\operatorname{asinh}(I/100)$ for the detail, with limits of 20--800 and 0--90000 counts per pixel, respectively.
 
-For Fig.~10 the background bands lie $7^\circ$--$9^\circ$ from the plane of incidence. The measured panels use the display treatment described at the end of the article. The calculated panels show unsmoothed native pixel values on the same $-30$ to $10^5$ counts per pixel scale.
+For Fig.~10 the background bands lie $7^\circ$--$9^\circ$ from the plane of incidence. The measured panels use the display treatment described at the end of the article. The calculated panels include the detector response (Sec.~S3.4) and use no display smoothing. We show both on the same $-30$ to $10^5$ counts per pixel scale.
 
 \Needspace{9\baselineskip}
 \subsection{Mosaic weighting of axial scattering in Bi\texorpdfstring{$_2$}{2}Se\texorpdfstring{$_3$}{3}}
@@ -193,9 +193,9 @@ For an axial reflection the layer normal lies along $\mathbf Q$ or opposite to i
 \[
  \cos\alpha=\sin\theta_i\sin\theta+\cos\theta_i\cos\theta\cos\Delta\phi_f.
 \]
-In the plane of incidence, $\Delta\phi_f=0$ and $\alpha=|\theta-\theta_i|$. The opposite normal has tilt $\pi-\alpha$. For a stack of $N$ repeats of length $c$ with termination $t$, reversing the normal changes the sign of the component of the internal phase transfer along that normal. We denote the two squared amplitudes by $S_{Nt,+}$ and $S_{Nt,-}$ [Eqs.~\eqref{eq:si_finite_stack_amplitude} and~\eqref{eq:si_internal_phase_coordinate}].
+In the plane of incidence, $\Delta\phi_f=0$ and $\alpha=|\theta-\theta_i|$. Reversing the layer normal gives $\pi-\alpha$ and reverses the sign of the internal phase transfer along it. For a stack of $N$ repeats with termination $t$, let $S_{Nt,+}$ and $S_{Nt,-}$ be the corresponding squared amplitudes averaged over atomic displacements [Eqs.~\eqref{eq:si_finite_stack_amplitude} and~\eqref{eq:si_internal_phase_coordinate}]. The repeat length is $c/3$ in Fig.~10 and $c$ in Fig.~\ref{fig:si_fringe_visibility}.
 
-We weight each squared amplitude by the density of normals $D_j=\omega_j^d/(2\pi)$ for its orientation and mosaic component $j$ [Eq.~\eqref{eq:si_directed_normal_components}]. Let $w_{Ntj}$ be the fitted joint probability of length $Nc$, termination $t$ and component $j$. Before averaging over the beam and integrating over a pixel, we sum
+For mosaic component $j$ the density of normals is $D_j=\omega_j^d/(2\pi)$ [Eq.~\eqref{eq:si_directed_normal_components}]. Let $w_{Ntj}$ be the joint probability of stack length, termination and component $j$. Before averaging over the beam and integrating over each pixel, we sum
 \[
  \sum_{N,t,j}w_{Ntj}\left[S_{Nt,+}D_j(\alpha)+S_{Nt,-}D_j(\pi-\alpha)\right].
 \]
@@ -203,16 +203,18 @@ We weight each squared amplitude by the density of normals $D_j=\omega_j^d/(2\pi
 \begin{figure}[!ht]
 \centering
 \includegraphics[width=\linewidth]{figures/bi2se3_fringe_visibility.pdf}
-\caption{Bi$_2$Se$_3$ intensity per pixel area for one ray at $1.54059$~\AA. Averaging over the fitted distribution of coherent thicknesses (bottom) fills the minima seen for 11 repeats (top). Both rows use the same mosaic, exposure scales and $\operatorname{asinh}(I/7)$ scale from 0 to $10^5$. In Fig.~10 we also average over the beam and integrate over each pixel.}
+\caption{Bi$_2$Se$_3$ intensity per pixel area for one ray at $1.54059$~\AA\ in the earlier calculation. Averaging over coherent thicknesses (bottom) fills the minima seen for 11 unit cells (top). Both rows use the same mosaic, exposure scales and $\operatorname{asinh}(I/7)$ scale from 0 to $10^5$.}
 \label{fig:si_fringe_visibility}
 \end{figure}
 
 \paragraph{Comparison with the nine measured regions in Fig.~10.}
-We centered each order on its strongest exposure and fitted 32,440 signed, unsmoothed pixels outside the two residual regions. Applying the same background bands to measured and calculated counts accounts for film scattering in the bands.\cite[SI Sec.~S8]{Shen2024OffSpecular} We fitted one intensity scale per exposure and minimized the average of the nine regional means of $\sqrt{1+u^2}-1$, where $u$ is the difference of $\operatorname{asinh}(I/7)$ for measured and calculated counts per pixel.
+We centered each order on its strongest exposure. We fitted 32,440 signed, unsmoothed pixel counts outside the two residual regions, with one scale per exposure. We used the same background bands for the data and calculation.\cite[SI Sec.~S8]{Shen2024OffSpecular} We minimized the mean of the nine regional averages of $\sqrt{1+u^2}-1$, where $u$ is the difference in $\operatorname{asinh}(I/7)$ between measured and calculated counts per pixel.
 
-The mean incidences are $5.368^\circ$, $10.361^\circ$ and $15.358^\circ$, with $c=28.639$~\AA. We average over the Cu doublet ($0.7\%$ fractional FWHM per line), beam position and direction, and each $100~\mu$m pixel. In the earlier fit with termination cut 2 (Sec.~\ref{subsec:si_joined_profile_fit}), 11 coherent repeats gave the smallest discrepancy ($31.5$~nm, $\sigma=1.33^\circ$), $0.12\%$ below that for 10.
+For Fig.~10 we started in the van der Waals gap at $z=c/6$ and ended in a gap after $N$ complete quintuple layers of thickness $c/3$ ($c=28.639$~\AA). We normalized each Gaussian over the integers $12\leq N\leq96$. The four contributing distributions have centers $(12,24,60,82)$, standard deviations $(7,9,14,11)$ in layers and weights $(0.4392,0.1645,0.1517,0.2446)$, respectively. The mean coherent thickness is 40.42 layers (38.58\,nm).
 
-The earlier Gaussian distribution of repeat counts has mean 8.39 ($24.0$~nm) and SD 2.96 ($8.5$~nm). Figure~\ref{fig:si_fringe_visibility} uses its directed mosaic ($\sigma=1.34^\circ$, $\Gamma=0.10^\circ$, Lorentzian fraction 0.295). For Fig.~10 the refit uses an effective coherent stack boundary at fractional height 0.10. The Gaussian weights over 4--32 integer repeats have center 4.000 (lower bound) and width 7.743 (mean 9.86, SD 4.74). Normalized Gaussian tilt densities of standard deviations $0.663^\circ$, $1.412^\circ$, $2.500^\circ$ have weights 0.42971, 0.49941, 0.06819. The Lorentzian of half-width $2.000^\circ$ has weight 0.00269. The three relative exposure scales are 0.95855, 1.25903 and 2.02950 in the original normalization. The beam, optics and detector mapping remain fixed.
+The directed Gaussian tilt densities have standard deviations $(0.5,0.8,1.2,1.7,2.1,2.5)^\circ$ and weights $(0.29713,0.26148,0.29455,0.04187,0.07531,0.02966)$. The Lorentzian components with half-widths $0.035^\circ$ and $2^\circ$ have negligible weights. At mean incidences of $5.368^\circ$, $10.361^\circ$ and $15.358^\circ$ the relative scales are 0.72772, 1.32216 and 1.76979.
+
+The fitted outward shift of the outermost Se plane at each end reached the upper bound of $0.24$~\AA. Within each quintuple layer the two Se--Bi pairs move in opposite directions along $c$ about the central Se plane. We used Gaussian displacements with covariance $(0.03968~\text{\AA})^2\exp(-m/2)$ for layers $m$ repeats apart.
 
 \begin{table}[!htbp]
 \centering
@@ -223,15 +225,19 @@ The earlier Gaussian distribution of repeat counts has mean 8.39 ($24.0$~nm) and
 \toprule
 Incidence & Reflection & Measured & Range after subtraction & Calculated\\
 \midrule
-$5^\circ$  & $(003)$ & 141.2 & 134.3--143.5 & 103.3\\
-$10^\circ$ & $(006)$ & 293.7 & 285.3--295.8 & 291.9\\
-$15^\circ$ & $(009)$ & 10.6 & 10.3--10.8 & 6.9\\
+$5^\circ$  & $(003)$ & 141.2 & 134.3--143.5 & 76.7\\
+$10^\circ$ & $(006)$ & 293.7 & 285.3--295.8 & 256.2\\
+$15^\circ$ & $(009)$ & 10.6 & 10.3--10.8 & 10.8\\
 \bottomrule
 \end{tabular*}
 \end{table}
 
 \Needspace{5\baselineskip}
-Averaging over thicknesses filled the minima in the earlier model and lowered the discrepancy by $0.7\%$. The joint refit lowers the mean robust loss from 0.1870 to 0.1756. The $(009)$ wing at $15^\circ$ remains underestimated (Table~\ref{tab:si_wing_contrast}). The thickness distribution is illustrative. The coherent thickness may differ from the film thickness.\cite{Miller2022Laue}
+For Fig.~10 we averaged over beam position and direction, the Cu doublet ($0.7\%$ fractional FWHM per line) and each $100~\mu$m pixel. The detector model spreads $1.71\%$ of the signal with a normalized Gaussian ($\sigma=10$ pixels, cutoff $\pm30$ pixels per axis). We lack a separate calibration of this response and the line width.
+
+For whole layers the displacements and detector response reduced the mean loss from 0.1966 to 0.1765. Only the $(009)$ wing falls within the measured range (Table~\ref{tab:si_wing_contrast}). The fit does not determine the displacements or thickness distribution uniquely.
+
+Both rows of Fig.~\ref{fig:si_fringe_visibility} use cut 2 (Sec.~\ref{subsec:si_joined_profile_fit}) and the earlier mosaic ($\sigma=1.34^\circ$, $\Gamma=0.10^\circ$, Lorentzian fraction 0.295). The best single thickness, 11 cells (31.5\,nm, $\sigma=1.33^\circ$), gave $0.12\%$ less error than 10. Averaging over cell counts (mean 8.39, SD 2.96) reduced the error by $0.7\%$. The coherent thickness may differ from the film thickness.\cite{Miller2022Laue}
 
 \Needspace{13\baselineskip}
 \paragraph{Contributions above $(003)$ in Fig.~13.}
