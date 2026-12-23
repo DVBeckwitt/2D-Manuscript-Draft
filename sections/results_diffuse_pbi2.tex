@@ -1,115 +1,274 @@
 \begin{samepage}
-\section{Diffuse-scattering results and stacking disorder in PbI\texorpdfstring{$_2$}{2}}
+\section{Stacking disorder and diffuse scattering in PbI\texorpdfstring{$_2$}{2}}
 \label{sec:results_pbi2}
 
-Figure~\ref{fig:pbi2_diffuse_cylinders} shows a PbI$_2$ film grown by chemical vapor deposition and a reciprocal-space crop. A reciprocal rod follows the crystallite-normal direction at fixed basal indices $(h,k)$. The crop spans the $r=0$ and $r=1$ rods. The $r=1$ rod contains measurable intensity between the integer Bragg maxima, whereas the $r=0$ rod is dominated by sharp peaks and finite-thickness oscillations. This rod-dependent redistribution motivates the stacking-disorder model. Each structural layer is an I--Pb--I trilayer.\cite{Palosz1990} The model permits two trilayer orientations that exchange the upper and lower iodine-plane positions at fixed Pb position. Stacking faults change the correlations among these trilayers and redistribute intensity within the continuous rod profile.\par
+Looking at the two regions outlined in yellow in Fig.~\ref{fig:pbi2_diffuse_cylinders}, we see sharp $(00\ell)$ peaks along the $r=0$ rod of PbI$_2$ and diffuse intensity between the peaks along $r=1$. Both rods run parallel to the crystallite normal. We can see why the same stacking fault affects them differently by shifting a single layer.
+
+The structural unit of PbI$_2$ is an I--Pb--I trilayer.\cite{Palosz1990} We begin with two identical trilayers, one directly above the other. At a Bragg maximum the waves scattered by the two trilayers are in phase. If we shift the upper trilayer in the basal plane, their separation along the crystallite normal stays the same. The change in phase then depends only on the basal indices $(h,k)$.
+
+The lateral position of the Pb plane is called its registry. In our model the three registries $\rho=0,1,2$ correspond to the fractional basal coordinates $(0,0)$, $(1/3,2/3)$ and $(2/3,1/3)$.
+
+Going from registry 0 to 1 shifts the upper trilayer by $\mathbf a/3+2\mathbf b/3$, where $\mathbf a$ and $\mathbf b$ are the basal lattice vectors.\par
 \end{samepage}
 
 \begin{figure}[H]
   \centering
-  \begin{minipage}{0.78\linewidth}
+  \begin{minipage}{0.74\linewidth}
     \centering
-    \includegraphics[width=\linewidth]{figures/results_pbi2/PbI2_detector.png}
+    \input{figures/results_pbi2/detector_panels}
   \end{minipage}
-  \caption{Measured PbI$_2$ diffraction image (right) and an enlarged region of interest (left). The direct-beam position defines the vertical $r=0$ trajectory. Diffuse intensity is visible between the ordered maxima on the neighboring $r=1$ rod, while the $r=0$ profile is invariant under the basal-plane shifts included in the stacking model.}
+  \captionsetup{font={footnotesize,stretch=1.0}}
+  \caption{Diffraction from a PbI$_2$ film grown by chemical vapor deposition. Enlarging the region outlined in white, we see diffuse intensity between the $r=1$ peaks alongside the sharp $r=0$ peaks (yellow boxes). The arrow marks the direct beam at $2\theta=0$.}
   \label{fig:pbi2_diffuse_cylinders}
 \end{figure}
 
-The contrast between the two rods identifies the structural information carried by the diffuse intensity. A trilayer's lateral position is called its registry. A forward fractional basal-plane shift $\mathbf s=(s_x,s_y)=(1/3,2/3)$ has components along the two basal lattice vectors. It multiplies the amplitude of one $(h,k)$ rod by the registry phase $\omega_{hk}$,
+In fractional basal coordinates the shift $\mathbf s=(s_x,s_y)=(1/3,2/3)$ multiplies the amplitude of the upper trilayer on the $(h,k)$ rod by
 \begin{equation}
   \omega_{hk}=\exp\!\left[2\pi i(hs_x+ks_y)\right]
   =\exp\!\left[\frac{2\pi i}{3}(h+2k)\right].
   \label{eq:pbi2_registry_phase}
 \end{equation}
-For integer $m$, rods satisfying $h+2k=3m$ have unity registry phase and identical amplitudes for the two trilayer orientations in the present model. These rods, including the $r=0$ and $r=3$ families, retain the same intensity under the included stacking changes at fixed stack length and trilayer structure. On stacking-sensitive rods, including $r=1$, faults modify layer-pair interference and redistribute intensity between the ordered maxima.
+On the $(0,0)$ rod ($r=0$), $\omega_{00}=1$ and the two waves remain in phase. On the $(1,0)$ rod ($r=1$), the same shift advances the phase of the upper trilayer by $2\pi/3$. The intensity at the original maximum falls to $|1+\omega_{10}|^2/|1+1|^2=1/4$ of its initial value.
 
-\subsection{From stacking faults to rod intensity}
+For $r=3$, $h+2k$ is a multiple of three and $\omega_{hk}=1$. We can therefore compare $r=1$ with a second non-specular family, $r=3$, on which the same shift leaves the intensity unchanged.
+
+\subsection{Stacking probabilities for 2H and 6H}
 \label{sec:pbi2_transition_model}
 
-Polytypes are ordered structures that differ in their layer-stacking sequence. Figure~\ref{fig:pbi2_transition_states} shows the 2H, 4H and 6H polytypes used as parent sequences in the model. Experimental studies establish the 2H and 4H structures\cite{Minagawa1975,Palosz1990} and identify 6H-PbI$_2$ during perovskite degradation.\cite{Alberti2019}
+In 2H we place each trilayer directly above the preceding one [Fig.~\ref{fig:pbi2_transition_states}(a)].\cite{Minagawa1975,Palosz1990} In Fig.~\ref{fig:pbi2_transition_states}(b) we advance the registry by one at each step, giving $0,1,2,0,\ldots$. We follow Alberti et al.\ in using the label 6H (SI Sec.~S7.5).\cite{Alberti2019} In both sequences the trilayers retain the same orientation $+$, with amplitude $F_+(h,k,L)$ at position $L$ along the rod.
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\linewidth]{figures/results_pbi2/transition_matrix/pbi2_parent_stacking_redesigned.pdf}
-  \caption{Ordered PbI$_2$ parent stacks for (a) 2H, (b) 4H, and (c) 6H. Each shows six I--Pb--I trilayers, read upward along $c$. Gray and purple circles denote Pb and I, and solid segments connect projected Pb--I neighbors. The two orientations $\sigma=+,-$ have trilayer amplitudes $F_\sigma$. The position label $\rho=0,1,2$ denotes fractional basal translations $(0,0)$, $(1/3,2/3)$, and $(2/3,1/3)$, respectively. Each state is labeled $\rho F_\sigma$. The upper key compares the corresponding orientations, which exchange the upper and lower iodine-plane positions at fixed Pb registry. The parent interface $a$ preserves position and orientation, $d_+$ shifts the next trilayer and reverses its orientation, and $b_+$ shifts it while preserving orientation. Brackets enclose repeats of one, two, and three trilayers, respectively.}
+  \includegraphics[width=0.75\linewidth]{figures/results_pbi2/transition_matrix/pbi2_2h_6h.pdf}
+  \captionsetup{font={footnotesize,stretch=1.0}}
+  \caption{Following the Pb sites (gray), we see the registry repeat after (a) one trilayer in 2H and (b) three in 6H. The digit preceding $F_+$ gives the registry. Shading marks one repeat. The teal arrows show the steps $a$ and $b_+$, respectively. Purple spheres mark I sites.}
   \label{fig:pbi2_transition_states}
 \end{figure}
 
-A stacking fault changes the next trilayer's position or orientation relative to its parent sequence. Repeated faults change the phase relation between separated layers. A transition matrix propagates these interface events to calculate the correlation (SI Sec.~S7).\mbox{\cite{HendricksTeller1942,KakinokiKomura1954,KakinokiKomura1965,Hart2018}}
+We number the $N=4$ trilayers in Fig.~\ref{fig:pbi2_trilayer_pairs} from 0 to 3. Introducing one 6H step between trilayers 1 and 2 shifts the upper two trilayers together. The registry sequence changes from $0,0,0,0$ to $0,0,1,1$.
 
-Let $L$ be the dimensionless continuous coordinate along the crystallite-normal reciprocal rod, with integer Bragg orders at $L=\ell$. The rod intensity follows from correlations between trilayers separated by $\Delta$ interfaces. For a parent-rich population $j\in\{2H,4H,6H\}$, let $C_{hk}^{(j)}(\Delta,L)$ be the disorder-averaged scattering correlation, averaged over all layer pairs at that separation. Let $N$ be the number of trilayers, $d$ their normal separation, and $q_z=2\pi L/c$ the crystallite-frame momentum-transfer component along the rod. Write the finite-stack rod intensity per trilayer and per unit $L$ as $S_{hk}^{(j)}(L)$ and its individual-trilayer contribution as $S_{\mathrm{self},hk}^{(j)}(L)$. With $\operatorname{Re}$ denoting the real part,
-\begin{equation}
-  S_{hk}^{(j)}(L)
-  =S_{\mathrm{self},hk}^{(j)}(L)
-  +\frac{2}{N}\operatorname{Re}\sum_{\Delta=1}^{N-1}
-  (N-\Delta)C_{hk}^{(j)}(\Delta,L)e^{iq_zd\Delta}.
-  \label{eq:pbi2_pair_correlation_intensity}
-\end{equation}
-The second term is interference between trilayers, grouped by separation $\Delta$. An ordered parent preserves a periodic correlation over long separations and gives sharp maxima with finite-stack fringes. Fault events dephase or shorten that periodic correlation and transfer intensity into the diffuse regions between the maxima.
+For $r=1$, shifting trilayers 2 and 3 together leaves the phase difference between their scattered waves unchanged. Only the four pairs joining a lower trilayer (0 or 1) to an upper one (2 or 3) acquire the phase factor $\omega_{hk}$ of Eq.~\eqref{eq:pbi2_registry_phase}.
 
-\Needspace{5\baselineskip}
-Let $w_j$ be the fraction of the population associated with parent $j$. These populations scatter incoherently, so their intensities add to give the population-averaged rod intensity $S_{hk}(L)$:
-\begin{equation}
-  S_{hk}(L)=
-  \sum_{j\in\{2H,4H,6H\}}w_jS_{hk}^{(j)}(L),
-  \qquad w_{2H}+w_{4H}+w_{6H}=1.
-  \label{eq:pbi2_population_sum}
-\end{equation}
-This population-weighted $S_{hk}(L)$ supplies the rod intensity for the orientation average and detector mapping in Sec.~\ref{sec:continuous_rod_bridge}.
+\Needspace{12\baselineskip}
+We group the pairs by the number of interfaces $\Delta$ between them. One of the three pairs at $\Delta=1$, both pairs at $\Delta=2$ and the one pair at $\Delta=3$ cross the fault.
 
-\subsection{Continuous rod intensity and Ewald selection}
-\label{sec:continuous_rod_bridge}
-
-\begin{reviewchange}{R04}{Author follow-up 2026-10-16: develop continuous-rod geometry after the diffuse-scattering and stacking discussion, before the selected PbI2 cases. Retain the illustrative Gaussian profile and SI normalization.}
-The continuous intensity supplied by stacking correlations must be mapped to outgoing directions before calculating a detector image. The reciprocal vector $\mathbf G_{hk}(L)$ at coordinate $L$ is
-\begin{equation}
-  \mathbf G_{hk}(L)=h\mathbf a^*+k\mathbf b^*+L\mathbf c^*,
-  \label{eq:continuous_reciprocal_rod}
-\end{equation}
-with integer Bragg orders at $L=\ell$. This intrinsic coordinate follows the crystallite normal, while $L_{\mathrm{proj}}$ follows the substrate normal. The structural intensity per unit $L$, $S_{hk}(L)$, assigns weight $S_{hk}(L)dL$ to a small rod interval. For a non-specular rod, uniform basal rotation spreads this weight around a ring at fixed $L$. The rings at successive $L$ form a cylinder. SI Sec.~S6.2 gives the normalization and conversion to cylinder surface density.
-
-Crystallite-normal tilts rotate the entire cylinder and its intensity profile about the reciprocal origin. Each point moves on its own Bragg sphere. The same crystallite-normal distribution averages these rotations, preserving each rod interval's weight before Ewald selection and detector acceptance. Basal rotation is already included in the cylinder.
-
-\Needspace{0.95\textheight}
-Figure~\ref{fig:continuous_rod_bridge} shows this geometry using a prescribed Gaussian profile along the rod. Its longitudinal width is an input to the construction. Normal tilt rotates that profile together with the crystallite.
-\end{reviewchange}
-
+\begingroup
+\setlength{\intextsep}{7pt}
 \begin{figure}[H]
   \centering
-  \captionsetup{font={footnotesize,stretch=1.0}}
-  \includegraphics[width=5.5in]{figures/geometry/cylinder_bridge_journal.pdf}
-  \caption[Continuous rod scattering and Ewald selection]{Continuous-rod intensity and Ewald selection. (a) Uniform basal rotation forms a ring at each Bragg order. Reflections with the same $r$ share a radius, while different orders $\ell$ lie at different heights. The gray Bragg sphere through $\ell=1$ is centered at $O$. (b) The prescribed Gaussian profile $S_{hk}(L)$, scaled to unit maximum, weights the rod and its basal average into an $r=1$ cylinder. (c) Three representative orientations rotate the complete cylinder and profile. The angle $\alpha$ separates the substrate and crystallite normals, $\hat{\mathbf n}_s$ and $\hat{\mathbf n}_c$. Teal curves show the tilted intersections with the Ewald sphere. (d) Rod intensity and orientation probability weight intersections across the orientation ensemble, producing localized bright regions. Matching dashed curves in (c,d) identify the aligned reference. Blue and orange arrows are $\mathbf k_i$ and $\mathbf k_f$, and the black arrow completes $\mathbf k_i+\mathbf G'=\mathbf k_f$. Drawing weights, profile normalization and parameters are given in SI Sec.~S6.}
+  \includegraphics[width=0.95\linewidth]{figures/results_pbi2/transition_matrix/trilayer_pairs.pdf}
+  \captionsetup{font={footnotesize,stretch=1.0},skip=5pt}
+  \caption{Each vertical line joins two of the $N=4$ PbI$_2$ trilayers numbered by $n$. Of the six pairs, four (teal) cross the fault (dashed line) and two (gray) lie entirely above or below it.}
+  \label{fig:pbi2_trilayer_pairs}
+\end{figure}
+\endgroup
+
+\Needspace{14\baselineskip}
+\begin{subequations}
+At each interface we retain the registry with probability $a$ or shift it by $\pm1$ modulo three with probabilities $b_\pm$. With $a+b_++b_-=1$, the mean registry phase factor for one step is
+\begin{equation}
+ M_{++}(\omega_{hk})=a+b_+\omega_{hk}+b_-\omega_{hk}^{-1}.
+ \label{eq:pbi2_one_orientation}
+\end{equation}
+The two $+$ signs give the trilayer orientations. For a given rod, $\omega_{hk}$ is fixed by Eq.~\eqref{eq:pbi2_registry_phase}. The magnitude $|M_{++}|$ tells us how much interference remains between neighbors.
+
+Trilayers 0 and 2 in Fig.~\ref{fig:pbi2_trilayer_pairs} are two interfaces apart. For independent steps with the same probabilities, their mean registry factor is $M_{++}\cdot M_{++}=M_{++}^2$. Across $\Delta$ interfaces we have $M_{++}^{\Delta}$. Only the first $N-\Delta$ trilayers have a partner this far above them.\cite{KakinokiKomura1965}
+
+With the 2H spacing $d=c$, $q_zd=2\pi L$. The mean intensity per trilayer per unit $L$ is
+\begin{equation}
+ S_{hk}(L)=|F_+(h,k,L)|^2
+ \Biggl[1+\frac{2}{N}\operatorname{Re}\sum_{\Delta=1}^{N-1}
+ \underbrace{\vphantom{M_{++}^\Delta}(N-\Delta)}_{\text{pair count}}\quad
+ \underbrace{M_{++}^{\Delta}}_{\text{registry factor}}\quad
+ \underbrace{\vphantom{M_{++}^\Delta}e^{iq_zd\Delta}}_{\text{height phase factor}}\;
+ \Biggr].
+ \label{eq:pbi2_fixed_orientation_sum}
+\end{equation}
+The unit term accounts for the individual trilayers. Each pair contributes twice the real part ($\operatorname{Re}$) of its interference term before division by $N$ (SI Sec.~S7.3).
+
+As we increase $N$, $(N-\Delta)/N$ approaches unity for each fixed $\Delta$. When \mbox{$|M_{++}|<1$}, we can sum the resulting geometric series to give
+\begin{equation}
+  \lim_{N\to\infty} S_{hk}(L)
+  = |F_+(h,k,L)|^2
+    \frac{1-|M_{++}|^2}{\left|1-M_{++}e^{2\pi iL}\right|^2}.
+  \label{eq:pbi2_infinite_stack}
+\end{equation}
+\end{subequations}
+For \mbox{$|M_{++}|=1$}, only sharp Bragg peaks remain. On $(1,0)$ these occur at integer $L$ in 2H and a third of an order below ($b_+=1$) or above ($b_-=1$) each integer in 6H.
+
+If the two steps in Fig.~\ref{fig:pbi2_transition_states} are equally probable, $a=b_+=1/2$. On $(0,0)$ we still have $M_{++}=1$. On $(1,0)$, $M_{++}=(1+\omega_{10})/2=e^{i\pi/3}/2$. For our four trilayers, $|M_{++}|^\Delta$ decreases from $1/2$ to $1/4$ to $1/8$ as the separation increases.
+
+\Needspace{9\baselineskip}
+\subsection{From a continuous rod to a detector pixel}
+\label{sec:continuous_rod_bridge}
+
+\par\begingroup
+In Fig.~\ref{fig:mosaic_ewald_selection} we collected part of a Debye ring for one order $\ell$. Equation~\eqref{eq:pbi2_fixed_orientation_sum} now gives us the intensity along a rod with continuous $L$. We begin with one point at $L$ on the $(h,k)$ rod,
+\begin{equation}
+  \mathbf G_{hk}(L)=h\mathbf a^*+k\mathbf b^*+L\mathbf c^*,
+  \qquad q_z=|\mathbf c^*|L=2\pi L/c .
+  \label{eq:continuous_reciprocal_rod}
+\end{equation}
+\Needspace{.9\textheight}
+As we vary $\beta$, the point traces a ring [Fig.~\ref{fig:bragg_components_rotation}]. The rings for all $L$ form a cylinder of radius $G_R$ [Fig.~\ref{fig:continuous_rod_bridge}(a,b)]. The $r=0$ rod remains a line.
+
+At fixed $\hat{\mathbf n}_c$ and $L$, the ring intersects the Ewald sphere where $|\mathbf k_i+\mathbf G'|=k$. Thus
+\begin{equation}
+ \mathbf G'\cdot\hat{\mathbf n}_c=q_z,\qquad
+ |\mathbf G'|^2=G_R^2+q_z^2,\qquad
+ 2\mathbf k_i\cdot\mathbf G'=-|\mathbf G'|^2 .
+ \label{eq:cylinder_ewald_point}
+\end{equation}
+At the orange point in Fig.~\ref{fig:continuous_rod_bridge}(d), $S_{hk}(2)$ gives the rod intensity and $\mathbf k_f=\mathbf k_i+\mathbf G'$ gives the diffracted ray.
+
+Varying $L$ traces the intersection with the Ewald sphere [Fig.~\ref{fig:continuous_rod_bridge}(c)]. At fixed $\mathbf G'$ and $L$, the contributing normals trace the circle in Fig.~\ref{fig:mosaic_combo}(e), with $\cos\widetilde{\alpha}_G=q_z/|\mathbf G'|$.
+
+For $G_R>0$, uniform basal rotation spreads $S_{hk}(L)\,dL$ over a strip of area $2\pi G_R|\mathbf c^*|\,dL$.
+\par\endgroup
+
+\begingroup
+\setlength{\intextsep}{5pt}
+\begin{figure}[H]
+  \centering
+  \captionsetup{font={footnotesize,stretch=1.0},skip=4pt}
+  \includegraphics[width=\linewidth]{figures/geometry/cylinder_bridge_journal.pdf}
+  \caption[Continuous rod scattering and Ewald selection]{(a,b) Basal rotation spreads the three Gaussian peaks over the $r=1$ cylinder. The gray sphere contains the $\ell=1$ ring. (c) The Ewald sphere cuts the aligned cylinder along the dashed curve and the tilted cylinders along the teal curves. (d) Shading gives the rod intensity weighted by the orientation probability. The orange ray corresponds to $L=2$ (SI Sec.~S6.3).}
   \label{fig:continuous_rod_bridge}
+\end{figure}
+\endgroup
+
+\Needspace{0.95\textheight}
+We now work back from pixel $p$ as in Fig.~\ref{fig:mosaic_ewald_selection}. For each $\hat{\mathbf n}_c$ we keep the segments $\Gamma_p(\hat{\mathbf n}_c)$ of the intersection within the pixel's solid angle $\Omega_p$. Along each segment, $L=\mathbf G'\cdot\hat{\mathbf n}_c/|\mathbf c^*|$ tells us where to sample $S_{hk}(L)$.
+
+We integrate along these segments and average over the normals [Eq.~\eqref{eq:mosaic_orientation_density}]. For one incident ray and unit optical and polarization weights, a non-specular rod contributes
+\begin{equation}
+ I^{\mathrm{rel}}_{p,hk}
+ =\int dP_{\mathrm{normal}}\!
+ \int_{\Gamma_p(\hat{\mathbf n}_c)}
+ \frac{S_{hk}(L)}{2\pi G_R|\mathbf c^*|}\,
+ \frac{ds}{k^2\sin\theta_{\mathrm{cut}}}.
+ \label{eq:cylinder_pixel_signal}
+\end{equation}
+Here $ds$ measures arc length in reciprocal space and $\theta_{\mathrm{cut}}$ is the angle between the normals to the cylinder and the Ewald sphere at the crossing (SI Sec.~S6.2).
+
+Along a rod, $|\mathbf G'|$ varies with $L$. Tilting the cylinders sweeps their intersections over the Ewald sphere. We sum the signal per steradian along $\hat{\mathbf r}$ over all rods, including $r=0$, and integrate over the patch in Fig.~\ref{fig:continuous_rod_pixel}(e) [Eq.~\eqref{eq:full_pixel_integral_main}],
+\begin{equation}
+ I^{\mathrm{rel}}_p
+ =\sum_{h,k} I^{\mathrm{rel}}_{p,hk}
+ =\int_{\Omega_p}\left[\sum_{h,k}
+ \frac{dI^{\mathrm{rel}}_{hk}}{d\Omega_f}(\hat{\mathbf r})\right]d\Omega_f .
+ \label{eq:rod_surface_pixel}
+\end{equation}
+
+\begin{figure}[H]
+  \ContinuedFloat
+  \centering
+  \captionsetup{font={footnotesize,stretch=1.0}}
+  \includegraphics[width=5.12in]{figures/geometry/cylinder_ewald_pixel.pdf}
+  \caption[]{Continued. (e) We use one ray, the fitted stacking and tilt weights of Sample~III and zero atomic displacements. Rays through $ABCD$ bound pixel $p$. Green, blue and purple mark $L$ on $r=0$, 1 and 3. Thin curves are great circles. The scale gives relative intensity per steradian (SI Sec.~S6.3).}
+  \label{fig:continuous_rod_pixel}
 \end{figure}
 
 \par
 
 \Needspace{0.95\textheight}
-\subsection{Selected PbI$_2$ cases}
+\subsection{Integer and third orders in Samples I and II}
 \label{sec:pbi2_model_hierarchy}
 
-The specimen labels GD1, SiD1, B4 and Clean1 identify the four selected PbI$_2$ films. Figure~\ref{fig:pbi2_disorder_hierarchy} compares the 2H specimens GD1 with little mosaic disorder and SiD1 with stronger mosaic spread. Figure~\ref{fig:pbi2_polytype_cases} groups B4 with 2H and 6H contributions and Clean1 with a description including 4H. Each case pairs measured-minus-background and simulated detector images with rod profiles. The cases distinguish changes in angular spread from changes in the sequence of non-specular maxima associated with stacking.
+\begingroup
+\setlength{\intextsep}{6pt}
+Along $r=1$ in Sample~I, the strongest peaks lie near $L_{\mathrm{proj}}=1$ and 2, as expected for 2H [Fig.~\ref{fig:pbi2_polytype_cases}(a)]. In Sample~II we see two more peaks between them, near $4/3$ and $5/3$ [Fig.~\ref{fig:pbi2_polytype_cases}(b)]. The peak near $4/3$ is the strongest in the left band shown here.
 
 \begin{figure}[H]
   \centering
-  \captionsetup{font=footnotesize}
+  \captionsetup{font={footnotesize,stretch=1.0},skip=4pt}
   \begin{subfigure}{\linewidth}
     \phantomsubcaption\label{fig:pbi2_case_a}
     \phantomsubcaption\label{fig:pbi2_case_b}
-    \reviewfigure{PFM21-22-PbI2-figure}{CHANGED: Solid fit lines, a 0.01 display floor, every visible decade and clearer uncertainty display. Detector panels, numerical arrays and selection masks are preserved.}{\includegraphics[width=\linewidth]{figures/results_pbi2/pbi2_2h_compact.pdf}}
+    {\includegraphics[width=\linewidth]{figures/results_pbi2/pbi2_gd1_b4.pdf}}
   \end{subfigure}
-  \caption{\reviewtext{PFM21-22-PbI2}{CHANGED: Extend solid fit lines, the 0.01 display floor, clear uncertainty labels and removal of exclusion shading to the PbI2 comparisons; all numerical arrays and selections are preserved.}{Mosaic-disorder comparison for 2H PbI$_2$ using (a) GD1 with little mosaic disorder and (b) SiD1 with strong mosaic disorder. The upper pairs show measured intensity minus background and simulated detector intensity, as $12\times12$-pixel area averages on a common logarithmic color scale within each specimen. SiD1 shows more extended angular arcs. Below, $-$ and $+$ distinguish detector branches. Corresponding rows share axes across specimens and sides. Dark markers show accepted measured bins after background subtraction, with thin bars for counting uncertainty $\pm\sigma_{\mathrm{count}}$, including dark-frame noise where applicable. Orange solid lines show the fitted simulation. Faint gray bands span $\pm\sigma$, combining counting uncertainty and background sensitivity (SI Sec.~S8.3). Blue dashed guides mark ideal 2H positions. Non-specular profiles use $L_{\mathrm{proj}}$ (Projected $L$), and $r=0$ uses $L=2c\sin\theta/\lambda$. Ordinates are logarithmic in net counts per native-pixel area, displayed from 0.01 upward. Bars and bands extending below the plotting range terminate at its lower edge.}}
-  \label{fig:pbi2_disorder_hierarchy}
+  \caption[Integer and third orders in Samples I and II]{{Samples I (a) and II (b), two minutes each. Each detector image shows the left non-specular bands and the full axial sector. White dashes trace $L_{\mathrm{proj}}=2$ and 3. A marks the same $r=4$ region in the image and profile. Dark points show mean net counts per pixel with counting errors. We weight each pixel by the area within the bin. Orange curves show the fitted calculation at twice the bin width. Blue and green dashes mark integer and third orders. In the simulated bins the largest measured $r=1$ means are 879 and 131 counts per pixel. The calculation gives 893 and 110 in the same bins.}}
+  \label{fig:pbi2_polytype_cases}
 \end{figure}
+\endgroup
+
+Third orders on $r=1$ allow a three-trilayer repeat [Fig.~\ref{fig:pbi2_transition_states}(b)] or a six-trilayer repeat as in 12R PbI$_2$.\cite{Minagawa1981PbI2,Wolpert2023Polytypism} The shifts preserve the phase on $r=3$, where both films peak near 1 and 3.
+
+\Needspace{0.95\textheight}
+\subsection{Half orders and the 4H stacking sequence}
+\label{sec:pbi2_4h}
+
+\noindent
+\begin{minipage}[c]{0.335\linewidth}
+  \centering
+  \captionsetup{type=figure,font={footnotesize,stretch=1.0},justification=raggedright,skip=3pt}
+  \includegraphics[width=0.97\linewidth]{figures/results_pbi2/transition_matrix/pbi2_4h.pdf}
+  \caption{In 4H the Pb registry returns to 0 after two trilayers (shaded).}
+  \label{fig:pbi2_4h_cycle}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.63\linewidth}
+  On $r=1$ near $L_{\mathrm{proj}}=3/2$ we see a minimum in Sample~II and a peak in Sample~III (Figs.~\ref{fig:pbi2_polytype_cases} and~\ref{fig:pbi2_case_c}). To obtain a half order we now allow the trilayer orientation to change.
+
+  \medskip
+  In ideal 4H the upper and lower iodine planes exchange lateral positions relative to Pb on alternate trilayers (Fig.~\ref{fig:pbi2_4h_cycle}).\cite{Palosz1990} We label the second orientation $-$ and its amplitude $F_-$. The structure repeats after $2d$. The phase between repeats is $4\pi L$, allowing both integer and half orders.
+
+  \medskip
+  For two $+$ trilayers separated by $2d$, $M_{++}^2$ in Eq.~\eqref{eq:pbi2_fixed_orientation_sum} accounts for $+\to+\to+$. In 4H we have $+\to-\to+$.
+\end{minipage}
+\par\medskip
+
+For $+\to-$, forward and backward shifts have probabilities $d_+$ and $d_-$. Thus $M_{+-}=d_+\omega_{hk}+d_-\omega_{hk}^{-1}$. For $-\to+$ the shifts interchange. Now $a+b_++b_-+d_++d_-=1$.
+
+Adding a row for starting in $-$ and a column for ending in $-$ gives us the matrix $M$. With $M_{--}=M_{++}$, we can sum both paths in a single entry of $M^2$,
+\begin{subequations}
+\begin{equation}
+ M(\omega_{hk})=\begin{pmatrix} M_{++}&M_{+-}\\ M_{-+}&M_{--}\end{pmatrix},
+ \qquad
+ (M^2)_{++}=M_{++}^2+M_{+-}M_{-+}.
+ \label{eq:pbi2_two_orientations}
+\end{equation}
+In ordered 4H, $d_+=1$ and $M_{++}=0$. The opposite shifts give $(M^2)_{++}=\omega_{hk}\omega_{hk}^{-1}=1$.
+
+For parent $j$ (2H, 6H or 4H), we assign a fault probability $\epsilon_j$ per interface. The parent step has probability $1-\epsilon_j$ and each alternative $\epsilon_j/4$ (SI Sec.~S7.4).
+
+Trilayer $n$ has registry $\rho_n$, orientation $\sigma_n$ and height $nd$. We sum the amplitudes within a stack and average its intensity over the sequences for parent $j$,
+\begin{equation}
+  A_{N,hk}(L)=\sum_{n=0}^{N-1} F_{\sigma_n}(h,k,L)\,\omega_{hk}^{\rho_n}e^{iq_znd},
+  \qquad
+  S_{hk}^{(j)}(L)=\frac{1}{N}\left\langle |A_{N,hk}(L)|^2\right\rangle_j .
+  \label{eq:pbi2_pair_correlation_intensity}
+\end{equation}
+\end{subequations}
+For each separation $\Delta$, $[M^\Delta]_{\sigma\sigma'}$ sums the weighted phases of all paths from $\sigma$ to $\sigma'$.\cite{HendricksTeller1942,KakinokiKomura1965} We multiply by $F_\sigma^*F_{\sigma'}$ and the probability of starting in $\sigma$, then sum over both orientations at each end (SI Sec.~S7.3).
+
+\Needspace{5\baselineskip}
+Let $w_j$ be the fraction of stacks with parent $j$. For incoherent stacks of equal length,
+\begin{equation}
+  S_{hk}(L)=
+  \sum_{j\in\{\mathrm{2H},\mathrm{6H},\mathrm{4H}\}}w_jS_{hk}^{(j)}(L),
+  \qquad w_{\mathrm{2H}}+w_{\mathrm{6H}}+w_{\mathrm{4H}}=1.
+  \label{eq:pbi2_population_sum}
+\end{equation}
+
+For $r=0$ and 3, $\omega_{hk}=1$ and $F_+=F_-$. At fixed trilayer structure and spacing, changing the sequence leaves these rods unchanged (SI Sec.~S7.5).
+
+\Needspace{0.95\textheight}
+\subsection{Stacking and diffuse intensity in Sample III}
+\label{sec:pbi2_clean1}
+
+\begingroup
+\setlength{\intextsep}{6pt}
+In Sample~III we see the integer and third orders associated with 2H and 6H, along with the half order expected for 4H [Fig.~\ref{fig:pbi2_case_c}(b)].
 
 \begin{figure}[H]
   \centering
-  \captionsetup{font=footnotesize}
-  \begin{subfigure}{\linewidth}
-    \phantomsubcaption\label{fig:pbi2_case_c}
-    \phantomsubcaption\label{fig:pbi2_case_d}
-    \reviewfigure{PFM21-22-polytypes-figure}{CHANGED: Apply the same profile-display revision to B4 and Clean1, preserving detector panels, numerical arrays and selection masks.}{\includegraphics[width=\linewidth]{figures/results_pbi2/pbi2_polytypes_compact.pdf}}
-  \end{subfigure}
-  \caption{\reviewtext{PFM21-22-polytypes}{CHANGED: Apply the same profile-display revision and fitted simulation terminology while preserving all source values.}{PbI$_2$ cases (a) B4 and (b) Clean1 with additional polytype contributions. Conventions follow Fig.~\ref{fig:pbi2_disorder_hierarchy}, with logarithmic profile ordinates, shared corresponding-row axes and separate detector color limits for each specimen. Orange solid lines show the fitted simulation. Blue, teal, and purple dashed guides identify ideal 2H, 6H, and 4H positions. Coincident positions use interleaved colors. Additional non-specular maxima motivate stacking descriptions beyond a single ordered 2H parent.}}
-  \label{fig:pbi2_polytype_cases}
+  \captionsetup{font={footnotesize,stretch=1.0},skip=4pt}
+  \includegraphics[width=\linewidth]{figures/results_pbi2/pbi2_clean1.pdf}
+  \caption[Integer, third and half orders in Sample III]{(a) Sample III, two minutes. The bands, point A and fitted curves are defined as in Fig.~\ref{fig:pbi2_polytype_cases}. Purple dashes mark half orders. In the bin containing the measured $(001)$ maximum, the film alone gives 6173 counts per pixel, exceeding the 5866 recorded before background subtraction. (b) On a linear scale the $r=1$ profile shows a peak near $3/2$ between the third orders at $4/3$ and $5/3$.}
+  \label{fig:pbi2_case_c}
 \end{figure}
+\endgroup
+
+The ordered stacks account for the additional peaks. To test the effect of faults on the intensity between peaks, we compared ordered and faulted mixtures of 2H, 6H and 4H in a separate fit to both sides of the detector (SI Sec.~S8.2).
+
+In that comparison, allowing faults reduced the covariance-weighted squared error between $r=1$ orders by 47--77\% within the fitted regions. The error near integer orders increased. The relative populations and fault probabilities remain uncertain.

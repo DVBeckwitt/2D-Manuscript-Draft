@@ -1,0 +1,159 @@
+\Needspace{0.65\textheight}
+\subsection{Mosaicity}
+\label{sec:mosaicity}
+\par\begingroup
+In Fig.~\ref{fig:bragg_components_rotation}, basal rotation leaves the polar angle $\alpha_G$ of the Bragg vector unchanged. Mosaic tilt also rotates the crystallite normal $\hat{\mathbf n}_c$. The normal and every reciprocal vector turn together, so the tip of each vector moves on its own Bragg sphere (Fig.~\ref{fig:mosaic_construction}).
+\par\endgroup
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.662\linewidth]{figures/mosaic/mosaic_normals_and_tilt_journal.pdf}
+  \caption{At left, the crystallite normal coincides with the substrate normal $\hat{\mathbf n}_s$. At right, tilting the crystallite by $\alpha$ rotates $\mathbf G$ into $\mathbf G'$. The orange arcs show the polar angle $\alpha_G$ measured from the same substrate normal in each case. Filled arrowheads indicate the crystallite normals and open arrowheads the Bragg vectors.}
+  \label{fig:mosaic_construction}
+\end{figure}
+
+\par\begingroup
+The angle $\alpha$ measures the tilt of $\hat{\mathbf n}_c$ from $\hat{\mathbf n}_s$. The angle between $\mathbf G'$ and $\hat{\mathbf n}_c$ stays fixed at $\widetilde{\alpha}_G$. In the plane shown in Fig.~\ref{fig:mosaic_construction}, tilting the crystallite to the right increases $\alpha_G$.
+\par\endgroup
+
+\par\begingroup
+At fixed tilt $\alpha$, the azimuth $\phi$ specifies the direction of the tilt about $\hat{\mathbf n}_s$. Changing $\phi$ rotates the entire ring traced by basal rotation $\beta$ [Fig.~\ref{fig:mosaic_combo}(a,b)].
+
+To describe the observed azimuthal symmetry, we take $\phi$ and $\beta$ to be independent and uniform. Averaging over crystallite normals spreads each non-specular ring into a band [Fig.~\ref{fig:mosaic_combo}(c)] while preserving its integrated weight.
+\par\endgroup
+
+\begin{figure}[H]
+  \centering
+  \captionsetup{font={footnotesize,stretch=1.0}}
+  \includegraphics[width=\linewidth]{figures/mosaic/mosaic_selected_direction.pdf}\par
+  \includegraphics[width=\linewidth]{figures/mosaic/fixed_direction_branches.pdf}
+  \caption{(a) The $(hk\ell)$ ring tilts with $\hat{\mathbf n}_c$ from the gray to the gold position. (b) Three azimuths $\phi$ give three rings at the same tilt. The thick ring repeats (a). (c) For clarity we multiply the mosaic widths of PbI$_2$ Sample~III by 1.5 [Fig.~\ref{fig:continuous_rod_bridge}(e), SI Sec.~S7.4]. Averaging over crystallites spreads the $(102)$ ring into a gold band on the inner sphere. The $(003)$ vector points along $\hat{\mathbf n}_c$, so its tips form a teal cap about $\hat{\mathbf n}_s$ on the outer sphere. Darker colors indicate greater Bragg-direction density per steradian on a common scale. (d) The purple point on the gold band selects $\mathbf G'=\mathbf k_f-\mathbf k_i$ on the Debye ring. (e) As the crystallite rotates about $\mathbf G'$, the tip of its normal traces the teal circle. The filled and open points have the same $\alpha$ and different $\beta$ and $\phi$.}
+  \label{fig:mosaic_combo}
+\end{figure}
+
+For a given incident X-ray and reflection $(hk\ell)$, we sample the Bragg intensity in Fig.~\ref{fig:mosaic_combo}(c) along the Debye ring formed by the intersection of the Ewald and Bragg spheres [Fig.~\ref{fig:mosaic_combo}(d)]. {At the point marked in purple, we can rotate the crystallite through any angle $\psi_G$ about $\mathbf G'$ without changing $\mathbf k_f$. Since the crystallite normal remains at an angle $\widetilde{\alpha}_G$ to $\mathbf G'$, its tip traces a circle [Fig.~\ref{fig:mosaic_combo}(e)].\cite{Wright1996Preferred}} Integrating the orientation density over all crystallites contributing to a small region about this point gives us their total orientational weight.
+
+%
+\Needspace{0.65\textheight}
+\par\begingroup
+For $(00\ell)$ reflections alone, basal rotation $\beta$ leaves $\mathbf G'$ invariant. Subsequent rotations in $\alpha$ and $\phi$ spread the intensity into spherical caps [Fig.~\ref{fig:axial_bragg_caps}(a)], where each Bragg direction corresponds to a unique crystallite-normal orientation. For $\ell>0$, $\mathbf G'/G=\hat{\mathbf n}_c$.
+
+We can see the effect of mosaicity in the $(003)$ arc of Bi$_2$Se$_3$ measured at $\theta_i=5^\circ$ [Fig.~\ref{fig:hk0_low_l_star}(a)].
+
+In this detector image, the beam center is to the left. From left to right, we see low-angle reflectivity, treated separately in Sec.~\ref{sec:reflectivity}, the $(003)$ peak with a radial streak along $2\theta$ and broadening along $\phi_f$, and an unexpected $(006)$ peak.
+\par\endgroup
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}{\linewidth}
+    \centering
+    {\includegraphics[width=\linewidth]{figures/results_ordered/00L_region_compact.pdf}}
+  \end{minipage}
+  \captionsetup{font={footnotesize,stretch=1.0}}
+  \caption{{Bi$_2$Se$_3$ at $\theta_i=5^\circ$. (a) The detector image shows low-angle reflectivity, the $(003)$ and $(006)$ reflections and a radial streak near $(003)$. (b) The dashed curves bound the region over which we averaged the $(003)$ intensity at each detector azimuth $\phi_f$. The profile follows the transverse arc (SI Sec.~S3.3).}}
+  \label{fig:hk0_low_l_star}
+\end{figure}
+
+\par\begingroup
+The $(003)$ arc in Fig.~\ref{fig:hk0_low_l_star}(b) broadens along the Debye ring. Crystallites of different tilt and azimuth can diffract at the same $2\theta$ and different $\phi_f$.\cite{Smilgies2009}
+\par\endgroup
+
+\par\begingroup
+For layers parallel to the substrate, we would not expect to see $(006)$ at $\theta_i=5^\circ$. We are within $0.37^\circ$ of the Bragg angle for $(003)$ but $4.30^\circ$ away from that for $(006)$. The beam width broadens the footprint.\cite{Savikhin2020,Abbondanza2021Detector} The angular spreads due to beam divergence and wavelength bandwidth $\Delta\lambda$ are too small to account for this difference (SI Sec.~S4.2).
+
+At $5^\circ$ the $(003)$ Debye ring passes near the center of its cap while $(006)$ samples only the tail of the mosaic distribution. As we increase $\theta_i$ to the Bragg angle for $(006)$, the Ewald sphere passes through the center of the $(006)$ cap [Fig.~\ref{fig:axial_bragg_caps}(a)]. Looking in the plane of incidence [Fig.~\ref{fig:axial_bragg_caps}(b)], we see that $(003)$ and $(009)$ now sample opposite sides of the distribution.
+
+Nagle et al.\ observed long angular tails in oriented stacks of lipid bilayers.\cite{Nagle2016Mosaic} In pentacene films, mosaic spread brings the tails of the $(001)$ reflection into view even when its center is inaccessible.\cite{Pachmajer2017Pentacene} Likewise, to account for the $(006)$ intensity in Bi$_2$Se$_3$ at $5^\circ$, we include a long tail in the mosaic distribution. {We describe the distribution with Gaussian and Lorentzian components.\cite{Breiby2008}}
+\par\endgroup
+
+Care must be given to the tilt distribution at the bounds $0\leq\alpha\leq\pi$. In Figs.~\ref{fig:mosaic_construction} and~\ref{fig:mosaic_combo}, we treat the two orientations $+\hat{\mathbf n}_c$ and $-\hat{\mathbf n}_c$ as indistinguishable and wrap the distribution with period $\pi$.\cite{Levy1939Circular} {For a finite stack, reversal can change which layer is exposed at the surface. We therefore treat the two orientations separately in Fig.~\ref{fig:reflectivity_profile} (SI Sec.~S4.2).}
+
+\begingroup
+\setlength{\intextsep}{5pt}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.85\linewidth]{figures/mosaic/axial_bragg_caps.pdf}
+  \captionsetup{font={footnotesize,stretch=1.0}}
+  \caption{Bi$_2$Se$_3$ at $\theta_i=\theta_{006}=9.30^\circ$. (a) The Ewald sphere (blue) cuts all three Bragg caps (gold) along the Debye arcs. The tip of $\mathbf k_f$ lies at the center of the $(006)$ cap. (b) In the plane of incidence (dashed curves), purple points mark the minimum tilt for each order. The teal peaks show the relative density of crystallite normals for the Gaussian component (SI Sec.~S3.2).}
+  \label{fig:axial_bragg_caps}
+\end{figure}
+\endgroup
+
+\par\begingroup
+\Needspace{14\baselineskip}
+For indistinguishable orientations, we define the wrapped Gaussian and Lorentzian components of $\omega(\alpha)$ as{}
+\begin{equation}
+\begin{aligned}
+ \omega_{\mathrm G}(\alpha)&=\frac{1}{Z_{\mathrm G}}
+ \sum_{m=-\infty}^{\infty}
+ \exp\!\left[-\frac{(\alpha+m\pi)^2}{2\sigma^2}\right],\\
+ \omega_{\mathrm L}(\alpha)&=\frac{1}{Z_{\mathrm L}}
+ \frac{\sinh(2\Gamma)}{\cosh(2\Gamma)-\cos(2\alpha)}.
+\end{aligned}
+\label{eq:mosaic_component_shapes_maintext}
+\end{equation}
+Here $\sigma$ is the Gaussian standard deviation and $\Gamma$ the Lorentzian half-width at half-maximum before wrapping. The integer $m$ labels the periodic copies. The constants $Z_{\mathrm G}$ and $Z_{\mathrm L}$ normalize each component over the sphere (SI Sec.~S3.1). With $\rho$ the Lorentzian fraction, the tilt distribution is
+\begin{equation}
+ \omega(\alpha)=(1-\rho)\omega_{\mathrm G}(\alpha)
+   +\rho\omega_{\mathrm L}(\alpha).
+ \label{eq:mosaic_two_component_maintext}
+\end{equation}
+\par\endgroup
+
+\par\begingroup
+\begin{samepage}
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 1pt}
+{With $\phi$ uniformly distributed,} {the probability of finding a crystallite normal within the solid angle $d\Omega=\sin\alpha\,d\alpha\,d\phi$ is}
+\begin{equation}
+  dP_{\mathrm{normal}}=\frac{\omega(\alpha)}{2\pi}\,d\Omega
+  =\omega(\alpha)\sin\alpha\,d\alpha\,\frac{d\phi}{2\pi}.
+  \label{eq:mosaic_orientation_density}
+\end{equation}
+
+{Equation~\eqref{eq:mosaic_orientation_density} gives the fraction of crystallites with normals in $d\Omega$. A patch of area $dS_G$ on the Bragg sphere subtends a solid angle $d\Omega_G=dS_G/G^2$ [Fig.~\ref{fig:mosaic_combo}(c)]. To find the fraction $dP_{hk\ell}$, we integrate over all $\alpha$, $\phi$ and $\beta$ that place the tip of $\mathbf G'$ in this patch,}
+\begin{equation}
+ dP_{hk\ell}
+   =\frac{1}{4\pi^2}\iiint \omega(\alpha)\sin\alpha\,d\alpha\,d\phi\,d\beta .
+\label{eq:bragg_direction_probability}
+\end{equation}
+\end{samepage}
+
+Uniform basal rotation and azimuthal symmetry allow us to integrate out $\beta$ and $\phi$, leaving an integral over $\alpha$ and a density depending only on $\alpha_G$ (SI Sec.~S3.1).
+
+\setlength{\abovedisplayskip}{5pt}
+As we shrink the solid angle $\Delta\Omega_G$ about the chosen direction at $\alpha_G$, Eq.~\eqref{eq:bragg_direction_probability} gives
+\[
+ A_{hk\ell}(\alpha_G)
+ =\frac{dP_{hk\ell}}{d\Omega_G}
+ =\lim_{\Delta\Omega_G\to 0}\;
+ \frac{1}{4\pi^2\Delta\Omega_G}\,
+ \iiint\limits_{\mathbf G'/G\in\Delta\Omega_G}
+ \omega(\alpha)\sin\alpha\,d\alpha\,d\phi\,d\beta .
+\]
+{We normalize the pole density\cite{WenkVanHoutte2004} $A_{hk\ell}$ to give the fraction of crystallites per steradian (SI Sec.~S3.1). Twice the density gives twice as many crystallites in the same solid angle.}
+
+{For positive $(00\ell)$, every basal rotation contributes at $\alpha=\alpha_G$, giving $A_{00\ell}(\alpha_G)=\omega(\alpha_G)/(2\pi)$. For an isotropic powder, $A_{hk\ell}=1/(4\pi)$ for every reflection.}
+\par\endgroup
+
+\par\begingroup
+The strongest streak shifts from $(003)$ at $5^\circ$ to $(006)$ at $10^\circ$ and $(009)$ at $15^\circ$ (Fig.~\ref{fig:radial_streak}). In each case that ring passes closest to $\hat{\mathbf n}_s$, where the density of normals peaks.
+\par\endgroup
+
+\par\begingroup
+In a finite stack, waves can add constructively on either side of the Bragg angle. Coupled $\omega$--$2\theta$ scans of MBE-grown Bi$_2$Se$_3$ resolve fringes near $(003)$ and $(006)$.\mbox{\cite{Schreyeck2013Bi2Se3,Cascales2015Laue}} Each fringe samples a different tilt at fixed incidence. For the 50\,nm film we weighted the intensity at each tilt by the density of normals. We averaged over coherent thicknesses because fringes from one thickness can fill the minima of another.\cite{Miller2022Laue}
+\par\endgroup
+
+\begingroup
+\setlength{\intextsep}{5pt}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.875\linewidth]{figures/mosaic/bi2se3_all_orders.pdf}
+  \captionsetup{font={footnotesize,stretch=1.0},skip=5pt}
+  \caption{Bi$_2$Se$_3$ at three incidence angles. Each pair shows the measured image above the fit. All orders share one fitted scale per exposure. All images share one color scale. Gold bars span $0.75^\circ$ to $1.75^\circ$ above each Bragg angle in $2\theta$. We measure $\Delta\phi_f$ from the plane of incidence. We used background bands at $7^\circ$--$9^\circ$ for the images and $3^\circ$--$5^\circ$ for the wing contrast within $1^\circ$ of the plane (SI Secs.~S3.3 and S3.4).}
+  \label{fig:radial_streak}
+  \label{fig:radial_all_orders}
+\end{figure}
+\endgroup
+At $5^\circ$ we measure 2.24 counts per pixel in the $(006)$ wing and calculate 2.50. For $(009)$ we find 1.00 and 0.009. The fit underestimates the strongest wing at all three angles.
+\clearpage

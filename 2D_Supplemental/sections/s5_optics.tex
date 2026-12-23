@@ -2,19 +2,27 @@
 \section{Reflectivity-to-diffraction crossover}
 \label{sec:si_optics}
 
-\begin{reviewchange}{P27}{PFM29-41 through PFM29-44: retain the method-specific optical connection and cite the standard optical treatment.}
-The low-angle reflectivity and $(00\ell)$ peaks appear in the same detector profile. To describe both on one intensity scale, we join finite-stack diffraction to standard grazing-incidence optics,\cite{Renaud2009} using Parratt recursion\cite{Parratt1954} and N\'evot--Croce roughness damping.\cite{NevotCroce1980}
-\end{reviewchange}
+\par\begingroup
+At $5^\circ$ incidence we see the low-angle reflectivity and the $(003)$ peak of Bi$_2$Se$_3$ in the same profile [Fig.~13(b)]. At $2\theta=1.95^\circ$ we measured 274 counts per pixel. We calculate 633 with Parratt recursion\cite{Parratt1954} and 119 with kinematic diffraction from a finite stack. Joining the two gives 270.
 
-\begin{reviewchange}{P28}{PFM29-37 and PFM29-38, and author request of 2026-10-16: retain optical conventions and add a concise attenuation weight citing Robinson and Tweet (1992), with the Figure 11 exception explicit.}
-Refraction changes the phase accumulated between layers, while absorption reduces their outgoing intensity. Unprimed and primed wavevectors describe propagation outside and inside the film, respectively, and a tilde denotes a complex optical quantity. For optical layer $q$, let $\delta_q$ be the dimensionless refractive-index decrement and $\beta_q$ the dimensionless absorption term. Each source state $s$ uses the wavelength-dependent refractive index $\tilde n_q=1-\delta_q+i\beta_q$. The normal wavevector branch gives decay into absorbing layers.
+Near the critical angle we account for repeated reflections at the interfaces\cite{Renaud2009} and include N\'evot--Croce roughness factors.\cite{NevotCroce1980} At larger angles we resolve the periodicity of the layers. Adding the two intensities would count scattering from the same layers twice. We therefore match the scales of the two calculations and fit the angular interval over which we pass from one to the other. We fit one overall intensity scale to the measurement.
+\par\endgroup
 
-For the internal Ewald construction, let $\widetilde{\mathbf k}'_{i,s}$ be the complex incident wavevector and $\mathbf k'_{f,s}$ the real outgoing phase vector. The real incident phase vector is $\mathbf k'_{i,s}=\operatorname{Re}\widetilde{\mathbf k}'_{i,s}$, and the condition $|\mathbf k'_{f,s}|=|\mathbf k'_{i,s}|$ retains a sphere inside the film. This is exact for propagating elastic waves in a homogeneous nonabsorbing medium and approximates the direction-dependent real-wavevector magnitudes in an absorbing medium. The local $(00\ell)$ calculation below selects the interface from the external incident and outgoing rays and uses the refracted phase transfer for the finite stack. The assumed incoherent source states add intensities with weights $w_s$.
+\par\begingroup
+For each incident wavelength $\lambda_s$, we describe refraction and absorption in layer $q$ by its complex refractive index $\tilde n_q=1-\delta_q+i\beta_q$. The decrement $\delta_q$ and absorption term $\beta_q$ are dimensionless. A prime denotes a wavevector inside the film and a tilde denotes a complex quantity. We choose the normal component for which the field decays into the film.
 
-\reviewtext{PFM21-21-SI}{Identifies the real-phase transfer and the retained planar-film exit branch used for the detector-projected coordinate.}{The ordered-film detector map uses these real phase vectors at the reference source state to form $\mathbf q_{\mathrm{int}}=\mathbf k'_f-\mathbf k'_i$ in sample coordinates. It selects rays leaving the planar top surface, with the positive outgoing normal component. Its displayed height is $L_{\mathrm{proj}}=q_{\mathrm{int},z}c/(2\pi)$, where $q_{\mathrm{int},z}=\mathbf q_{\mathrm{int}}\cdot\hat{\mathbf n}_s$. At a Bragg point this transfer equals the oriented reciprocal vector $\mathbf G'$. The local-interface treatment of Fig.~11 is specified separately below.}
+The real part of the wavevector gives the change in phase per unit distance. We use $\mathbf k'_{i,s}=\operatorname{Re}\widetilde{\mathbf k}'_{i,s}$ and $|\mathbf k'_{f,s}|=|\mathbf k'_{i,s}|$ to construct the Ewald sphere inside the film. This equality holds for elastic scattering of propagating waves in a homogeneous, nonabsorbing film. In an absorbing film we approximate the magnitude of the phase vector as independent of direction. We sum the intensities of the incoherent incident rays with weights $w_s$.
+
+{In Fig.~13 the reflecting interface tilts with the crystallite. We assume that the X-ray can reach and leave this interface even when the outgoing ray points below the plane of the film (Sec.~\ref{subsec:si_joined_profile_fit}). For the ordered-film detector coordinates we trace the outgoing ray of the reference source state back through the planar top surface, requiring a positive outward component. The internal transfer is $\mathbf q_{\mathrm{int}}=\mathbf k'_f-\mathbf k'_i$. At a Bragg point $\mathbf q_{\mathrm{int}}=\mathbf G'$. Projecting along the substrate normal gives $q_{\mathrm{int},z}=\mathbf q_{\mathrm{int}}\cdot\hat{\mathbf n}_s$ and hence $L_{\mathrm{proj}}=q_{\mathrm{int},z}c/(2\pi)$.}
 
 \paragraph{Attenuation through the film.}
-Scattering from deeper regions is reduced by attenuation along both the incident and outgoing paths. Interface transmission and wave decay follow the grazing-incidence treatment of Robinson and Tweet.\cite[Secs.~7.1--7.2]{RobinsonTweet1992} For ordinary diffraction transport through a flat film, we assume scattering volumes are uniformly distributed through the optical thickness $t_{\mathrm{film}}$. Let $t_i$ and $t_f$ be the entrance and exit field-amplitude transmission coefficients, and $\kappa_i,\kappa_f\geq0$ the field-decay constants obtained from the complex normal wavevectors along their propagation directions. The optical intensity weight is
+For non-specular diffraction at a depth $u$ in a flat film, the X-ray crosses the surface twice. We account for transmission at each crossing and absorption along both paths.\cite[Secs.~7.1--7.2]{RobinsonTweet1992} Let $k_{i,\perp}$ and $k_{f,\perp}$ be the normal components of the external wavevectors and $\widetilde k'_{i,\perp}$ and $\widetilde k'_{f,\perp}$ those in the film, each measured in the direction of crossing. The scalar Fresnel amplitudes for entry from air and exit into air are
+\[
+ t_i=\frac{2k_{i,\perp}}{k_{i,\perp}+\widetilde k'_{i,\perp}},
+ \qquad
+ t_f=\frac{2\widetilde k'_{f,\perp}}{\widetilde k'_{f,\perp}+k_{f,\perp}} .
+\]
+In the reciprocal-field convention the reversed exit ray gives $2k_{f,\perp}$ in the numerator of $t_f$.\cite{RobinsonTweet1992,Gasser2025Corrections} The imaginary parts $\kappa_i,\kappa_f\geq0$ of the internal normal components give the decay of the two fields per unit depth. At depth $u$ their amplitudes contribute a factor $\exp[-(\kappa_i+\kappa_f)u]$. We square this factor for the intensity and average uniformly over the thickness $0\leq u\leq t_{\mathrm{film}}$ to obtain
 \begin{equation}
  W_{\mathrm{opt}}
  =|t_i t_f|^2
@@ -22,31 +30,31 @@ Scattering from deeper regions is reduced by attenuation along both the incident
  {2(\kappa_i+\kappa_f)t_{\mathrm{film}}}.
  \label{eq:si_depth_averaged_attenuation}
 \end{equation}
-Depth is measured along the film normal, with $t_{\mathrm{film}}$ in \AA\ and $\kappa_i,\kappa_f$ in \AA$^{-1}$. The attenuation fraction approaches unity when both decay constants vanish. The geometric factor for the illuminated volume is applied separately.
+Here $t_{\mathrm{film}}$ is the optical thickness in \AA\ and $\kappa_i,\kappa_f$ have units of \AA$^{-1}$. When both decay constants vanish the depth average tends to one and $W_{\mathrm{opt}}=|t_i t_f|^2$.
 
-Main-text Fig.~11 uses a distinct local-interface treatment. Absorption enters its Parratt branch through the complex refractive indices. The finite-stack branch uses the real refracted phase transfer without the separate depth-averaged attenuation factor in Eq.~\eqref{eq:si_depth_averaged_attenuation}. Propagation through the surrounding film or substrate is omitted.
-\end{reviewchange}
+For $(00\ell)$ in Figs.~13 and 14 we include the complex indices and interface roughness in the Parratt calculation and use the real refracted phase for diffraction. We omit the separate attenuation weight in Eq.~\eqref{eq:si_depth_averaged_attenuation} for these reflections. In Fig.~14 we also require the outgoing ray to leave above the film surface.
+
+In both calculations we include the unpolarized Thomson factor $[1+\cos^2(2\theta_s)]/2$. The factor $1/\sin\theta_{i,s}$ accounts for the change in illuminated volume with incidence. We use $1/(k_s^2 G)$ for a sharp Bragg reflection [Eq.~\eqref{eq:si_pixel_source_average}] and integrate over continuous $L$ for a finite stack (Sec.~\ref{sec:si_continuous_rods}). The pixel integral already includes the solid angle [Eq.~\eqref{eq:si_pixel_area_integral}].
+\par\endgroup
 
 \subsection{Connecting specular reflectivity to diffraction}
 \label{subsec:si_parratt_structure_crossover}
 
-\begin{reviewchange}{P29}{PFM29-40, PFM29-41, PFM29-43, PFM29-44 and author annotation of 2026-10-15: explain the physical purpose of each equation, distinguish the empirical crossover and recover the original detector strength.}
-Near the critical angle, refraction and repeated reflections control the specular intensity. At higher momentum transfer, interference between atomic layers produces the $(00\ell)$ diffraction peaks. We describe the first limit by Parratt reflectivity $R_{\mathrm P}$ and the second by finite-stack diffraction. The connection below is an empirical interpolation between these two intensity descriptions.
-
-We first calculate the response of one tilted crystallite at one source wavelength. We assume that its reflecting interfaces follow the layers, so the local interface normal $\hat{\mathbf n}_c$ rotates with the reciprocal lattice. In local specular scattering, the external momentum transfer is parallel to this normal and has magnitude $Q_{\mathrm{loc}}=|\mathbf k_{f,s}-\mathbf k_{i,s}|$. Let $Q_c$ be its value at the film's critical grazing angle for wavelength $\lambda_s$, and write $x=Q_{\mathrm{loc}}/Q_c$. The source-state index $s$ is suppressed below.
+\par\begingroup
+For one crystallite the incidence and reflection angles are equal with respect to its layers. Consequently, the external transfer $\mathbf k_{f,s}-\mathbf k_{i,s}$ is parallel to $\hat{\mathbf n}_c$. We call its magnitude $Q_{\mathrm{loc}}$ and its value at the critical grazing angle $Q_c$. We use $x=Q_{\mathrm{loc}}/Q_c$ to compare the Parratt reflectivity $R_{\mathrm P}$ with the finite-stack calculation at each wavelength $\lambda_s$. We omit $s$ below.
 
 \paragraph{Phase between layers.}
-The detector fixes the external transfer, but interference depends on the phase accumulated inside the film. Let $\widetilde k_{\perp,\mathrm{film}}$ be the complex wavevector component along the local inward normal. The incident and reflected waves have equal and opposite normal components of their real wavevectors. Their internal normal momentum transfer is therefore $2\operatorname{Re}\widetilde k_{\perp,\mathrm{film}}$. Multiplying by the normal lattice repeat $c$ gives the phase between equivalent layers. Expressing that phase in cycles gives the real phase coordinate $L_{\mathrm{film}}$:
+We measure the angle between the rays outside the film. The phase between successive repeats depends on their directions inside the film. Upon reflection the real part of the incident wavevector component $\widetilde k_{\perp,\mathrm{film}}$ along the local inward normal changes sign. The normal transfer therefore has magnitude $2\operatorname{Re}\widetilde k_{\perp,\mathrm{film}}$. Multiplying by $c$ gives the phase in radians and dividing by $2\pi$ gives the number of cycles per repeat,
 \begin{equation}
   L_{\mathrm{film}}=\frac{c}{2\pi}\operatorname{Re}\!\left(2\widetilde k_{\perp,\mathrm{film}}\right).
   \label{eq:si_internal_phase_coordinate}
 \end{equation}
-\reviewtext{PFM21-21-SI}{Distinguishes the local finite-stack phase coordinate from the substrate-normal detector projection.}{This real phase coordinate is used to evaluate the finite-stack interference. For a tilted crystallite, it also differs from the substrate-normal projection $L_{\mathrm{proj}}=q_{\mathrm{int},z}c/(2\pi)$ used to display the detector profile.}
+{At integer $L_{\mathrm{film}}$ the waves from equivalent layers in successive repeats are in phase. We use $L_{\mathrm{film}}$ for the finite stack. For a tilted crystallite this coordinate along $\hat{\mathbf n}_c$ differs from $L_{\mathrm{proj}}$, the projection along $\hat{\mathbf n}_s$.}
 
-\paragraph{Put the stack intensity on a reflectivity scale.}
-The finite-stack sum in Sec.~\ref{sec:si_continuous_rods} gives $S_{q,00}(q_z)$, the axial scattering strength per unit intrinsic normal momentum transfer $q_z$. With $|\mathbf c^*|=2\pi/c$, its argument is $q_z=|\mathbf c^*|L_{\mathrm{film}}$. Dividing by $S_{q,00}(0)$ retains the relative peak and fringe intensities while removing the overall structural normalization. The resulting dimensionless shape $\widehat S_{00}$ equals one at zero transfer.
+\paragraph{Matching the intensity scales.}
+The finite stack gives a scattering strength $S_{q,00}(q_z)$ per unit momentum transfer $q_z$ along the crystallite normal (Sec.~\ref{sec:si_continuous_rods}). At the phase just calculated, $q_z=|\mathbf c^*|L_{\mathrm{film}}$ with $|\mathbf c^*|=2\pi/c$. Dividing by the strength at $q_z=0$ leaves the relative intensities of the peaks and fringes unchanged and sets $\widehat S_{00}(0)=1$.
 
-In kinematic specular reflection, reflectivity is proportional to the squared axial scattering amplitude divided by the external transfer squared.\cite{Fenter2011Pixelated} This motivates the $Q_{\mathrm{loc}}^{-2}$ factor in our structural reflectivity form $R_{\mathrm{kin}}^{(0)}$. The superscript $(0)$ denotes the unscaled curve, which has units of length squared:
+For kinematic specular reflection we divide this relative intensity by the square of the external transfer.\cite{Fenter2011Pixelated} The resulting curve $R_{\mathrm{kin}}^{(0)}$ has units of length squared,
 \begin{equation}
   \widehat S_{00}(L)=\frac{S_{q,00}(|\mathbf c^*|L)}{S_{q,00}(0)},
   \qquad
@@ -54,7 +62,7 @@ In kinematic specular reflection, reflectivity is proportional to the squared ax
   \frac{\widehat S_{00}(L_{\mathrm{film}})}{Q_{\mathrm{loc}}^2}.
   \label{eq:si_structural_reflectivity_shape}
 \end{equation}
-A single factor $A_{\mathrm{opt}}$ converts the unscaled curve to dimensionless reflectivity $R_{\mathrm{kin}}$. We determine this factor by comparing the two curves over the higher-transfer interval specified below. Let $\mathcal F$ be the retained matching-point set and $i$ its point index. At each retained point, the ratio $R_{\mathrm P}/R_{\mathrm{kin}}^{(0)}$ estimates the required scale. Taking the median in logarithmic intensity gives one multiplicative offset with reduced sensitivity to isolated mismatched points:
+Matching the two calculations at one angle would make the scale sensitive to the position of a single fringe. For each trial we sampled 65,537 equally spaced points over $0.05\leq x\leq10.25$. We retained the positive finite ratios over $5<x<10$ and denote their indices by $\mathcal F$. The median logarithmic ratio gives the scale $A_{\mathrm{opt}}$ needed to put the kinematic curve on the same scale as $R_{\mathrm P}$,
 \begin{equation}
   A_{\mathrm{opt}}=Q_c^2\exp\!\left[
   \operatorname{median}_{i\in\mathcal F}
@@ -64,10 +72,12 @@ A single factor $A_{\mathrm{opt}}$ converts the unscaled curve to dimensionless 
   \qquad R_{\mathrm{kin}}=A_{\mathrm{opt}}R_{\mathrm{kin}}^{(0)}.
   \label{eq:si_crossover_scale}
 \end{equation}
-The factors of $Q_c^2$ make the logarithm dimensionless and give $A_{\mathrm{opt}}$ units of inverse length squared. This scale is obtained by matching the two calculations, rather than fitting a separate experimental intensity scale.
+The factors of $Q_c^2$ keep the logarithm dimensionless. Thus $A_{\mathrm{opt}}$ has units of inverse length squared and $R_{\mathrm{kin}}$ is dimensionless. We determine $A_{\mathrm{opt}}$ entirely from the two calculations.
 
-\paragraph{Join the two intensity limits.}
-Below a chosen interval $[x_1,x_2]$, we retain $R_{\mathrm P}$. Above it, we retain $R_{\mathrm{kin}}$. Within it, we interpolate their logarithmic intensities, so the change is gradual even when the reflectivity spans many orders of magnitude. Set $\eta=(x-x_1)/(x_2-x_1)$ and $w=6\eta^5-15\eta^4+10\eta^3$. This weight rises from zero to one with zero first and second derivatives at both ends. The joined reflectivity is
+\paragraph{The crossover.}
+Over $3\leq x\leq10$ we found no continuous interval of width at least one in $x$ where the two calculations agreed within a factor of $10^{0.10}$ (about 1.26). We therefore fitted the limits of the crossover in Fig.~13. We used $x_1=2.03125$ and $x_2=3.375$ for all stacks and wavelengths. Before averaging over the beam and pixel, these limits span $1.43^\circ$--$2.45^\circ$ in external $2\theta$ across the sampled wavelengths.
+
+We use $R_{\mathrm P}$ up to $x_1$ and $R_{\mathrm{kin}}$ beyond $x_2$. Between them we interpolate empirically on a logarithmic scale. With $\eta=(x-x_1)/(x_2-x_1)$, the weight $w=6\eta^5-15\eta^4+10\eta^3$ increases from zero to one. Its first two derivatives vanish at both ends, preserving the slope and curvature of each limiting curve where we join it,
 \begin{equation}
  R_{\mathrm{stitch}}(x)=
  \begin{cases}
@@ -78,10 +88,10 @@ Below a chosen interval $[x_1,x_2]$, we retain $R_{\mathrm P}$. Above it, we ret
  \end{cases}
  \label{eq:si_crossover_blend}
 \end{equation}
-The product in the middle line is the exponential of $(1-w)\ln R_{\mathrm P}+w\ln R_{\mathrm{kin}}$. It joins the two descriptions without adding their intensities, which would count the same scattering twice. The interpolation is a numerical prescription, with the matching settings given below.
+Halfway through the interval $w=1/2$ and the intensity is the geometric mean of the two reflectivities. Before taking powers we replace nonpositive values due to roundoff by a small positive value.
 
-\paragraph{Return to the strength used by the detector calculation.}
-The joined curve is a dimensionless reflectivity, whereas the detector integration uses scattering strength per unit intrinsic $L$. We therefore reverse the normalization that produced $R_{\mathrm{kin}}$: multiply by $Q_{\mathrm{loc}}^2$, divide by $A_{\mathrm{opt}}$, and restore $S_{q,00}(0)$. Denote the resulting strengths per unit $q_z$ and per unit $L$ by $S_{q,\mathrm{stitch}}$ and $S_{\mathrm{stitch}}$, respectively. Since $q_z=|\mathbf c^*|L$, conservation of intensity in a segment requires $S_{\mathrm{stitch}}\,dL=S_{q,\mathrm{stitch}}\,dq_z$. The two conversions are
+\paragraph{Intensity per unit $L$.}
+To integrate over a pixel we need the scattering strength per unit $L$. We first reverse the normalization in Eqs.~\eqref{eq:si_structural_reflectivity_shape} and~\eqref{eq:si_crossover_scale} to recover the strength per unit $q_z$. Since $dq_z=|\mathbf c^*|\,dL$, the same interval contains intensity $S_{\mathrm{stitch}}\,dL=S_{q,\mathrm{stitch}}\,dq_z$. Thus
 \begin{equation}
  S_{q,\mathrm{stitch}}(Q_{\mathrm{loc}})
  =\frac{(Q_{\mathrm{loc}})^2S_{q,00}(0)}{A_{\mathrm{opt}}}
@@ -90,38 +100,57 @@ The joined curve is a dimensionless reflectivity, whereas the detector integrati
  S_{\mathrm{stitch}}=|\mathbf c^*|S_{q,\mathrm{stitch}}.
  \label{eq:si_reflectivity_strength_conversion}
 \end{equation}
-For $x\geq x_2$, substituting $R_{\mathrm{stitch}}=A_{\mathrm{opt}}\widehat S_{00}/Q_{\mathrm{loc}}^2$ cancels the scale and inverse-square factors. Equation~\eqref{eq:si_reflectivity_strength_conversion} then recovers exactly the original strength per unit $L$, $|\mathbf c^*|S_{q,00}(|\mathbf c^*|L_{\mathrm{film}})$. The factor $|\mathbf c^*|$ converts the intrinsic rod measure from $dq_z$ to $dL$.
+Above the crossover, $x\geq x_2$ and $R_{\mathrm{stitch}}=A_{\mathrm{opt}}\widehat S_{00}/Q_{\mathrm{loc}}^2$. The factors $A_{\mathrm{opt}}$ and $Q_{\mathrm{loc}}^2$ cancel in Eq.~\eqref{eq:si_reflectivity_strength_conversion}, returning exactly the finite-stack strength $|\mathbf c^*|S_{q,00}(|\mathbf c^*|L_{\mathrm{film}})$ per unit $L$.
 
-The joined strength replaces the original axial ($r=0$) contribution. At a given Bragg-vector direction, local optical responses are averaged using the relative probabilities of crystallite orientations contributing to that direction. The same diffraction orientation distribution supplies these probabilities. Source-state averaging and finite detector integration then follow, with each optical correction included once.
+We use this strength for $r=0$, weight each direction by the same crystallite orientation probabilities used for diffraction, integrate over each pixel and sum over the incident rays.
+\par\endgroup
 
-\paragraph{Numerical matching settings.}
-The scale-matching set $\mathcal F$ retains positive finite ratios over $5<x<10$. For the crossover, we search $3\leq x\leq10$ for the widest continuous interval of width at least one where the two intensities differ by at most $10^{0.10}$ (about $1.26$). Ties favor the smaller median absolute logarithmic ratio. If no interval qualifies, we use $[x_1,x_2]=[3,6]$. Within the interval, a small positive floor replaces nonpositive roundoff values before the powers in Eq.~\eqref{eq:si_crossover_blend} are evaluated. These choices specify the numerical connection between the two limits.
-\end{reviewchange}
+\par\begingroup
+In Fig.~13 we use the same background subtraction, detector pixels and fitted intensity scale for all three curves.
+\par\endgroup
 
-\begin{reviewchange}{P30}{PFM29-42 and PFM29-44: retain common-scale requirements for the optical comparison.}
-A joint test of the low-angle and $(003)$ intensities uses one background treatment, intensity scale and finite detector integration for measured profiles, each branch and the joined curve.
-\end{reviewchange}
-
-\subsection{Directed finite-stack comparison}
+\subsection{Fitting the reflectivity and the first Bragg peak}
 \label{subsec:si_joined_profile_fit}
 
-The low-angle signal and $(003)$ peak test the optical and structural responses over $1^\circ\leq2\theta\leq15^\circ$. Main-text Fig.~11 fits this interval using one joined response, with shared crystallite populations and intensity scale. The $(006)$ region is excluded from the refit and candidate selection. The calculation retains the direction of each finite stack and treats its tilted reflecting interfaces as optically accessible.
+At $5^\circ$ incidence a ray reflected from a tilted crystallite can still point below the film surface. For the mean incident ray in Fig.~13, increasing $2\theta$ from $2.3^\circ$ to $2.7^\circ$ in the plane of incidence directs the reflected ray from $3.09^\circ$ to $2.69^\circ$ below the surface. Requiring $\hat{\mathbf k}_f\cdot\hat{\mathbf n}_s>0$ with the original incident weights removes the entire calculated signal from $1^\circ$ to $5^\circ$ and leaves $(003)$ unchanged.
 
-\paragraph{Measured quantity and pixel integration.}
-The comparison uses the 140 measured bins from $1^\circ$ to $15^\circ$ in detector $2\theta$. Each bin is $0.1^\circ$ wide and averages native-pixel area over $-10^\circ\leq\phi_f\leq10^\circ$. The archived dark correction, background subtraction and angular-coordinate map are held fixed. The calculation integrates intensity over each complete physical pixel, applies the same fractional pixel ownership as the measurement and divides once by the accepted pixel area. This preserves the measured observable while the physical ray calculation uses the updated geometry. The full archived profile remains unchanged. No fitted background or separate scale for the optical and diffraction regions is introduced.
+In Fig.~13 we required both rays to lie on the exposed side of the local interface and assumed they could reach and leave it. We neglected shadowing and further propagation through the film or substrate. The fit alone cannot establish how these rays escape.
+
+We fitted the reflectivity and $(003)$ together over $1^\circ\leq2\theta\leq15^\circ$. Different parts of this profile sample different tilts within the same distribution of crystallites. We excluded $(006)$ from both the refit and the choice of model.
+
+\paragraph{Intensity in a detector bin.}
+We divided the profile into 140 bins of width $0.1^\circ$ in $2\theta$ over $-10^\circ\leq\phi_f\leq10^\circ$. After integrating the calculation over each full pixel, we assigned the same fraction of the measured and calculated counts to each bin. This fraction is the area of the pixel within the bin divided by its full area. Dividing each sum by the accepted area in pixels gives the mean counts per pixel.
+
+We kept the original dark correction, background subtraction and angular map fixed while tracing rays with the updated geometry. Near $2.5^\circ$ the background is extrapolated from larger detector radii.
 
 \paragraph{Source and geometry.}
-The retained source configuration uses Cu K$\alpha$ line centers of 1.540592925 and 1.544427~\AA, with probabilities 0.658762 and 0.341238. Each line is assigned Gaussian fractional full width at half-maximum (FWHM) 0.007, corresponding to relative standard deviation 0.00297263. These are fixed spectral inputs to the comparison. The measured beam-position standard deviations are 0.143129 and 0.123250~mm. Divergence standard deviations are 0.985241 and 0.761207~mrad, with position--divergence correlations $-0.147798$ and $0.387310$ in the two transverse directions. The beam position is integrated continuously as a Gaussian distribution conditioned on beam direction. The initial calculation uses two-point Gaussian quadrature for each divergence coordinate and wavelength within each line, giving 16 weighted source states.
+We used the two Cu K$\alpha$ lines at 1.540592925 and 1.544427~\AA\ with probabilities 0.658762 and 0.341238, respectively. We fixed the Gaussian fractional full width at half maximum (FWHM) of each line at 0.007, corresponding to a relative standard deviation of 0.00297263.
 
-The geometry uses a 75~mm reference detector distance and $100~\mu$m pixels. The fixed detector reference pixel is $(1453.12,1596.422)$ in column and row coordinates. Detector rotations, mounting offsets and the calibrated beam-origin shift are included once. The resulting mean-ray incidence on the sample surface is $5.38559^\circ$ at the $5^\circ$ setting. The film is modeled as an unbounded plane. Its lateral dimensions are not inferred from this comparison.
+The position of an incident ray depends on its direction. We therefore sampled the Gaussian distribution of position for each direction using the measured widths and correlations in the two transverse directions.
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Beam property & First direction & Second direction\\
+\midrule
+Standard deviation of position (mm) & 0.143129 & 0.123250\\
+Standard deviation of divergence (mrad) & 0.985241 & 0.761207\\
+Correlation of position and divergence & $-0.147798$ & 0.387310\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+We used a reference detector distance of 75~mm, $100~\mu$m pixels and a fixed reference pixel at $(1453.12,1596.422)$ in column and row coordinates. With the detector rotations, mounting offsets and calibrated shift of the beam origin included once, the mean ray strikes the sample at $5.38559^\circ$ for the $5^\circ$ setting. We treat the film as an unbounded plane and infer no lateral dimensions from this fit.
 
 \paragraph{Optical and structural inputs.}
-The calculation provisionally assumes a 500~\AA\ Bi$_2$Se$_3$ film on SiO$_2$, retaining the archived substrate index $0.9999929532+9.6729075\times10^{-8}i$ and bottom roughness 10~\AA. The substrate and optical thickness are not independently verified for this specimen. The retained top roughness is 3~\AA. Film optical constants are calculated from the occupancy-weighted forward atomic factors and unit-cell volume at each source wavelength, using the sources in Sec.~\ref{sec:si_structure_factor_conventions} and XrayDB 4.5.8, database version 9.2.\cite{XrayDB} A completed fit to the same acquisition supplies the fractional atomic coordinates, occupancies, displacement tensors and basal lattice parameter $a=4.132192$~\AA. The calculation uses $c=28.50$~\AA, selected using this same profile. Every termination cell, reciprocal basis and material optical constant uses this value before source averaging and pixel integration. The selected number of coherent conventional-cell repeats, $N=13$, gives a span of 370.5~\AA, distinct from the 500~\AA\ optical thickness. The earlier calibration included higher-angle data, so excluding $(006)$ from this refit does not make it an independent test of all retained inputs. The three finite termination variants retain the same occupied cell and differ in their surface cut. Lateral registry displacements have unit phase for $(00\ell)$, so they do not distinguish the axial responses used here.
+The optical thickness sets the separation of the reflecting surfaces. The coherent length $Nc$ sets the fringe spacing for a stack of $N$ conventional cells. We assumed a 500~\AA\ Bi$_2$Se$_3$ film on SiO$_2$ with substrate index $0.9999929532+9.6729075\times10^{-8}i$ and a bottom roughness of 10~\AA. The substrate and optical thickness remain unverified for this specimen. The fitted top roughness is 3.75~\AA.
 
-The fixed site parameters in space group $R\bar3m$ are listed in Table~\ref{tab:si_fig11_sites}. Expanding the cell gives 15 sites. For termination index $t=0,1,2$, the fractional-height cuts are $\zeta_t=0$, 0.10 and 0.25. Starting with all fractional heights $z\in[0,1)$, termination $t$ replaces $z$ by $z+1$ where $z<\zeta_t$. The shifted sites are retained without wrapping back into the cell before repeating the finite stack. These cuts specify the fitted motifs, rather than independently identified surface terminations.
+An earlier fit to the same acquisition supplied the fractional coordinates, occupancies, displacement tensors and basal lattice parameter $a=4.132192$~\AA. We selected $c=28.50$~\AA\ from this profile and used it for each surface termination, reciprocal basis and optical calculation before averaging over source states and pixels. At each wavelength we calculate the film optical constants from the occupancy-weighted forward atomic factors and the cell volume using the sources in Sec.~\ref{sec:si_structure_factor_conventions} and XrayDB 4.5.8, database version 9.2.\cite{XrayDB} Since the earlier calibration included higher angles, $(006)$ cannot independently test all these inputs.
+
+Expanding the $R\bar3m$ positions in Table~\ref{tab:si_fig11_sites} gives 15 sites per cell. Where we cut this cell determines which layers terminate the stack. For cuts $t=0,1,2$ we started at fractional heights $\zeta_t=0$, 0.10 and 0.25, respectively. For each site with $0\leq z<\zeta_t$ we replaced $z$ by $z+1$ before repeating the cell. Returning these sites to $[0,1)$ would undo the cut. The profile alone cannot identify the termination. A lateral shift has unit phase for $(00\ell)$ and leaves the axial intensity unchanged.
 \begin{table}[!htbp]
 \centering
-\caption{Fixed site parameters for the Figure 11 comparison. $U_R$ and $U_n$ are the basal and layer-normal mean-square displacements. Values are retained fitted inputs, without independently established uncertainties.}
+\caption{Site parameters held fixed in Fig.~13. $U_R$ and $U_n$ are the mean-square displacements in the basal plane and along the layer normal, respectively. The earlier fit supplied these values. Their uncertainties have not been established independently.}
 \label{tab:si_fig11_sites}
 \begin{tabular}{lrrrr}
 \toprule
@@ -134,68 +163,71 @@ Outer Se & 0.2130599 & 0.970175 & 0.0249912 & 0.0013174\\
 \end{tabular}
 \end{table}
 
-\paragraph{Directed normal probabilities.}
-For a finite stack, reversing the normal also reverses the surface sequence. We therefore use the directed component shapes $\omega_{\mathrm G}^{d}$ and $\omega_{\mathrm L}^{d}$. The superscript $d$ denotes directed normals, and $j\in\{\mathrm G,\mathrm L\}$ labels the component in the normalization below:
+\Needspace{10\baselineskip}
+\paragraph{The two directions of a stack.}
+Reversing a stack changes which end faces the beam. We distinguish $\hat{\mathbf n}_c$ from $-\hat{\mathbf n}_c$ and wrap the distributions of these directed normals (superscript $d$) with period $2\pi$.
+
+For each component $j\in\{\mathrm G,\mathrm L\}$ we choose $Z_j^d$ so that the probability over the sphere is one,
 \begin{equation}
 \begin{aligned}
- \omega_{\mathrm G}^{d}(\alpha)&\propto
+ \omega_{\mathrm G}^{d}(\alpha)&=\frac{1}{Z_{\mathrm G}^{d}}
  \sum_{m=-\infty}^{\infty}e^{-(\alpha+2\pi m)^2/(2\sigma^2)},\\
- \omega_{\mathrm L}^{d}(\alpha)&\propto
+ \omega_{\mathrm L}^{d}(\alpha)&=\frac{1}{Z_{\mathrm L}^{d}}
  \frac{\sinh\Gamma}{\cosh\Gamma-\cos\alpha},
  \qquad \int_0^\pi\omega_j^{d}(\alpha)\sin\alpha\,d\alpha=1.
 \end{aligned}
 \label{eq:si_directed_normal_components}
 \end{equation}
-Each component has uniform azimuth and probability $\omega_j^{d}(\alpha)\sin\alpha\,d\alpha\,d\phi/(2\pi)$. The basal-orientation average remains included once. The displayed Gaussian and Lorentzian widths are $\sigma=1.15^\circ$ and $\Gamma=0.30^\circ$. The two signed finite-stack strengths retain their respective normal probabilities before summation. Each termination uses one optical matching factor, calibrated on its positive-$L$ response and applied to both signs. Summing the two opposite directions recovers the same unoriented-axis distribution as the corresponding $\pi$-periodic construction in Sec.~\ref{sec:si_mosaic_distribution}, but their individual probabilities need not be equal.
+Since the azimuth is uniform, the probability of a normal in $\sin\alpha\,d\alpha\,d\phi$ is $\omega_j^d(\alpha)\sin\alpha\,d\alpha\,d\phi/(2\pi)$. For each stack length, cut and wavelength, we determine $A_{\mathrm{opt}}$ from the positive-$L$ response and use it for both signs of $L$. We join the intensities separately for each sign and then weight each by the probability density of its corresponding normal.
 
-\paragraph{Shared conditional fit.}
-Each of the three terminations is evaluated with both normal components, giving six nonnegative response profiles. Six nonnegative coefficients were fitted together. Their sum is the common intensity scale, and their normalized values are joint termination/component probabilities. The crossover comparison below retains these coefficients exactly and varies only the empirical interpolation interval. The same coefficients predict every fitted bin. Fractional atomic coordinates, occupancies, displacement tensors, source, detector geometry, film thickness and substrate index remain fixed.
+\paragraph{Joint fit of the reflectivity and $(003)$.}
+Between $2.3^\circ$ and $2.7^\circ$ we measured a mean of 52.66 counts per pixel and calculated 70.89 with 13 coherent repeats. Changing the number of repeats changes the fringe spacing on either side of $(003)$. Allowing several lengths to contribute brought the calculated mean down to 56.87 counts per pixel.
 
-To lower the excess intensity through the crossover while retaining the surrounding agreement, the objective minimizes the mean-square difference of $\operatorname{asinh}(I/3)$ over the 15 bins in $1.420577^\circ\leq2\theta<2.865718^\circ$, with $I$ in counts per pixel. This comparison window is fixed at the preceding intrinsic stitch envelope and does not move with candidate interpolation bounds. Let $I_{\rm calc}$ and $I_{\rm obs}$ be calculated and measured bin intensities. The normalized absolute residual is $\sum|I_{\rm calc}-I_{\rm obs}|/\sum|I_{\rm obs}|$ over the specified bins. Both crossover residual measures must decrease, as must the transformed mean-square residual over all 140 fitted bins. The following ceilings preserve the preceding conditional fit, with values rounded for display:
+We calculated the full profile for each combination of length, cut and normal distribution. We tested 9--17 repeats, all three cuts, Gaussian widths of $0.95^\circ$--$1.50^\circ$, Lorentzian widths of $0.20^\circ$--$2.00^\circ$ and top roughnesses of 2.5--5~\AA. The four positive coefficients we retained sum to the fitted intensity scale of $2.89262\times10^8$ counts~\AA$^{-2}$. Dividing each coefficient by this sum gives the weights below.
+
 \begin{center}
-\begin{tabular}{lcc}
-\hline
-$2\theta$ interval (degrees) & \shortstack{Normalized absolute\\residual} & \shortstack{Transformed mean-square\\residual} \\
-\hline
-$[1,1.420577)$ & 0.128178 & 0.034089 \\
-$[1,5)$ & 0.132392 & 0.055385 \\
-$[2.13,4.30)$ & 0.334411 & 0.070896 \\
-$[5,8.5)$ & 0.372225 & 0.129920 \\
-$[5,6.5)$ & 0.212523 & 0.081453 \\
-$[6.5,8.5)$ & 0.477078 & 0.166271 \\
-$[8.5,10.1)$ & 0.055559 & 0.071349 \\
-$[10.1,15]$ & 0.143499 & 0.050520 \\
-$[10.1,12)$ & 0.097375 & 0.022376 \\
-$[12,15]$ & 0.369204 & 0.068344 \\
-\hline
+\small
+\begin{tabular}{rrrrr}
+\toprule
+Repeats $N$ & $Nc$ (\AA) & Cut $t$ & Normal distribution & Weight \\
+\midrule
+13 & 370.5 & 1 & Gaussian, $\sigma=0.95^\circ$ & 0.399134 \\
+16 & 456.0 & 0 & Gaussian, $\sigma=1.35^\circ$ & 0.080928 \\
+13 & 370.5 & 1 & Gaussian, $\sigma=1.35^\circ$ & 0.410185 \\
+10 & 285.0 & 1 & Lorentzian, $\Gamma=0.30^\circ$ & 0.109753 \\
+\bottomrule
 \end{tabular}
 \end{center}
-In $8.5^\circ\leq2\theta<10.1^\circ$, peak height and area must also lie within 3\% of measured, with center and FWHM errors within $0.01^\circ$ and $0.005^\circ$. Low-angle height and area errors in $1^\circ\leq2\theta<5^\circ$ remain within 10\%. These are descriptive fitting constraints, rather than independent validation criteria. Initialization, fitting and selection use only $1^\circ$--$15^\circ$. No measured covariance or statistical parameter uncertainty is inferred.
 
-The lattice spacing, coherent repeat count, normal widths and populations were selected using this same profile. They remain conditional on the structural and optical assumptions. Refitting the six coefficients at the retained interpolation bounds gives no eligible improvement, and their subsequent refit across the initial interval grid gives only roundoff-level gains over keeping them fixed. The displayed crossover comparison therefore retains the accepted coefficients, $c=28.50$~\AA, $N=13$, the normal widths given above and top roughness 3~\AA.
+The profile constrains their combined intensity. It does not uniquely determine the length distribution, the surface cuts or the roughness.
 
-The selected interpolation interval is $[2.125,3.125]$ in $Q_{\mathrm{loc}}/Q_c$, narrowed from $[2,4]$. It starts slightly later and reaches the kinematic limit earlier. The optical matching factors, zero-transfer strengths and both limiting calculations remain unchanged. Candidate intervals are applied before source averaging and native-pixel integration. The nearby $[2.25,3]$ interval gives a similar curve, so these endpoints are empirical grid settings rather than precise physical parameters. The comparison window used to measure improvement stays fixed at $1.420577^\circ$--$2.865718^\circ$.
+\paragraph{Fitting criterion.}
+The intensity at $(003)$ exceeds that near $2.5^\circ$ by more than two orders of magnitude. We compared counts per pixel $I$ on the scale $\operatorname{asinh}(I/3)$, nearly linear at zero and nearly logarithmic at large positive $I$.
 
-The displayed fit retains common scale $3.03704\times10^8$ counts~\AA$^{-2}$. Its joint Gaussian/Lorentzian probabilities are $(0.069656,0)$ for termination 0, $(0.718674,0.211671)$ for termination 1 and $(0,0)$ for termination 2, to the stated precision. These coefficients do not identify surface chemistry. The calculated and measured $(003)$ FWHM are $0.2885^\circ$ and $0.2855^\circ$. The calculated peak center is $0.0042^\circ$ lower, its maximum-bin intensity 1.93\% lower and its integrated intensity 3.00\% lower, at the imposed area limit. Its normalized integrated absolute residual is 5.56\%. The low-angle integrated intensity is 7.99\% below measured, its maximum is 4.27\% higher and its normalized absolute residual is 11.6\%. The corresponding residual over the whole fitted interval is 9.03\%. Tail intensity integrated over $10.1^\circ$--$15^\circ$ is 1.11\% below measured, with normalized absolute residual 14.3\%.
+We minimized the sum of the mean squared differences on this scale over $1^\circ$--$15^\circ$, $1^\circ$--$5^\circ$ and $2.3^\circ$--$2.7^\circ$. The four bins in the last interval enter all three means. In the original counts we also calculated the normalized absolute residual $\sum|I_{\rm calc}-I_{\rm obs}|/\sum|I_{\rm obs}|$ in each interval.
 
-In the fixed crossover window, the transformed mean-square residual decreases from 0.1187 to 0.0350 and the normalized absolute residual from 15.3\% to 6.88\%. Integrated intensity changes from 7.48\% above measured to 2.42\% below. The low-angle normalized absolute residual decreases from 13.2\% to 11.6\%. All preservation criteria pass. The predictions above $5^\circ$, including the prepeak region, $(003)$ and its tail, are unchanged. Residual excess remains near $2.3^\circ$--$2.7^\circ$, beyond the new intrinsic join and nearly insensitive to the two shortlisted intervals. The \mbox{$5^\circ$--$6.5^\circ$} integrated intensity remains 17.9\% below measured, while $6.5^\circ$--$8.5^\circ$ remains 46.6\% above. Narrowing the interpolation improves the crossover without resolving these remaining shape discrepancies.
+We required both errors to decrease over $2.3^\circ$--$2.7^\circ$ and the transformed mean square to decrease over the full profile. Neither could increase in the low-angle, crossover, prepeak, $(003)$ or tail regions or their tested subintervals. Our tolerances at $(003)$ were 3\% in height and area, $0.01^\circ$ in position and $0.005^\circ$ in FWHM. From $1^\circ$ to $5^\circ$ we allowed 10\% in height and area. These are selection criteria, distinct from statistical uncertainties.
 
-A further bounded comparison targeted $2.3^\circ\leq2\theta<2.7^\circ$, where the displayed integrated intensity is 34.6\% above measured. Candidate selection remained restricted to $1^\circ$--$15^\circ$. Screening compared the retained and trial parameters at the same coarser numerical rule. Each preserved window was bounded by its retained-parameter residuals at that resolution, with the peak-shape and low-angle height/area limits retained. The tested ranges were $N=11$--15, $\sigma=1.05^\circ$--$1.25^\circ$, $\Gamma=0.3^\circ$--$4^\circ$ and top roughness 3--3.75~\AA. The comparison also included common positive, unit-sum mixtures of two Gaussian widths across all three terminations. Optical matching was recalculated for each physical stack, and all responses used the same source, detector geometry and native-pixel processing. No tested candidate lowered both target residual measures while satisfying all preservation criteria at the screening resolution. The displayed curve is therefore retained. This conclusion is limited to the tested parameter choices and normal profiles.
+\paragraph{Comparison with the measurement.}
+From $2.3^\circ$ to $2.7^\circ$ the normalized absolute residual fell from 34.63\% for one stack length to 7.99\% for the joint fit. The largest discrepancy remains at $2.45^\circ$, where we calculate 63.21 counts per pixel and measure 54.00. Over $1^\circ$--$5^\circ$ the residual fell from 11.61\% to 10.70\%. We underestimate the area by 7.40\% and overestimate the maximum by 3.54\%.
 
-\paragraph{Numerical sensitivity.}
-The optical matching uses 65537 equally spaced points over $0.05\leq Q_{\mathrm{loc}}/Q_c\leq10.25$, retaining the sampled logarithmic median in Eq.~\eqref{eq:si_crossover_scale}. For the selected cell, refining this grid from 32769 to 65537 points changes the optical matching scales by less than 0.065\% across all three terminations and the wavelengths in both source quadratures.
+We located the $(003)$ maximum with a parabola through the three highest neighboring bins and interpolated linearly to find the two half-height crossings. The calculated FWHM is $0.28685^\circ$ and the measured FWHM is $0.28549^\circ$. The calculated center is $0.00401^\circ$ lower, the maximum bin is 1.03\% higher and the area is 0.70\% lower. The normalized absolute residual is 5.48\% over $8.5^\circ$--$10.1^\circ$ and 8.51\% over the full profile.
 
-The displayed curve uses 16 source states, 8192 axial samples and 64 stratified angular samples per axial point and source state, with spatial integration order 16. With the displayed physical coefficients fixed, doubling both scattering sample counts from 4096 and 32 changes the low-angle, prepeak, $(003)$ and complete tail profiles by 1.60\%, 1.62\%, 0.193\% and 1.95\% in relative integrated absolute intensity difference. Separately increasing the source quadrature from two to three points per divergence/wavelength coordinate gives 54 states and changes those regions by 3.87\%, 1.16\%, 0.087\% and 0.594\% at the coarser scattering resolution.
+Omitting the four bins near $2.5^\circ$ and refitting the four weights by unweighted least squares on the transformed scale gave 60.95 counts per pixel there. This tests only the weights. We chose the components and optical parameters using the full profile.
 
-\Needspace{5\baselineskip}
-The $(003)$ region and complete tail satisfy the predeclared targets for both checks: root-mean-square (RMS) difference below 0.03 and maximum difference below 0.10 on the $\operatorname{asinh}(I/3)$ scale, with relative integrated absolute difference below 2\%. The prepeak region passes the source check, but its scattering-refinement RMS 0.0318 and maximum 0.107 exceed their targets. Its lower $5^\circ$--$6.5^\circ$ subinterval also fails the source RMS and relative-integrated-difference targets, at 0.0394 and 3.11\%. The $10.1^\circ$--$12^\circ$ tail interval has scattering-refinement RMS 0.0323 and relative integrated difference 2.14\%. Low-angle scattering-refinement RMS is 0.0324, while its source-refinement RMS and maximum are 0.0785 and 0.148.
+\paragraph{Numerical integration.}
+For each of 7,366 pixels we sampled two coordinates within the pixel, two divergence angles and two beam positions conditional on direction using six-dimensional scrambled Sobol points. We averaged over wavelength by Gauss--Hermite quadrature and included solid angle, polarization and illuminated volume once per direction. For each sign of $L$ we tabulated the response against local scattering angle and divided each angular weight linearly between adjacent entries.
 
-In the fixed crossover comparison window, scattering refinement gives RMS 0.0312 and relative integrated difference 2.30\%. Source refinement gives RMS 0.0738, maximum 0.125 and relative integrated difference 2.10\%. In the $2.13^\circ$--$4.30^\circ$ window, the corresponding RMS and relative differences are 0.0319 and 2.41\% for scattering refinement, and 0.0916 and 8.10\% for source refinement. Over all fitted bins, maximum differences are 0.107 and 0.148 for scattering and source refinement, and source-refinement RMS is 0.0442. Numerical convergence over the complete fitted interval remains incomplete.
-
-\Needspace{4\baselineskip}
-The crossover improvement persists across matched numerical rules. Relative to the preceding $[2,4]$ interval at the same rule, its transformed mean-square residual decreases by 0.0837 in the displayed calculation, 0.0824 at the coarser scattering resolution and 0.0830 with 54 source states. The predictions above $5^\circ$ remain exactly unchanged in all three comparisons. All preservation constraints are satisfied by the displayed fine calculation. These numerical sensitivities are distinct from shape residuals and parameter uncertainty.
-
-\paragraph{Accessible interfaces and escape.}
-The incident and outgoing rays must lie on the exposed side of the selected local reflecting interface. Let $\hat{\mathbf k}_f$ denote the external outgoing unit direction. The displayed calculation does not additionally require $\hat{\mathbf k}_{f}\cdot\hat{\mathbf n}_s>0$. This local-interface approximation omits blocking by neighboring material and subsequent propagation through the film or substrate. Source and orientation probabilities retain their original normalization. At fixed parameters, imposing the additional planar-top escape condition removes all calculated intensity in the displayed $1^\circ$--$5^\circ$ bins while leaving $(003)$ unchanged. The restored low-angle curve therefore depends on the accessible-interface assumption, and agreement alone does not establish the physical escape path.
-
-The shaded stitch region is the envelope of the intrinsic external scattering-angle intervals across the sampled wavelengths. The selected $[x_1,x_2]=[2.125,3.125]$ interval is used for every termination and wavelength, giving an envelope of approximately $1.51^\circ$--$2.24^\circ$. This display envelope differs from the fixed comparison window used in fitting. The colors identify the optical, interpolated and kinematic regions of the single joined response. Projection and beam averaging spread these boundaries. Optical matching depends on the structural and roughness inputs, so a fitted roughness value is conditional on this empirical matching prescription, rather than an independent surface-roughness measurement.
+We held the four coefficients fixed as we increased the sampling.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Calculation & Samples per pixel & Wavelengths per line & Angular step\\
+\midrule
+Fit & 8,192 & 5 & $0.001^\circ$\\
+Fig.~13 & 32,768 & 10 & $0.0005^\circ$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The largest relative integrated absolute change was $0.245\%$. On the transformed scale the largest root-mean-square and single-bin changes were 0.00234 and 0.00391. With 16,384 samples per pixel and eight wavelengths per line the changes also fell below the respective limits of $2\%$, 0.03 and 0.10.

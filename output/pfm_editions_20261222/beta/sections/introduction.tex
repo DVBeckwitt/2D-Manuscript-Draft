@@ -1,0 +1,49 @@
+\section{Introduction}
+The electronic properties of layered van der Waals films depend in part on how the layers are stacked.\cite{GeimGrigorieva2013} In ultrathin Bi$_2$Se$_3$ and Bi$_2$Te$_3$ films, the calculated band gap varies with the stacking sequence.\cite{Li2014Stacking} In Bi$_2$Te$_3$ films, the measured transport properties also vary with crystallite orientation.\cite{Zhang2022Bi2Te3} We commonly use X-ray reflectivity,\cite{Parratt1954} diffraction and wide-angle X-ray scattering (WAXS) to determine how the layers are arranged.\cite{AlsNielsenMcMorrow2001,Hexemer2015}
+
+Depending on the substrate and growth conditions, the layers may lie nearly parallel to the substrate while the crystallites have no preferred orientation in the plane of the film.\cite{Arendse2023,Bansal2014Bi2Se3} We refer to this arrangement of three-dimensional (3D) crystallites as a two-dimensional (2D) powder.\cite{Fischer2023MOFGIWAXS} Bi$_2$Se$_3$, for example, can grow with its layers parallel to the substrate on both sapphire and amorphous SiO$_2$.\cite{Orgiani2017Bi2Se3,Jerng2013} On sapphire the crystallites can have a preferred in-plane orientation,\cite{Orgiani2017Bi2Se3} while on amorphous SiO$_2$ we can obtain a 2D powder.\cite{Bansal2014Bi2Se3}
+
+\par\begingroup
+Looking at the diffraction patterns in Fig.~\ref{fig:intro_2x3}(h,i), we see rings in hexagonal boron nitride (h-BN) and pairs of peaks in PbI$_2$. To see how this difference arises, we can follow a single reflection as we rotate a crystallite. In elastic scattering, the outgoing wavevectors $\mathbf k_f$ have the same magnitude as the incident wavevector $\mathbf k_i$. When we draw them from the tail of $\mathbf k_i$, their tips lie on the Ewald sphere [Fig.~\ref{fig:intro_2x3}(g)].\cite{AlsNielsenMcMorrow2001} We can excite a reflection in a single crystal by rotating it until the tip of its reciprocal-lattice vector $\mathbf G$ lies on the Ewald sphere [Fig.~\ref{fig:intro_2x3}(d,g)]. This point determines the outgoing wavevector $\mathbf k_f$. In a 3D powder we have crystallites in all orientations. The same Bragg point now covers a sphere of radius $|\mathbf G|$ about the reciprocal origin. Where this Bragg sphere intersects the Ewald sphere, the diffracted X-rays form a cone, giving us a Debye ring on the detector [Fig.~\ref{fig:intro_2x3}(e,h)]. In an ideal 2D powder we have all rotations about a common layer normal. If $\mathbf G$ has an in-plane component, the reflection is non-specular and its Bragg point traces a ring.\cite{Fischer2023MOFGIWAXS} The Ewald sphere crosses each ring in Fig.~\ref{fig:intro_2x3}(f) twice, giving us the paired peaks in Fig.~\ref{fig:intro_2x3}(i).
+\par\endgroup
+
+\begin{figure}[H]
+  \centering
+  \captionsetup{font=footnotesize}
+  {\includegraphics[width=\linewidth]{figures/intro/orientational_limits_reference_journal.pdf}}
+  \caption[Diffraction across three orientational limits]{{Black arrows in (a--c) mark the layer normals. {(a,d,g) We rotate the single crystal until one reciprocal-lattice point (black) lies on the blue Ewald sphere.} (b,e,h) In a 3D powder, the Ewald sphere cuts the Bragg spheres along circles, giving the Debye rings seen in hexagonal boron nitride (h-BN). (c,f,i) In a 2D powder, rotations about the aligned layer normals spread each non-specular reflection into a ring. The Ewald sphere crosses each ring shown twice (black dots), giving the paired peaks seen in PbI$_2$. Diamonds mark $(00\ell)$ points. Only the filled diamond lies on the Ewald sphere.}}
+  \label{fig:intro_2x3}
+\end{figure}
+
+For $(00\ell)$ reflections, $\mathbf G$ lies along the crystallite normal. Rotating the crystallite about this normal leaves the Bragg point fixed [diamonds in Fig.~\ref{fig:intro_2x3}(f)]. These reflections are specular relative to the crystallite. A distribution of tilts of the crystallite normals, or mosaicity, spreads the $(00\ell)$ points into caps and the non-specular rings into bands.\cite{Gasser2025,Breiby2008}
+
+At a single angle of incidence we can record a range of scattering angles on an area detector.\cite{Hexemer2015} In PbI$_2$ we see both the Bragg peaks and the diffuse intensity between them (Fig.~\ref{fig:area_detector_overview}). To find the intensity at $P$ in Fig.~\ref{fig:area_detector_overview}, we work backwards from the detector. The edges of the pixel at $P$ determine the range of outgoing directions we collect. We then need to know which crystallites diffract into this range and how much intensity each contributes. The intensity we collect also depends on the solid angle subtended by the pixel, the polarization of the beam and the transmission and absorption of X-rays in the film.\cite{Gasser2025Corrections}
+
+\begin{figure}[H]
+  \centering
+  \captionsetup{font=footnotesize}
+  \includegraphics[width=0.65\linewidth]{figures/intro/area_detector_overview_journal.pdf}
+  \caption[Area-detector measurement of a 2D powder]{The incident beam $\mathbf{k}_i$ (blue) strikes a PbI$_2$ film. Its dashed continuation marks the beam center (open circle). Orange rays connect the illuminated point to features in the measured diffraction pattern. The pixel at $P$ collects a finite range of directions around the highlighted ray $\mathbf{k}_f$.}
+  \label{fig:area_detector_overview}
+\end{figure}
+
+\par\begingroup
+Traditionally, we extract information about the structure and orientation of crystallites from the positions, widths and integrated intensities of their reflections.\cite{AlsNielsenMcMorrow2001,WenkVanHoutte2004} The position of the peak at $P$ in Fig.~\ref{fig:area_detector_overview} gives us the spacing of the diffracting planes. Following the intensity along the arc, we sample the distribution of their normals.\cite{WenkVanHoutte2004,LutterottiVasinWenk2014} For a 2D powder we can combine measurements at grazing incidence and at the specular Bragg angle of a given reflection to obtain its complete pole figure, a map of the crystallite orientations through their plane normals.\cite{Baker2010PoleFigures}
+
+Gasser et al.\ integrated radially over selected bands in reciprocal space. For known structures they fitted the intensity as a function of polar angle from the substrate normal to determine texture and phase fractions.\cite{Gasser2025} Where reflections overlap, we can fit neighboring peaks together on the detector.\cite{Kneschaurek2026} With sufficient data, we can refine structure and texture together by Rietveld fitting of entire patterns measured at several sample orientations.\cite{Lutterotti2004TSF,Lutterotti2010NIMB,LutterottiVasinWenk2014} The stacking sequence affects the intensity between Bragg peaks along rods of continuous scattering in reciprocal space.\cite{HendricksTeller1942,Treacy1991}
+
+We can also work forward to calculate the diffraction pattern itself. For each crystallite orientation, Breiby et al.\ calculated the positions and intensities of reflections on the detector, accounting for refraction and substrate-reflected X-rays.\cite{Breiby2008} Reus et al.\ varied the lattice parameters and crystallite orientations to simulate radial and azimuthal broadening in the Born approximation.\cite{Reus2024} Chaney et al.\ used a measured pole figure to weight the patterns calculated for different crystallite orientations.\cite{Chaney2025}
+\par\endgroup
+
+\Needspace{6\baselineskip}
+\par\begingroup
+The value of approaching measurement fitting with a simulation-based model is that many of the subtle, underexplored mechanisms of traditional fitting techniques, their regimes of utility, and how they may physically manifest become readily discernible. With intuitive ease, one may selectively incorporate underlying dynamics whose inclusion would require substantial ad hoc mathematical elaboration. We can then use the intensity of weak or unexpectedly excited reflections, radial streaks, and diffuse scattering between Bragg orders to place additional constraints on the crystallite orientation distribution, coherent thickness, and stacking disorder.
+\par\endgroup
+
+\par\begingroup
+To calculate how much of a given reflection we collect at $P$ in Fig.~\ref{fig:area_detector_overview}, we work backwards from the four edges of the pixel. For each incident X-ray these edges give us the limits of integration along the Debye ring. At each point along this arc we account for all crystallites diffracting in that direction. We then average the measured and calculated counts over the same pixels to obtain each profile.
+
+In rotating a crystallite, we rotate all of its reciprocal vectors together. Thus, the same distribution of crystallite orientations must account for both the $(00\ell)$ and non-specular reflections. As we vary the angle of incidence, we sample different portions of this distribution.
+
+We measured Bi$_2$Se$_3$ and Bi$_2$Te$_3$ at $5^\circ$, $10^\circ$ and $15^\circ$ incidence (Figs.~\ref{fig:ordered_bi2se3_test} and~\ref{fig:ordered_bi2te3_test}). For each film we fitted selected regions of all three images simultaneously. As we increase the angle of incidence on Bi$_2$Se$_3$, the strongest $(00\ell)$ peak above the film horizon changes from $(003)$ to $(006)$ to $(009)$. We reproduce this progression in the calculation. In PbI$_2$ we see sharp $(00\ell)$ peaks and diffuse intensity between some of the non-specular peaks (Fig.~\ref{fig:pbi2_diffuse_cylinders}). We show how a lateral shift of one layer relative to the next can redistribute intensity along a non-specular rod while leaving the $(00\ell)$ reflections unchanged. We then introduce faults in the stacking sequence and follow the intensity along each rod to the detector. We conclude by outlining how we proceed from beam characterization and detector calibration to refinement of the film parameters.
+\par\endgroup

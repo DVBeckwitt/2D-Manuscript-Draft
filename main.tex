@@ -10,8 +10,8 @@
 \usepackage{subcaption}
 \captionsetup{labelsep=period}
 \usepackage{graphicx}
-\usepackage{float} % provides [H] float placement specifier
-\usepackage{needspace} % keep figure introductions beside their artwork
+\usepackage{float} %
+\usepackage{needspace} %
 \graphicspath{{figures/}{../figures/}}
 \setstretch{1.1}
 \usepackage{tikz-3dplot}
@@ -28,13 +28,13 @@
 \usepackage{tabularx}
 \newcolumntype{L}{>{\raggedright\arraybackslash}X}
 \usepackage[numbers,sort&compress]{natbib}
-% if you want PRB-like superscripts instead:
+%
 \setcitestyle{super,comma,numbers,sort&compress}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
-\input{advisor_review_macros.tex}
+%
 
-% Keep paragraph headings at their semantic level, but display them as
-% unnumbered block headings rather than run-in headings.
+%
+%
 \setcounter{secnumdepth}{3}
 \titleformat{\paragraph}[block]
   {\normalfont\normalsize\bfseries}
@@ -46,9 +46,9 @@
   {1.4\baselineskip}
   {0.35\baselineskip}
 
-% Small helper to place a panel tag just above the top-left of arbitrary content.
-% The label is part of the picture's bounding box so adjacent content cannot
-% overlap it.
+%
+%
+%
 \newcommand{\paneltagged}[2]{%
   \begin{tikzpicture}
     \node[inner sep=0] (img) {#2};
@@ -60,8 +60,8 @@
   \end{tikzpicture}%
 }
 
-% Manuscript drafting helper. If the named image exists, it is used; otherwise
-% a visible placeholder keeps the figure slot and caption in the draft.
+%
+%
 \newcommand{\draftfigureplaceholder}[3][0.30\textheight]{%
   \IfFileExists{#2}{%
     \includegraphics[width=\linewidth]{#2}%
@@ -82,7 +82,7 @@
     \IfFileExists{#2}{%
       \node[inner sep=0] (img) {\includegraphics[#1]{#2}};%
     }{%
-      \node[inner sep=0] (img) {%%
+      \node[inner sep=0] (img) {%
         \fbox{%
           \begin{minipage}[c][0.14\textheight][c]{0.82\linewidth}
             \centering\scriptsize
@@ -106,8 +106,10 @@
 
 \begin{document}
 
-\title{Quantitative X-ray area-detector modeling of\\
-two-dimensional powder diffraction in layered van der Waals films}
+\hypersetup{pdftitle={Quantitative Modeling of X-ray Diffraction Images for Probing Texture and Stacking Disorder in Layered Thin Films}}
+\title{Quantitative Modeling of X-ray Diffraction Images\\
+for Probing Texture and Stacking Disorder\\
+in Layered Thin Films}
 \author{}
 \date{}
 \maketitle
@@ -120,8 +122,11 @@ two-dimensional powder diffraction in layered van der Waals films}
 \input{sections/results_diffuse_pbi2}
 \input{sections/refinement_workflow}
 
+\setlength{\bibsep}{0.4\baselineskip}
 \bibliographystyle{apsrev4-2}
 \bibliography{bibliography/references}
 
 
+\par\medskip
+\noindent{\footnotesize For display only, we estimated the two ghost regions in Fig.~\ref{fig:radial_all_orders} from surrounding pixels at $10^\circ$ $(006)$ and from flanking strips in the same rows at $15^\circ$ $(003)$, then smoothed the measured images with a Gaussian ($\sigma=0.8$ pixel).\par}
 \end{document}

@@ -1,0 +1,23 @@
+\section{Structure-factor and displacement conventions}
+\label{sec:si_structure_factor_conventions}
+
+At $(003)$ and $(006)$ the waves scattered by the same atoms interfere differently. For $(00\ell)$ the fractional height $z$ of an atom sets its positional phase $2\pi\ell z$ [main-text Eq.~(5)]. Moving the atom along $\mathbf c$ changes this phase twice as much at $(006)$ as at $(003)$. Moving it in the basal plane leaves both phases unchanged. We sum the atomic amplitudes with their respective phases to obtain $F_{hk\ell}$. Its squared magnitude gives the structural weight in Eq.~\eqref{eq:si_discrete_circle_signal}.
+
+\paragraph{Reference structure.}
+{The Bi$_2$Se$_3$ unit cell drawn in Sec.~3 contains six Bi and nine Se atoms arranged in three quintuple layers. For this illustration alone we use the hexagonal setting of $R\bar{3}m$ (No.~166) with $a=b=4.143$~\AA, $c=28.636$~\AA\ and cell angles $90^\circ$, $90^\circ$, $120^\circ$. We place Bi at $(0,0,0.4008)$, Se1 at $(0,0,0)$ and Se2 at $(0,0,0.2117)$ in fractional coordinates.\cite{Nakajima1963Bi,Holtgrewe2021Bi} Each independent site is fully occupied.}
+
+\subsection{Atomic scattering factors}
+
+For a given reflection, the two Cu $K\alpha$ lines have the same momentum transfer magnitude $G$ but different photon energies $E$. The energy determines the anomalous corrections $f'_a$ and $f''_a$. For site $a$ we add these to the elastic scattering factor $f_{0,a}$,
+\[
+ f_a(G,E)=f_{0,a}(G/(4\pi))+f'_a(E)+i f''_a(E).
+\]
+Here $i$ is the imaginary unit. At a Bragg reflection $G/(4\pi)=\sin\theta/\lambda$. We obtained the elastic factors from Waasmaier and Kirfel\cite{WaasmaierKirfel1995} and the anomalous corrections from the Chantler tables\cite{Chantler1995} through XrayDB,\cite{XrayDB} including the near-edge update for Se, Bi and Pb.\cite{Chantler2000} The same convention applies along continuous rods.
+
+\subsection{Atomic displacements}
+
+\par\begingroup
+As an atom moves about its mean position, only the displacement along the scattering vector changes its phase. Averaging over these displacements reduces the coherent amplitude by the Debye--Waller factor. We use the same mean-square displacement $U_R$ along both Cartesian axes in the basal plane and $U_z$ along the layer normal, giving $\mathbf U_a=\operatorname{diag}(U_R,U_R,U_z)$ in~\AA$^2$.\cite{Kuhs2006ADP,Trueblood1996} These axes rotate with the crystallite. For $(00\ell)$ the scattering vector stays along the layer normal at every tilt, so only $U_z$ enters the Debye--Waller factor. We apply this factor once to each atomic amplitude before summing over sites.
+
+In the shared model we use one pair $(U_R,U_z)$ for all sites. For Bi$_2$Se$_3$ in Figs.~13 and 14 we allow separate pairs for Bi, central Se and outer Se.
+\par\endgroup

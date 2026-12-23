@@ -6,8 +6,8 @@
 \usepackage{microtype}
 \usepackage[margin=1.1in]{geometry}
 \usepackage{amsmath,amssymb,bm}
-\usepackage{siunitx}      % for \si{\angstrom}
-\usepackage{physics}      % for \dyad{}{}
+\usepackage{siunitx}      %
+\usepackage{physics}      %
 \ExplSyntaxOn
 \msg_redirect_name:nnn { siunitx } { physics-pkg } { none }
 \ExplSyntaxOff
@@ -28,11 +28,10 @@
 \setcitestyle{super,comma,numbers,sort&compress}
 \usepackage[dvipsnames]{xcolor}
 \usepackage[hidelinks]{hyperref}
-\usepackage{embedfile}
-\input{../advisor_review_macros.tex}
+%
 
-% Keep paragraph headings at their semantic level, but display them as
-% unnumbered block headings rather than run-in headings.
+%
+%
 \setcounter{secnumdepth}{3}
 \titleformat{\paragraph}[block]
   {\normalfont\normalsize\bfseries}
@@ -44,7 +43,7 @@
   {1.4\baselineskip}
   {0.35\baselineskip}
 
-% Supporting-information numbering for sections, figures, and equations.
+%
 \renewcommand{\thesection}{S\arabic{section}}
 \renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
 \renewcommand{\theequation}{S\arabic{equation}}
@@ -52,9 +51,10 @@
 \renewcommand{\thetable}{S\arabic{table}}
 \renewcommand{\thepage}{S\arabic{page}}
 
-\title{Supporting Information for:\\
-Two-dimensional powder diffraction in layered van der Waals films:\\
-quantitative X-ray area-detector modeling}
+\hypersetup{pdftitle={Supporting Information for Quantitative Modeling of X-ray Diffraction Images for Probing Texture and Stacking Disorder in Layered Thin Films}}
+\title{Supporting Information for\\
+Quantitative Modeling of X-ray Diffraction Images\\
+for Probing Texture and Stacking Disorder in Layered Thin Films}
 \author{}
 \date{}
 
@@ -62,10 +62,15 @@ quantitative X-ray area-detector modeling}
 \setcounter{tocdepth}{1}
 
 \begin{document}
-\embedfile[filespec={Bi2Se3\string_reference.cif},mimetype=chemical/x-cif,desc={Reference coordinates for the ordered-film structure illustration}]{data/Bi2Se3_reference.cif}
 \maketitle
-Measured profiles combine structural scattering, beam spread, crystallite orientations and detector acceptance. This supplement specifies their calculation, comparison with measurements, and figure settings.
+At $5^\circ$ incidence we see the $(006)$ reflection of Bi$_2$Se$_3$ well away from its specular condition. At $10^\circ$ it is the strongest $(00\ell)$ reflection. In changing the angle of incidence we have changed which crystallites contribute to $(006)$. At a given wavelength the structure factor remains the same.
+
+We begin with one incident X-ray and follow the diffracted ray to the detector. Working backwards from a pixel, we find the crystallite orientations that contribute to its intensity. We then combine the pixels to obtain one point on a measured profile. For PbI$_2$ we follow the same procedure along a continuous rod to include the intensity between Bragg peaks.
+
 \tableofcontents
+\bigskip
+\noindent
+Figures~\ref{fig:si_bi2se3_both} and~\ref{fig:si_bi2te3_both} show the measured and calculated profiles on both sides of the beam for Bi$_2$Se$_3$ and Bi$_2$Te$_3$, respectively.
 \clearpage
 \input{sections/s1_geometry}
 \input{sections/s2_structure}
@@ -76,7 +81,7 @@ Measured profiles combine structural scattering, beam spread, crystallite orient
 \input{sections/s7_pbi2}
 \input{sections/s8_refinement}
 \FloatBarrier
-\clearpage
+\setlength{\bibsep}{4pt plus 1pt minus 1pt}
 \bibliographystyle{apsrev4-2}
 \bibliography{../bibliography/references}
 \end{document}

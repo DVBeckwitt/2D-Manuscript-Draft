@@ -1,0 +1,136 @@
+\Needspace{14\baselineskip}
+\section{Calibration, refinement, and uncertainty}
+\label{sec:si_workflow}
+
+The width of a diffraction arc depends on both the divergence of the incident beam and the mosaicity of the film. By measuring the width of the direct beam at several detector distances, we can determine the divergence independently of the film.
+
+\Needspace{9\baselineskip}
+\subsection{From peak positions to the mosaic distribution}
+
+The spacings of a reference powder are known. Its Debye rings therefore tell us where a ray diffracted through a given angle reaches the detector.\cite{Kieffer2020} With the detector geometry determined, we can index the film reflections by comparing their measured positions with those calculated from the lattice.\cite{SmilgiesBlasini2007,SmilgiesLi2026IndexGIXS}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Measurements used to refine the film structure. In a staged refinement we hold the quantities determined at each step fixed in the steps that follow.}
+\label{tab:si_refinement_stages}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.41\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Measurement & Quantities constrained\\
+\midrule
+Direct-beam widths at several distances & Beam width and angular divergence\\
+Debye rings of hexagonal boron nitride (hBN) & Beam center, sample-to-detector distance and detector orientation\\
+{Positions of indexed $(00\ell)$ and non-specular reflections at several motor settings} & Sample mounting, beam and sample heights and alignment of the goniometer axes\\
+Arc shapes and intensities away from the specular direction & Widths and relative weights of the mosaic components\\
+Integrated counts for several reflections & One ordered structure per film and one intensity scale per image\\
+Intensity along each rod & Stacking probabilities, relative populations and, if varied, coherent stack length for the fixed ordered structure\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+As we rotate the sample, the positions of the indexed reflections depend on how we mounted it. We vary the alignment parameters in Table~\ref{tab:si_refinement_stages} to minimize the differences between the measured and calculated detector rows and columns of the peaks at all motor settings. This gives us the angle of incidence and the point at which the beam strikes the film at each setting. The result depends on which peaks and settings we use, how we weight their positions and which parameters we hold fixed.
+
+Having located the peaks, we compare the measured and calculated arc widths with the geometry and beam divergence fixed.
+
+\par\begingroup
+The widths of the non-specular arcs mainly constrain the narrow part of the mosaic distribution. A $(00\ell)$ reflection well away from its specular condition samples the tail. Its intensity also depends on the wavelength spread, divergence, alignment and background. Removing the broad component at fixed parameters tells us how much intensity it contributes. To determine whether a Gaussian alone can account for the measurements, we would have to refit it to the same data.
+\par\endgroup
+
+\FloatBarrier
+\Needspace{16\baselineskip}
+\subsection{Integrated intensities and profile fits}
+\label{subsec:si_detector_derived_objectives}
+
+One exposure scale multiplies the calculated intensities of all the reflections in an image. Their ratios therefore test how well one structure accounts for the different reflections of a film. The profiles in Sec.~\ref{sec:si_ordered_comparisons} give mean counts per pixel. For the integrated intensity of a reflection we sum the counts over its entire selected region.
+
+For reflection $i$ in image $e$ we select the pixels whose centers lie in the detector region $\Omega_{ei}$. At column $c_D$ and row $r_D$ we subtract the local background $b_{ei}$ from the measured counts $I_e^{\mathrm{meas}}$. Integrating the calculated count density per unit pixel area $I_{\mathrm{det},e}^{\mathrm{calc}}$ over these same pixels gives the corresponding calculated intensity. The measured and calculated totals are
+\begin{align}
+ y_{ei}&=\sum_{(c_D,r_D)\in\Omega_{ei}}
+ \left[I_e^{\mathrm{meas}}(c_D,r_D)-b_{ei}(c_D,r_D)\right],\nonumber\\
+ \mu_{ei}&=\int_{\Omega_{ei}}I_{\mathrm{det},e}^{\mathrm{calc}}(c_D,r_D)\,dc_D\,dr_D.
+\end{align}
+Equivalently, we can sum the calculated pixel counts to obtain $\mu_{ei}$. Each pixel's solid angle enters once when we integrate the intensity reaching it (Sec.~\ref{sec:si_geometric_ray_acceptance}). We specify the background and any separately measured dark signal for each exposure and use consistent conventions for pixel response, polarization and detector efficiency.
+
+We specify which lattice parameters, atomic coordinates, occupancies and displacements we vary. Their refined values depend on the instrumental and orientation parameters we hold fixed.
+
+\paragraph{Scattering between PbI$_2$ orders.}
+Adding an ordered stacking sequence can introduce a peak between two existing orders. To determine how much of the intensity between orders we could account for this way, we first fitted all the profiles of each film together using 2H and both registry shifts of 4H and 6H. We then allowed each of the five sequences to have a fault probability $\epsilon_j$ of 0, 0.02, 0.08, 0.20 or 0.50 per interface (Sec.~\ref{sec:si_pbi2_transition}). Each sequence and choice of $\epsilon_j$ defines a population $j$. Casas-Cabanas et al.\ used a joint refinement of several diffuse streak profiles from a single crystal in FAULTS.\cite{CasasCabanas2016}
+
+In both fits we held the geometry, mosaic distribution, layer spacing and coherent stack length of each film fixed. Samples I, II and III had $N=73$, 72 and 45 trilayers, respectively.
+
+For population $j$ we integrate the signal over detector region $\nu$ and average over the incident beam to obtain $I_{\nu j}$. The populations contribute in proportion to their fractions $w_j$. With one exposure scale $a_{\mathrm{sc}}$ and a background $B_\nu$, the expected counts are
+\begin{equation}
+ I_\nu^{\mathrm{calc}}=B_\nu+a_{\mathrm{sc}}\sum_j w_j I_{\nu j},
+ \qquad w_j\geq 0,\qquad \sum_j w_j=1.
+ \label{eq:si_disorder_profile_model}
+\end{equation}
+We fitted the fractions, scale and background jointly to the raw profiles and background controls. The generalized least-squares fit included the covariance due to shared pixels (Sec.~\ref{subsec:si_uncertainty}).\cite{Yang2014} An improvement in one profile can come at the expense of another. After examining the unrestricted fit, we limited the root-mean-square error of each profile to 1.05 times its value in the ordered fit. We applied this limit to the fitted bins of $(00\ell)$ and separately to each side of $r=1$, 3 and 4.
+
+To compare the intensity between orders on $r=1$, we excluded fitted bins centered within 0.05 in $L_{\mathrm{proj}}$ of an integer, third or half order. We weighted the squared residuals by the inverse covariance of each region. Allowing faults reduced this error between orders on both sides of all three films, but increased it near integer orders. Doubling the number of incident beam states or refining the integration along $L$ preserved the reduction between orders. Its magnitude changed by more than our convergence tolerances. The radial background is poorly constrained in parts of each image, and Sample~II may retain signal from a previous exposure.
+
+\paragraph{Profiles in Figs.~20 and 22.}
+Of the 2,590 calculated bins, 1,708 entered the physical fit. We divided each interval in two for the measurements, weighting each pixel by its accepted area [Eq.~\eqref{eq:si_profile_average}]. For $r=3,4$ we halved the interior bins again, retaining both end bins and accounting for shared pixels in the covariance. The plotted profiles contain 4,734 measured means.
+
+Some additional bins include pixels used to determine the background. Within 50 pixels of the beam center we held the background at its value at a radius of 50 pixels. This affects parts of the first six bins in Sample~II and the first nine in Sample~III.
+
+In Figs.~14, 15, 20 and 22 we fit a local mean near zero, weighting by distance and inverse counting variance. We taper its contribution between 1.5 and 3.5 counting errors of the smoothed signal and omit it at resolved peaks. We hold the smoothing weights fixed when propagating counting errors.
+
+For $r=1$ the measured widths are 0.025 in $L_{\mathrm{proj}}$ for Sample~I and $0.025$~\AA$^{-1}$ in $q_z$ for II and III. For $(00\ell)$ we plot $L=2c\sin\theta/\lambda$ at the measured bin centers (Table~\ref{tab:si_axial_windows}).
+
+\begin{table}[!htbp]
+\centering\small
+\caption{PbI$_2$ axial half-widths from the incidence plane and calculated steps. The counts include all profiles of each film.}
+\label{tab:si_axial_windows}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Sample & Half-width & $2\theta$ step & $c$ (\AA) & $\lambda$ (\AA) & Fitted / calculated\\
+\midrule
+I   & $0.6^\circ$ & $0.2^\circ$ & 7.015295 & 1.540592 & 613 / 654\\
+II  & $10^\circ$  & $0.1^\circ$ & 6.986345 & 1.540593 & 550 / 969\\
+III & $10^\circ$  & $0.1^\circ$ & 6.986349 & 1.540592 & 545 / 967\\
+\bottomrule
+\end{tabular*}
+\end{table}
+\FloatBarrier
+
+\subsection{Coordinate and intensity uncertainty}
+\label{subsec:si_uncertainty}
+
+Near the direct beam a small change in the position of a pixel can give a large change in azimuth. We propagate the uncertainties in the detector calibration to the reciprocal-space coordinates of the pixel to first order.\cite{TaylorKuyatt1994} Even with exact calibration, each pixel and each band of finite width spans a range of coordinates.
+
+When two bins share a pixel, a fluctuation in its counts changes both means.\cite{Yang2014} From Eq.~\eqref{eq:si_profile_average}, one additional count in pixel $p$ increases the mean in bin $\nu$ by its weight divided by the accepted area. For a fixed mask and normalization this gives
+\[
+ \frac{\partial I_\nu^{\mathrm{ROI}}}{\partial s_p}
+ =\frac{a_{\nu p}}{\sum_q a_{\nu q}n_q}.
+\]
+Here $q$ runs over detector pixels. For independent pixel signals we multiply the two responses to one count in pixel $p$ by the variance of its signal $s_p$. Summing over pixels gives the covariance of bins $\nu$ and $\nu'$,\cite{TaylorKuyatt1994,Yang2014}
+\[
+ C_{\nu\nu'}=\sum_p
+ \frac{\partial I_\nu^{\mathrm{ROI}}}{\partial s_p}
+ \frac{\partial I_{\nu'}^{\mathrm{ROI}}}{\partial s_p}
+ \operatorname{Var}(s_p).
+\]
+Only shared pixels contribute. Setting $\nu'=\nu$ gives the variance $\sigma_{I,\nu}^2=C_{\nu\nu}$. The plate and scanner can also correlate neighboring pixels.\cite{Cookson1998Plate,Yang2014} These correlations and those due to the background and calibration require additional terms.
+
+\paragraph{Counting uncertainty and background sensitivity.}
+The capped bars show the counting uncertainty of the mean. We add the propagated variances of the raw counts $V_{\mathrm{count}}$ and dark frame $V_{\mathrm{dark}}$ and divide the resulting standard deviation by the accepted area $A$ in pixels,
+\[
+ \sigma_{\mathrm{count}}=\frac{\sqrt{V_{\mathrm{count}}+V_{\mathrm{dark}}}}{A}.
+\]
+For Figs.~20 and 22 we used $V_{\mathrm{dark}}=0$.
+
+A change in background can shift many pixels together. We examined this effect separately for the original six profile selections. The bars omit this contribution, which can exceed the counting uncertainty. For counting statistics we assigned each pixel a variance of $\max(\text{raw count},1)$ and multiplied it by the square of its weight. For each change in background we summed the changes over the selected pixels before squaring.
+
+Omitting one group of background controls at a time gave us six estimates. We also used one alternative choice of controls and 28 estimates of spatial variation. For Bi$_2$Se$_3$ and the four PbI$_2$ specimens in this comparison we included the difference between the candidate and retained backgrounds.
+
+When a pixel also entered the background estimate, we allowed for covariance by adding twice the square root of the product of the counting variance of the shared pixels and the background variance. This term contributed to only three bins of Bi$_2$Te$_3$ and was zero for the other five specimens. Dividing the square root of the total variance by the accepted area gave us the uncertainty $\sigma$ of the mean.
+
+This allowance applies to one bin. Fitting several bins together requires the covariances due to shared pixels and background. The estimates assume the chosen geometry, masks, background model and counting statistics. They omit uncertainties in the fitted model, calibration and other detector effects. We have not established confidence coverage for these estimates.
+
+\par\begingroup
+An error in alignment can move a peak. Divergence and mosaicity can both broaden it. The exposure scale changes all intensities together, whereas the footprint, absorption, film thickness and structure can change their ratios. Near the critical angle the intensity is particularly sensitive to the optical response. Each quantity we hold fixed retains the uncertainty with which we determined it.
+\par\endgroup
+
+\Needspace{7\baselineskip}
+\subsection{Numerical convergence}
+
+A calculated peak can have the correct integrated intensity even when we place too much intensity in one bin and too little in the next. To check convergence we therefore compare both the integrated counts and the counts in each bin, particularly at narrow peaks and low angles. We increase the number of incident rays and the order of the pixel integration separately, keeping the sample, masks, background and scale fixed. For PbI$_2$ we have yet to establish convergence of the calculated $(00\ell)$ profiles.

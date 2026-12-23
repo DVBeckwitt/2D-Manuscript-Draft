@@ -1,91 +1,134 @@
+\Needspace{14\baselineskip}
 \section{Calibration, refinement, and uncertainty}
 \label{sec:si_workflow}
 
-Instrumental and sample effects can broaden the same peaks. Beam and detector calibration therefore precedes sample refinement.
+The width of a diffraction arc depends on both the divergence of the incident beam and the mosaicity of the film. By measuring the width of the direct beam at several detector distances, we can determine the divergence independently of the film.
 
 \Needspace{9\baselineskip}
-\subsection{Calibration and refinement stages}
+\subsection{From peak positions to the mosaic distribution}
 
-Beam measurements and a reference powder with known diffraction rings (the calibrant) determine instrumental spread and detector projection.\cite{Kieffer2020} Indexed peak centers then constrain sample alignment and hence the actual incidence and scattering origin. With these quantities fixed, arc widths constrain mosaicity and relative integrated intensities constrain structure. Table~\ref{tab:si_refinement_stages} separates the measurements and parameter groups at each stage.
+The spacings of a reference powder are known. Its Debye rings therefore tell us where a ray diffracted through a given angle reaches the detector.\cite{Kieffer2020} With the detector geometry determined, we can index the film reflections by comparing their measured positions with those calculated from the lattice.\cite{SmilgiesBlasini2007,SmilgiesLi2026IndexGIXS}
 
 \begin{table}[!htbp]
 \centering\small
-\caption{Observables used in the staged refinement. Parameters established in earlier stages remain fixed during each subsequent stage.}
+\caption{Measurements used to refine the film structure. In a staged refinement we hold the quantities determined at each step fixed in the steps that follow.}
 \label{tab:si_refinement_stages}
-\begin{tabularx}{\linewidth}{@{}p{0.22\linewidth}>{\raggedright\arraybackslash}X@{}}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.41\linewidth}>{\raggedright\arraybackslash}X@{}}
 \toprule
-Stage & Measurement and purpose\\
+Measurement & Quantities constrained\\
 \midrule
-Beam & Direct-beam images at several detector distances distinguish beam width from divergence.\\
-Detector & Hexagonal boron nitride (hBN) powder rings constrain detector distance, orientation, and beam center.\\
-Sample alignment & \reviewtext{G10}{PFM29-26: retains the indexed reflection regions and detector-space positional objective in the condensed workflow.}{Differences between measured and calculated detector positions of indexed $(00\ell)$ and non-specular peaks constrain sample mounting, beam/sample heights, and goniometer-axis alignment. These set the actual incidence and scattering origin at each motor angle.}\\
-Mosaicity & Detector regions aligned to peak centers, or azimuthal profiles, constrain component widths and broad-component probability.\\
-Ordered structure & Integrated Bragg counts from multiple images constrain structure, with one scale per image.\\
-Stacking disorder & Rod profiles constrain fault probabilities, population weights, and optional stack length, with the ordered baseline fixed.\\
+Direct-beam widths at several distances & Beam width and angular divergence\\
+Debye rings of hexagonal boron nitride (hBN) & Beam center, sample-to-detector distance and detector orientation\\
+{Positions of indexed $(00\ell)$ and non-specular reflections at several motor settings} & Sample mounting, beam and sample heights and alignment of the goniometer axes\\
+Arc shapes and intensities away from the specular direction & Widths and relative weights of the mosaic components\\
+Integrated counts for several reflections & One ordered structure per film and one intensity scale per image\\
+Intensity along each rod & Stacking probabilities, relative populations and, if varied, coherent stack length for the fixed ordered structure\\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-In the alignment stage, the forward coordinate map predicts the detector column and row of each indexed reflection at its measured motor setting. Their differences from the measured peak centers define positional residuals. The sample mounting, beam and sample heights, and goniometer-axis alignment are varied while the detector calibration remains fixed. Combining reflections and motor settings constrains their shared alignment parameters. The selected centers, motor settings, fixed quantities and positional weighting specify an individual refinement.
+As we rotate the sample, the positions of the indexed reflections depend on how we mounted it. We vary the alignment parameters in Table~\ref{tab:si_refinement_stages} to minimize the differences between the measured and calculated detector rows and columns of the peaks at all motor settings. This gives us the angle of incidence and the point at which the beam strikes the film at each setting. The result depends on which peaks and settings we use, how we weight their positions and which parameters we hold fixed.
 
-The resulting coordinate map defines the finite regions used to extract angular profiles and integrated reflection counts. Signal and background pass through the same region selection before division by accepted area. The ordered-film settings are given in Sec.~\ref{sec:si_ordered_comparisons}. Source spread and geometry remain fixed during orientation refinement. A fixed-parameter removal of the broad component measures its contribution, while a separate Gaussian-only refit tests whether the simpler distribution can account for the same observations.
+Having located the peaks, we compare the measured and calculated arc widths with the geometry and beam divergence fixed.
 
-\begin{reviewchange}{G11}{PFM29-23 and PFM29-26: retains the physical sensitivity of non-specular and crystallite-specular reflections without repeating the orientation-law derivation.}
-Non-specular arcs mainly constrain the narrow mosaic core. The $(00\ell)$ intensity away from the substrate specular direction probes the broad component together with bandwidth, divergence, alignment, and background. The main text defines the angular mosaic law.
-\end{reviewchange}
-
-A reproducible comparison requires the background treatment for each acquisition, including any separately measured dark signal, to be specified. Corrections for pixel-response variations (flat-field), polarization and detector efficiency, when applied, use the same convention for measurement and calculation. Pixel solid angle enters once through the detector conversion in Sec.~\ref{sec:si_geometric_ray_acceptance}.
+\par\begingroup
+The widths of the non-specular arcs mainly constrain the narrow part of the mosaic distribution. A $(00\ell)$ reflection well away from its specular condition samples the tail. Its intensity also depends on the wavelength spread, divergence, alignment and background. Removing the broad component at fixed parameters tells us how much intensity it contributes. To determine whether a Gaussian alone can account for the measurements, we would have to refit it to the same data.
+\par\endgroup
 
 \FloatBarrier
 \Needspace{16\baselineskip}
-\subsection{Matched observables and fitting objectives}
+\subsection{Integrated intensities and profile fits}
 \label{subsec:si_detector_derived_objectives}
 
-Broadening spreads each Bragg reflection across pixels. Summing counts around a reflection measures its captured scattering strength. The profile averages in Sec.~\ref{sec:si_ordered_comparisons} instead describe how that intensity is distributed. For reflection $i$ in image $e$, measurement and calculation use the same detector region $\Omega_{ei}$. Let $I_e^{\mathrm{meas}}$ be the measured count in a native pixel, $b_{ei}$ its local background, and $I_{\mathrm{det},e}^{\mathrm{calc}}$ the calculated count density per native-pixel area. The measured integrated counts $y_{ei}$ and calculated counts $\mu_{ei}$ are
+One exposure scale multiplies the calculated intensities of all the reflections in an image. Their ratios therefore test how well one structure accounts for the different reflections of a film. The profiles in Sec.~\ref{sec:si_ordered_comparisons} give mean counts per pixel. For the integrated intensity of a reflection we sum the counts over its entire selected region.
+
+For reflection $i$ in image $e$ we select the pixels whose centers lie in the detector region $\Omega_{ei}$. At column $c_D$ and row $r_D$ we subtract the local background $b_{ei}$ from the measured counts $I_e^{\mathrm{meas}}$. Integrating the calculated count density per unit pixel area $I_{\mathrm{det},e}^{\mathrm{calc}}$ over these same pixels gives the corresponding calculated intensity. The measured and calculated totals are
 \begin{align}
  y_{ei}&=\sum_{(c_D,r_D)\in\Omega_{ei}}
  \left[I_e^{\mathrm{meas}}(c_D,r_D)-b_{ei}(c_D,r_D)\right],\nonumber\\
  \mu_{ei}&=\int_{\Omega_{ei}}I_{\mathrm{det},e}^{\mathrm{calc}}(c_D,r_D)\,dc_D\,dr_D.
 \end{align}
-Here $(c_D,r_D)$ are the detector column and row defined in Sec.~\ref{sec:si_geometric_ray_acceptance}. Pixels are selected by their centers. The calculated integral can be evaluated by summing the counts predicted for those pixels. One scale per image accounts for exposure and flux, preserving relative intensities among its reflection regions.
+Equivalently, we can sum the calculated pixel counts to obtain $\mu_{ei}$. Each pixel's solid angle enters once when we integrate the intensity reaching it (Sec.~\ref{sec:si_geometric_ray_acceptance}). We specify the background and any separately measured dark signal for each exposure and use consistent conventions for pixel response, polarization and detector efficiency.
 
-For ordered-structure refinement, one structural parameter set generates all reflection strengths for a film. The fit specification identifies which lattice parameters, atomic coordinates, occupancies and displacement parameters are fixed and which are varied. Directly calculated integrated counts are compared with $y_{ei}$ across the selected reflections and images. The resulting relative-intensity residuals test the structural calculation after the orientation and instrumental response have been applied. Parameter estimates are conditional on quantities held fixed in the preceding stages.
+We specify which lattice parameters, atomic coordinates, occupancies and displacements we vary. Their refined values depend on the instrumental and orientation parameters we hold fixed.
 
-Stacking disorder redistributes intensity along a rod. To compare rod profiles, the structural intensity is broadened by the instrumental and mosaic spread, then averaged over the same bins as the measurement using Eq.~\eqref{eq:si_profile_average}. The structural intensities $S_{hk}^{(j)}$ come from Sec.~\ref{sec:si_pbi2_transition}. Let $\boldsymbol{\Theta}_{\mathrm{dis}}$ collect the fault probabilities, independent population weights, and stack length $N$ if varied. Let $B_{\mathrm{bg}}$ be a low-order background, $a_{\mathrm{sc}}$ the scale, and $x_\nu$ the displayed coordinate. When a fixed function $K_{\mathrm{prof}}$ adequately describes the broadening along the selected detector branch, convolution $*$ with this function broadens intensity in intrinsic $L$. Brackets with subscript $\nu$ then average over accepted detector area in profile bin $\nu$, as in Eq.~\eqref{eq:si_profile_average}. The calculated profile is
+\paragraph{Scattering between PbI$_2$ orders.}
+Adding an ordered stacking sequence can introduce a peak between two existing orders. To determine how much of the intensity between orders we could account for this way, we first fitted all the profiles of each film together using 2H and both registry shifts of 4H and 6H. We then allowed each of the five sequences to have a fault probability $\epsilon_j$ of 0, 0.02, 0.08, 0.20 or 0.50 per interface (Sec.~\ref{sec:si_pbi2_transition}). Each sequence and choice of $\epsilon_j$ defines a population $j$. Casas-Cabanas et al.\ used a joint refinement of several diffuse streak profiles from a single crystal in FAULTS.\cite{CasasCabanas2016}
+
+In both fits we held the geometry, mosaic distribution, layer spacing and coherent stack length of each film fixed. Samples I, II and III had $N=73$, 72 and 45 trilayers, respectively.
+
+For population $j$ we integrate the signal over detector region $\nu$ and average over the incident beam to obtain $I_{\nu j}$. The populations contribute in proportion to their fractions $w_j$. With one exposure scale $a_{\mathrm{sc}}$ and a background $B_\nu$, the expected counts are
 \begin{equation}
- I_\nu^{\mathrm{calc}}(\boldsymbol{\Theta}_{\mathrm{dis}})
- =B_{\mathrm{bg}}(x_\nu)+a_{\mathrm{sc}}
- \left[K_{\mathrm{prof}}*\sum_{j\in\{2H,4H,6H\}}
- w_jS_{hk}^{(j)}(L,\lambda_s;\epsilon_j,N)\right]_\nu.
+ I_\nu^{\mathrm{calc}}=B_\nu+a_{\mathrm{sc}}\sum_j w_j I_{\nu j},
+ \qquad w_j\geq 0,\qquad \sum_j w_j=1.
  \label{eq:si_disorder_profile_model}
 \end{equation}
-The broadening width is fixed from the preceding resolution and mosaic estimates or specified before fitting.
+We fitted the fractions, scale and background jointly to the raw profiles and background controls. The generalized least-squares fit included the covariance due to shared pixels (Sec.~\ref{subsec:si_uncertainty}).\cite{Yang2014} An improvement in one profile can come at the expense of another. After examining the unrestricted fit, we limited the root-mean-square error of each profile to 1.05 times its value in the ordered fit. We applied this limit to the fitted bins of $(00\ell)$ and separately to each side of $r=1$, 3 and 4.
 
-Equation~\eqref{eq:si_disorder_profile_model} represents one source state. For a distribution of incident states, detector signals are summed with the source weights of Sec.~\ref{sec:si_bandwidth_mosaic_scaling} before extracting the profile. Relative peak amplitudes are fixed by the structural model.
+To compare the intensity between orders on $r=1$, we excluded fitted bins centered within 0.05 in $L_{\mathrm{proj}}$ of an integer, third or half order. We weighted the squared residuals by the inverse covariance of each region. Allowing faults reduced this error between orders on both sides of all three films, but increased it near integer orders. Doubling the number of incident beam states or refining the integration along $L$ preserved the reduction between orders. Its magnitude changed by more than our convergence tolerances. The radial background is poorly constrained in parts of each image, and Sample~II may retain signal from a previous exposure.
 
-Profile residuals are the differences between measured and calculated intensity. For a least-squares comparison with independent bins, each residual is divided by its uncertainty $\sigma_{I,\nu}$ before squaring.\cite{NISTWLS} Sharing a pixel among several bins correlates their intensities, so a least-squares comparison uses their covariance.\cite{Yang2014} Shared background estimates add further correlations. The fitting objective and treatment of correlations form part of the fit specification.
+\paragraph{Profiles in Figs.~20 and 22.}
+The profiles extend to the detector or sample holder edge. Of the 2,590 bins shown, 1,708 entered the fit. We retained the calculation in those bins and extended it to the others with the same incident beam, film parameters and scale. At the detector edge we included the fraction of each pixel within the band. After subtracting the fitted background, we averaged the measured and calculated counts over the same area [Eq.~\eqref{eq:si_profile_average}].
+
+Some additional bins include pixels used to determine the background. Within 50 pixels of the beam center we held the background at its value at a radius of 50 pixels. This affects parts of the first six bins in Sample~II and the first nine in Sample~III.
+
+For the non-specular reflections we used the measured bin centers in $L_{\mathrm{proj}}$. For $(00\ell)$ we selected rays on either side of the plane of incidence and converted the centers of the $2\theta$ bins to $L=2c\sin\theta/\lambda$ using Table~\ref{tab:si_axial_windows}.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Angular ranges and bin widths for the PbI$_2$ $(00\ell)$ profiles. The half-width is measured from the plane of incidence. The last column gives the number of bins fitted and shown across all profiles of each film in Figs.~20 and 22.}
+\label{tab:si_axial_windows}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Sample & Half-width & $2\theta$ step & $c$ (\AA) & $\lambda$ (\AA) & Bins fitted / shown\\
+\midrule
+I   & $0.6^\circ$ & $0.2^\circ$ & 7.015295 & 1.540592 & 613 / 654\\
+II  & $10^\circ$  & $0.1^\circ$ & 6.986345 & 1.540593 & 550 / 969\\
+III & $10^\circ$  & $0.1^\circ$ & 6.986349 & 1.540592 & 545 / 967\\
+\bottomrule
+\end{tabular*}
+\end{table}
+\FloatBarrier
 
 \subsection{Coordinate and intensity uncertainty}
 \label{subsec:si_uncertainty}
 
-Calibration errors shift the coordinates assigned to detector pixels. Their uncertainty follows standard first-order error propagation.\cite{TaylorKuyatt1994} A pixel's finite size and the integration band's width also give a range of coordinates within a profile bin. Azimuth is poorly determined near the direct beam.
+Near the direct beam a small change in the position of a pixel can give a large change in azimuth. We propagate the uncertainties in the detector calibration to the reciprocal-space coordinates of the pixel to first order.\cite{TaylorKuyatt1994} Even with exact calibration, each pixel and each band of finite width spans a range of coordinates.
 
-The same pixel can contribute to several profile bins, correlating their intensities.\cite{Yang2014} Let $q$ also index native pixels and $\nu'$ denote a second profile bin. In Eq.~\eqref{eq:si_profile_average}, a change in pixel signal $s_p$ changes bin $\nu$ by the factor $a_{\nu p}/\sum_q a_{\nu q}n_q$. Applying standard error propagation\cite{TaylorKuyatt1994,Yang2014} with these factors and the pixel variances gives the covariance $C_{\nu\nu'}$. Its diagonal is the intensity variance, $\sigma_{I,\nu}^2=C_{\nu\nu}$. This calculation assumes independent pixel noise and fixed masks and normalization. Correlated background and calibration errors require additional terms.
+When two bins share a pixel, a fluctuation in its counts changes both means.\cite{Yang2014} From Eq.~\eqref{eq:si_profile_average}, one additional count in pixel $p$ increases the mean in bin $\nu$ by its weight divided by the accepted area. For a fixed mask and normalization this gives
+\[
+ \frac{\partial I_\nu^{\mathrm{ROI}}}{\partial s_p}
+ =\frac{a_{\nu p}}{\sum_q a_{\nu q}n_q}.
+\]
+Here $q$ runs over detector pixels. For independent pixel signals we multiply the two responses to one count in pixel $p$ by the variance of its signal $s_p$. Summing over pixels gives the covariance of bins $\nu$ and $\nu'$,\cite{TaylorKuyatt1994,Yang2014}
+\[
+ C_{\nu\nu'}=\sum_p
+ \frac{\partial I_\nu^{\mathrm{ROI}}}{\partial s_p}
+ \frac{\partial I_{\nu'}^{\mathrm{ROI}}}{\partial s_p}
+ \operatorname{Var}(s_p).
+\]
+Only shared pixels contribute. Setting $\nu'=\nu$ gives the variance $\sigma_{I,\nu}^2=C_{\nu\nu}$. The plate and scanner can also correlate neighboring pixels.\cite{Cookson1998Plate,Yang2014} These correlations and those due to the background and calibration require additional terms.
 
-\paragraph{Counting bars and combined sensitivity bands.}
-Thin bars show $\sigma_{\mathrm{count}}=\sqrt{V_{\mathrm{count}}+V_{\mathrm{dark}}}/A$ in counts per native-pixel area. Here $A$ is the accepted area, and $V_{\mathrm{count}}$ and $V_{\mathrm{dark}}$ are propagated raw-count and dark-frame variances. GD1 and SiD1 include noise from their scaled dark subtraction. The other four specimens have zero separate dark-frame variance. Faint shading retains the combined counting and background-sensitivity half-width $\sigma$ described below.
+\paragraph{Counting uncertainty and background sensitivity.}
+The capped bars show the counting uncertainty of the mean. We add the propagated variances of the raw counts $V_{\mathrm{count}}$ and dark frame $V_{\mathrm{dark}}$ and divide the resulting standard deviation by the accepted area $A$ in pixels,
+\[
+ \sigma_{\mathrm{count}}=\frac{\sqrt{V_{\mathrm{count}}+V_{\mathrm{dark}}}}{A}.
+\]
+For Figs.~20 and 22 we used $V_{\mathrm{dark}}=0$.
 
-The displayed half-width $\sigma$ combines counting variance with sensitivity to the frozen background estimate. The counting approximation assigns variance $\max(\text{raw count},1)$ to each native pixel and propagates it with squared pixel weights. The background contribution combines six leave-one-group-out estimates, one alternative control selection and 28 spatial discrepancy contributions. Each correlated background contribution is summed over the selected pixels before squaring. Bi$_2$Se$_3$ and the four PbI$_2$ specimens also include the difference between the background candidate and the retained background field.
+A change in background can shift many pixels together. We examined this effect separately for the original six profile selections. The bars omit this contribution, which can exceed the counting uncertainty. For counting statistics we assigned each pixel a variance of $\max(\text{raw count},1)$ and multiplied it by the square of its weight. For each change in background we summed the changes over the selected pixels before squaring.
 
-Where a comparison region shares pixels with the background controls, the half-width also includes a conservative covariance allowance. This is twice the square root of the product of the overlapping-pixel counting variance and the background variance. The allowance is nonzero in three Bi$_2$Te$_3$ bins and zero for the other five specimens. The square root of the total variance and allowance is divided by accepted pixel area to give $\sigma$. Thus the bands include background sensitivity that can exceed the point-to-point counting fluctuations.
+Omitting one group of background controls at a time gave us six estimates. We also used one alternative choice of controls and 28 estimates of spatial variation. For Bi$_2$Se$_3$ and the four PbI$_2$ specimens in this comparison we included the difference between the candidate and retained backgrounds.
 
-These bands are conditional uncertainty scales for the retained geometry, masks, background family and counting approximation. They exclude fitted-model uncertainty, calibration uncertainty and unmodeled detector systematics. The per-bin overlap allowance supplies no cross-bin covariance matrix or calibrated confidence coverage. A statistical fit requires its own treatment of the shared-pixel and shared-background correlations. Logarithmic display truncation leaves the underlying signed intensities and half-widths unchanged.
+When a pixel also entered the background estimate, we allowed for covariance by adding twice the square root of the product of the counting variance of the shared pixels and the background variance. This term contributed to only three bins of Bi$_2$Te$_3$ and was zero for the other five specimens. Dividing the square root of the total variance by the accepted area gave us the uncertainty $\sigma$ of the mean.
 
-\begin{reviewchange}{G12}{PFM29-23 and PFM29-26: retains parameter correlations and near-critical sensitivity in the condensed uncertainty discussion.}
-Geometry errors shift peaks, while divergence and mosaicity broaden them. Scale sets overall intensity. Footprint, absorption, thickness, and structure affect intensity ratios. Near-critical intensity also depends on optical response. A parameter held fixed still carries uncertainty from its earlier estimate.
-\end{reviewchange}
+This allowance applies to one bin. Fitting several bins together requires the covariances due to shared pixels and background. The estimates assume the chosen geometry, masks, background model and counting statistics. They omit uncertainties in the fitted model, calibration and other detector effects. We have not established confidence coverage for these estimates.
+
+\par\begingroup
+An error in alignment can move a peak. Divergence and mosaicity can both broaden it. The exposure scale changes all intensities together, whereas the footprint, absorption, film thickness and structure can change their ratios. Near the critical angle the intensity is particularly sensitive to the optical response. Each quantity we hold fixed retains the uncertainty with which we determined it.
+\par\endgroup
 
 \Needspace{7\baselineskip}
 \subsection{Numerical convergence}
 
-Stable total intensity can hide local profile changes. Convergence checks therefore compare the selected reflection intensities and profile bins, including narrow peaks and low-angle features. Source-state count and detector integration order are increased separately, with physical parameters, masks, background and count scale fixed. Changes and acceptance tolerances are recorded.
+A calculated peak can have the correct integrated intensity even when we place too much intensity in one bin and too little in the next. To check convergence we therefore compare both the integrated counts and the counts in each bin, particularly at narrow peaks and low angles. We increase the number of incident rays and the order of the pixel integration separately, keeping the sample, masks, background and scale fixed. For PbI$_2$ we have yet to establish convergence of the calculated $(00\ell)$ profiles.

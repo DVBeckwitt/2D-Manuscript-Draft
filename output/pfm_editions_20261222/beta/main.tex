@@ -1,0 +1,136 @@
+\documentclass[12pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{lmodern}
+\usepackage{setspace}
+\usepackage{array}
+\usepackage{subcaption}
+\captionsetup{labelsep=period}
+\usepackage{graphicx}
+\usepackage{float} %
+\usepackage{needspace} %
+\graphicspath{{figures/}{../figures/}}
+\setstretch{1.1}
+\usepackage{tikz-3dplot}
+\usetikzlibrary{calc,arrows.meta}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{pgf}
+\usepackage{amsmath,amssymb,amsfonts,bm}
+\usepgfplotslibrary{fillbetween}
+\definecolor{oiPurple}{RGB}{204,121,167}
+\definecolor{oiOrange}{RGB}{230,159,0}
+\usepackage{booktabs}
+\usepackage{titlesec}
+\usepackage{tabularx}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\usepackage[numbers,sort&compress]{natbib}
+%
+\setcitestyle{super,comma,numbers,sort&compress}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+%
+
+%
+%
+\setcounter{secnumdepth}{3}
+\titleformat{\paragraph}[block]
+  {\normalfont\normalsize\bfseries}
+  {}
+  {0pt}
+  {}
+\titlespacing*{\paragraph}
+  {0pt}
+  {1.4\baselineskip}
+  {0.35\baselineskip}
+
+%
+%
+%
+\newcommand{\paneltagged}[2]{%
+  \begin{tikzpicture}
+    \node[inner sep=0] (img) {#2};
+    \node[
+      anchor=south west,
+      font=\bfseries,
+      inner sep=1.5pt
+    ] at ([xshift=0pt,yshift=3pt]img.north west) {#1};
+  \end{tikzpicture}%
+}
+
+%
+%
+\newcommand{\draftfigureplaceholder}[3][0.30\textheight]{%
+  \IfFileExists{#2}{%
+    \includegraphics[width=\linewidth]{#2}%
+  }{%
+    \fbox{%
+      \begin{minipage}[c][#1][c]{0.92\linewidth}
+        \centering\footnotesize
+        \textbf{Draft figure placeholder}\\[0.6em]
+        \texttt{\detokenize{#2}}\\[0.8em]
+        #3
+      \end{minipage}%
+    }%
+  }%
+}
+
+\newcommand{\panelgraphic}[3][]{%
+  \begin{tikzpicture}
+    \IfFileExists{#2}{%
+      \node[inner sep=0] (img) {\includegraphics[#1]{#2}};%
+    }{%
+      \node[inner sep=0] (img) {%
+        \fbox{%
+          \begin{minipage}[c][0.14\textheight][c]{0.82\linewidth}
+            \centering\scriptsize
+            \textbf{Missing draft graphic}\\[0.35em]
+            \texttt{\detokenize{#2}}
+          \end{minipage}%
+        }%
+      };%
+    }%
+    \node[
+      anchor=north west,
+      font=\bfseries\footnotesize,
+      fill=white,
+      fill opacity=0.85,
+      text opacity=1,
+      inner sep=1.5pt,
+      rounded corners=1pt
+    ] at ([xshift=2pt,yshift=-2pt]img.north west) {#3};
+  \end{tikzpicture}%
+}
+
+\hypersetup{pdftitle={Quantitative Modeling of X-ray Diffraction Images for Probing Texture and Stacking Disorder in Layered Thin Films (beta manuscript)},pdfsubject={Revised review manuscript. Empirical guides and synthetic components are identified in the captions and final note.}}
+\begin{document}
+
+\title{Quantitative Modeling of X-ray Diffraction Images\\
+for Probing Texture and Stacking Disorder\\
+in Layered Thin Films}
+\author{}
+\date{}
+\maketitle
+
+\input{sections/introduction}
+\input{sections/modelling_methods}
+\input{sections/mosaicity_texture}
+\input{sections/correlated_effects}
+\input{sections/results_ordered}
+\input{sections/results_diffuse_pbi2}
+\input{sections/refinement_workflow}
+
+\setlength{\bibsep}{0.31\baselineskip}
+\bibliographystyle{apsrev4-2}
+\bibliography{bibliography/references}
+
+
+
+\par\medskip
+\noindent\begin{minipage}{\linewidth}
+\footnotesize
+\textsuperscript{\textdagger}In this preview the legend label \textquotedblleft Simulation fit\textquotedblright{} denotes an empirical fit to measured counts in Figs.~13--15, 20 and~22. The orange curves show these fits with one conditional standard error. Simulations guide the smoothing in Figs.~14, 15, 20 and~22. The curves themselves do not give simulated intensities. In Fig.~13 we smooth 140 bins and join an exponential tail at $2\theta=11.95^\circ$. The component guides and crossover are synthetic. For display only, we estimated the two ghost regions in Fig.~\ref{fig:radial_all_orders} from surrounding pixels at $10^\circ$ $(006)$ and from flanking strips in the same rows at $15^\circ$ $(003)$, then smoothed the measured images with a Gaussian ($\sigma=0.8$ pixel).
+\end{minipage}
+\end{document}

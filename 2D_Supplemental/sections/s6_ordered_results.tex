@@ -1,38 +1,47 @@
-\Needspace{9\baselineskip}
-\section{Ordered-film profile conventions}
+\Needspace{18\baselineskip}
+\section{From detector images to intensity profiles}
 \label{sec:si_ordered_comparisons}
 
-Mosaicity spreads a reflection along an arc, so the extracted profile depends on the detector area included. Comparing measured and calculated profiles requires the same coordinate map, detector-side selection and finite integration band. The main text shows Bi$_2$Se$_3$ and Bi$_2$Te$_3$ at $5^\circ$ incidence.
+Point A in Fig.~14(a) gives the mean intensity of 509 pixels on the left $r=4$ band at $5^\circ$ incidence. Their projected heights satisfy $5.0\leq L_{\mathrm{proj}}<5.1$. After subtracting the background we measure an average of 48.3 counts per pixel. As we increase the incidence to $10^\circ$ and $15^\circ$, the same interval moves across the detector. It now includes 508 and 408 pixels, giving 27.0 and 13.1 counts per pixel, respectively.
 
-The main-text detector simulations show calculated counts per native-pixel area. \reviewtext{PFM21-22-SI-profile-wording}{CHANGED: Uses fitted simulation consistently with the comparison captions. Plotted profiles and numerical values are unchanged.}{Orange solid lines in the profile panels show the fitted simulation.} The directly calculated joined-profile comparison in main-text Fig.~11 uses a directed, spherically normalized normal distribution and accessible tilted reflecting interfaces, as specified in Sec.~\ref{subsec:si_joined_profile_fit}.
+We plot two measured points for each calculated interval. To compare the intensities at $5^\circ$ we take both halves of $5.0\leq L_{\mathrm{proj}}<5.2$ together. The 1,012 pixels collected 59,297 counts, of which we attribute 15,684.1 to the background. We therefore measure
+\[
+ \frac{59{,}297-15{,}684.1}{1{,}012}=43.1\ \text{counts per pixel}.
+\]
+Over the same pixels we calculate 33.6 counts per pixel.
 
-For display in main-text Figs.~13, 14, 18 and 19, each measured--simulated detector pair uses the same $12\times12$-pixel blocks, with signed intensity summed over valid pixels and divided by their accepted area. Values below 0.1 counts per native-pixel area share the lowest logarithmic color, including nonpositive values. Invalid blocks are gray. This display averaging leaves the extracted profiles unchanged.
-
-Beam conditions, background and scale also affect the profile at fixed structure. A quantitative comparison therefore specifies the exposure, structure, source distribution, mosaic state, optical assumptions, background, intensity scale and integration regions for each material.
-
-\begin{reviewchange}{G04}{PFM29-26: aligns profile names with the main text and distinguishes each crystallite normal from the substrate normal without changing coordinates, normalization, or comparison requirements.}
-The two detector sides of a non-specular family can have different projected profiles and are kept separate. \reviewtext{PFM21-21-SI}{Uses real internal phase transfer for the plotted coordinate, with the retained map specified in the optical conventions.}{Their coordinate is $L_{\mathrm{proj}}=q_{\mathrm{int},z}/|\mathbf c^*|$, where $q_{\mathrm{int},z}$ is the substrate-normal component of the real internal phase transfer defined in Sec.~\ref{sec:si_optics}.} \reviewtext{PFM02-02-Lproj-SI}{Clarifies the physical meaning and units of the projected coordinate.}{Because $|\mathbf c^*|=2\pi/c$, one unit of $L_{\mathrm{proj}}$ corresponds to a substrate-normal momentum-transfer increment of $2\pi/c$. Every valid detector pixel receives this coordinate from the calibrated ray map. Intrinsic $L$ instead follows an individual crystallite's reciprocal rod. Crystallite tilt changes the projections of both its basal and normal reciprocal components onto the substrate normal. Along a rod of an aligned crystallite, $L_{\mathrm{proj}}=L$, with integer values $L=\ell$ at Bragg points.} The displayed $(00\ell)$ profiles use $L=2c\sin\theta/\lambda$, converted from detector $2\theta$ at the reference wavelength, with specular defined relative to the crystallite normal. This dimensionless coordinate represents the scattering-vector magnitude in units of $2\pi/c$. Background subtraction retains positive and negative values in the profile arrays. \reviewtext{PFM21-25-SI}{CHANGED: Exclusion shading is removed, while the retained selection and gaps are unchanged.}{The logarithmic panels retain gaps at nonpositive bins and across bins excluded by the retained selection.}
-\end{reviewchange}
-
-\subsection{Finite-band integration}
+\subsection{Selecting the pixels}
 \label{subsec:si_projection_uncertainty}
 
-A profile reports mean intensity over the accepted detector area. The retained ordered-film profiles assign whole native pixels by their mapped centers, as detailed below. Figure~\ref{fig:si_profile_construction} illustrates the more general construction in which a boundary pixel contributes according to its overlap with the band. Measured and calculated images use the same coordinate map, band and detector-side selection.\cite{Ashiotis2015} Signal and normalization are accumulated separately before taking their ratio.\cite{Kieffer2020} For pixel $p$, $s_p$ is its signal and $n_p$ its normalization. After remapping, $M_{bp}$ is its overlap fraction with coordinate bin $b$. The weight $\mu_{\nu b}$ selects or interpolates that bin into profile interval $\nu$. Their combined weight $a_{\nu p}$ acts on both signal and normalization. This region of interest (ROI) has mean intensity $I_{\nu}^{\mathrm{ROI}}$,
+To locate A on the detector we follow the ray from the sample to the center of each unmasked pixel $p$ (Sec.~\ref{sec:si_geometric_ray_acceptance}). Accounting for sample rotation and refraction gives the momentum transfer $\mathbf q_{\mathrm{int}}(p)$ inside the film (Sec.~\ref{sec:si_optics}).
+\par\begingroup
+{We use the component along the substrate normal to locate the point on the profile, $L_{\mathrm{proj}}=q_{\mathrm{int},z}/|\mathbf c^*|$.} {A unit step in $L_{\mathrm{proj}}$ corresponds to $2\pi/c$ along $\hat{\mathbf n}_s$. We measure $L$ along $\hat{\mathbf n}_c$. When the normals coincide, $L_{\mathrm{proj}}=L$, with $L=\ell$ at a Bragg point. Tilting the crystallite also projects part of the basal component onto $\hat{\mathbf n}_s$.}
+\par\endgroup
+
+{The in-plane component $q_{\mathrm{int},R}=(|\mathbf q_{\mathrm{int}}|^2-q_{\mathrm{int},z}^2)^{1/2}$ determines the band.} At A we select $3.28989\leq q_{\mathrm{int},R}<3.71489$~\AA$^{-1}$. A rectangle in $(q_{\mathrm{int},R},L_{\mathrm{proj}})$ follows the curvature of the band on the detector [Fig.~\ref{fig:si_profile_construction}(a,b)]. Equal steps in $L_{\mathrm{proj}}$ can span different arc lengths on the Ewald sphere from one band to the next. Dividing the counts by the area sampled gives the mean per pixel in either band.
+
+For Figs.~14 and 15 we include a whole pixel if its center falls within the region. More generally, a boundary can divide a pixel between two bins [Fig.~\ref{fig:si_profile_construction}(c)].\cite{Ashiotis2015} Half a pixel then contributes half its signal and half its area. Let $s_p$ and $n_p$ be the signal and accepted area of pixel $p$, respectively, with area measured in pixels. The fraction $M_{bp}$ in bin $b$ and the weight $\mu_{\nu b}$ of that bin in interval $\nu$ give the pixel weight $a_{\nu p}$. The mean intensity in the region of interest is\cite{Kieffer2020}
 \begin{equation}
 I_{\nu}^{\mathrm{ROI}}=
 \frac{\sum_p a_{\nu p}s_p}
      {\sum_p a_{\nu p}n_p},
 \qquad
- a_{\nu p}=\sum_b \mu_{\nu b}M_{bp},
+ a_{\nu p}=\sum_b \mu_{\nu b}M_{bp}.
 \label{eq:si_profile_average}
 \end{equation}
-The denominator must be positive. For the displayed area averages it is the accepted native-pixel area, so the ratio gives mean intensity over that area. This definition applies to the ordered and PbI$_2$ profiles. Integrated Bragg counts sum the signal within each reflection region (Sec.~\ref{subsec:si_detector_derived_objectives}). The same weights propagate profile uncertainty in Sec.~\ref{subsec:si_uncertainty}. The measured transverse-profile settings are in Sec.~\ref{subsec:si_measured_transverse_profile}.
+We omit empty bins and use the same weights to propagate the counting uncertainty (Sec.~\ref{subsec:si_uncertainty}).
 
-\paragraph{Ordered-film extraction settings.}
-The acquisition mask and valid ray geometry select usable native pixels. The calibrated column and row of each pixel center determine its outgoing direction through Sec.~\ref{sec:si_geometric_ray_acceptance}. Sample rotation and the retained real-phase refraction map of Sec.~\ref{sec:si_optics} then give $\mathbf q_{\mathrm{int}}(p)$. \reviewtext{PFM21-21-SI}{Distinguishes mapped in-plane phase transfer from a reciprocal-vector component while preserving every interval.}{Its in-plane magnitude is $q_{\mathrm{int},R}(p)=[|\mathbf q_{\mathrm{int}}(p)|^2-q_{\mathrm{int},z}(p)^2]^{1/2}$.} Table~\ref{tab:si_ordered_profile_regions} gives the accepted in-plane intervals and retained $L_{\mathrm{proj}}$ ranges. The $+$ side has detector columns below the reference column, and the $-$ side has columns at or above it. Each interval includes its lower boundary and excludes its upper boundary.
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/profile_construction_guide.pdf}
+\caption{The dark portion of the teal band gives one profile point. The region curves across the detector in (a) and spans a fixed interval in $L_{\mathrm{proj}}$ in (b). Gray lines mark pixel or bin edges and the dashed line follows the band center. In (c) the same fraction of each pixel contributes to the signal $S_\nu$ and the sampled area $N_\nu$. Their ratio gives the mean counts per pixel. For Figs.~14 and 15 each pixel contributes to the bin containing its center.}
+\label{fig:si_profile_construction}
+\end{figure}
 
-\begin{reviewchange}{PFM02-02-native-regions-SI}{Makes the native pixel membership and count normalization explicit without changing the retained extraction.}
-For a selected family and detector side, let $q_{R,\min}$ and $q_{R,\max}$ be the tabulated in-plane bounds. A profile bin with lower edge $L_\nu$ contains the set
+\Needspace{10\baselineskip}
+\paragraph{Whole pixels in Figs.~14 and 15.}
+\par\begingroup
+We treat the two sides separately. Columns below the reference column lie on the left ($+$) and the remaining columns on the right ($-$). For each side and reflection family we use the band limits in Table~\ref{tab:si_ordered_profile_regions}. The set $\mathcal P_\nu$ contributing to a calculated interval starting at $L_\nu$ is
 \begin{equation}
 \begin{aligned}
 \mathcal P_\nu=\{p:\;&p\text{ is valid and on the selected side},\\
@@ -41,23 +50,23 @@ For a selected family and detector side, let $q_{R,\min}$ and $q_{R,\max}$ be th
 \end{aligned}
 \label{eq:si_native_profile_selection}
 \end{equation}
-This rectangular region in $(q_{\mathrm{int},R},L_{\mathrm{proj}})$ corresponds to a curved set of detector pixels. The equivalent bounds in $q_{\mathrm{int},z}$ are $2\pi L_\nu/c$ and $2\pi(L_\nu+0.2)/c$. For measured native-pixel counts $C_p$ and estimated background counts $B_p$, its intensity is
+The corresponding limits in $q_{\mathrm{int},z}$ are $2\pi L_\nu/c$ and $2\pi(L_\nu+0.2)/c$. Including only the lower edge of each interval counts a pixel on a boundary once. If we measure $C_p$ counts and estimate a background of $B_p$ counts in pixel $p$, Eq.~\eqref{eq:si_profile_average} reduces to
 \begin{equation}
 I_\nu^{\mathrm{ROI}}=\frac{\displaystyle\sum_{p\in\mathcal P_\nu}(C_p-B_p)}{N_\nu},
 \qquad N_\nu=\sum_{p\in\mathcal P_\nu}1.
 \label{eq:si_native_profile_counts}
 \end{equation}
-Here $N_\nu>0$ is the accepted native-pixel area, with each pixel contributing one unit. Equation~\eqref{eq:si_native_profile_counts} is Eq.~\eqref{eq:si_profile_average} with unit weights inside $\mathcal P_\nu$ and zero weights outside. Momentum-transfer coordinates determine membership, while the sum and denominator retain the detector-area measure. The reciprocal-space bin area therefore supplies no additional intensity normalization. The same pixel set and denominator apply to the calculated counts.
-\end{reviewchange}
+For the calculation we replace $C_p-B_p$ by the calculated pixel signal. For each interval of width 0.2 in $L_{\mathrm{proj}}$ we apply Eq.~\eqref{eq:si_native_profile_counts} to each half, giving a measured point every 0.1.
+\par\endgroup
 
 \begin{table}[!htbp]
 \centering\small
-\caption{Retained non-specular profile regions. Every row uses $L_{\mathrm{proj}}$ bins of width 0.2. In-plane bounds are reported to six decimal places where needed. Parentheses give the number of retained bins before logarithmic display omissions.}
+\caption{Non-specular bands at $5^\circ$ incidence. Parentheses give the number of intervals of width 0.2 before applying the pixel masks.}
 \label{tab:si_ordered_profile_regions}
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lccll@{}}
 \toprule
-Film & $r$ & \reviewtext{PFM21-21-SI}{Updates the coordinate name only.}{$q_{\mathrm{int},R}$ (\AA$^{-1}$)} & $L_{\mathrm{proj}}$, $-$ & $L_{\mathrm{proj}}$, $+$\\
+Film & $r$ & {$q_{\mathrm{int},R}$ (\AA$^{-1}$)} & $L_{\mathrm{proj}}$, $-$ & $L_{\mathrm{proj}}$, $+$\\
 \midrule
 Bi$_2$Se$_3$ & 1 & $[1.53869,1.96369)$ & $[1.8,16.2)$ (72) & $[1.8,16.2)$ (72)\\
  & 3 & $[2.82066,3.24566)$ & $[1.8,14.8)$ (65) & $[1.8,15.0)$ (66)\\
@@ -69,23 +78,92 @@ Bi$_2$Te$_3$ & 1 & $[1.379250,1.804250)$ & $[1.6,17.0)$ (77) & $[1.6,17.0)$ (77)
 \end{tabular}
 \end{table}
 
-For both films, the $(00\ell)$ profile uses $|\phi_f|\leq10^\circ$ and 290 bins of width $0.1^\circ$ over $1^\circ\leq2\theta<30^\circ$. The non-specular profiles retain 381 bins for Bi$_2$Se$_3$ and 456 for Bi$_2$Te$_3$ across both detector sides. Each point is the measured count sum minus the frozen background-field sum, divided by the accepted native-pixel area. With column and row measured in pixels, one native pixel has unit area. Thus counts/px$^2$ denotes mean counts per native-pixel area. All measured families use the same definition, with no further per-family intensity rescaling. Different vertical limits make weak families visible, while corresponding rows for the two films share limits.
 
-\paragraph{Worked bin in main-text Fig.~12.}
-The green region uses the retained $r=4$, $+$ selection with $3.28989\leq q_{\mathrm{int},R}<3.71489$~\AA$^{-1}$ and $5.0\leq L_{\mathrm{proj}}<5.2$. The map uses the reference wavelength 1.54190126~\AA\ and $c=28.636$~\AA. Its 3,216 selected native pixels span rows 1257--1308 and columns 381--611, with membership determined by Eq.~\eqref{eq:si_native_profile_selection}. Their measured sum is 98,984 counts and their background sum is 50,219.9968 counts. Equation~\eqref{eq:si_native_profile_counts} gives 15.1629 net counts per native-pixel area, the highlighted point. The rectangular row/column extent encloses the curved selected region. Only pixels satisfying both reciprocal-space bounds enter the sum.
+\subsection{Comparing the three angles of incidence}
+Figures~14 and 15 show the left side of each non-specular band and the full $(00\ell)$ region. In Figs.~\ref{fig:si_bi2se3_both} and~\ref{fig:si_bi2te3_both} we can compare the same reflection on opposite sides of the beam. For instance, at $5^\circ$ the measured Bi$_2$Te$_3$ intensity near $L_{\mathrm{proj}}=4$ on $r=1$ exceeds the calculation on both sides.
 
-\paragraph{Background in the illustrated Bi$_2$Se$_3$ extraction.}
-\begin{reviewchange}{PFM02-02-background-SI}{Identifies the actual retained background controls and field used in the extraction illustration.}
-A smooth background field was estimated from acquisition-valid detector pixels outside a 48-pixel guard around the saved diffraction sampling regions. Controls lie above row $y_0-20$, where the reference row is $y_0=1596.8248$. Selection also excludes 16-pixel borders around $128\times128$-pixel blocks and at the image edges. The remaining pixels form $16\times16$ control cells, each containing at least 128 accepted pixels. The 4,618 retained cells contain 1,145,632 native pixels and comprise 2,665 fitting, 842 validation and 1,111 audit cells.
+For each film we fitted the three August 2024 exposures together. In Figs.~14 and 15 we require each calculated diffracted ray to emerge above the film. Below the film horizon we retain the measured counts where available. We then extended the calculation beyond the fitted pixels with the same parameters (Table~\ref{tab:si_profile_coverage}). Some of these additional bins include pixels used to determine the background.
 
-The fitted positive background is the exponential of a cubic radial-spline term, angular terms and a smooth spatial correction with a 250-pixel scale. No acquisition-matched dark frame was available for this specimen. This retained detector-space field supplies $B_p$ in Eq.~\eqref{eq:si_native_profile_counts} and is held fixed during profile extraction. Its values are summed over exactly the same pixels as the measured counts. The alternative background estimates used for sensitivity checks contribute to the uncertainty described in Sec.~\ref{subsec:si_uncertainty}.
-\end{reviewchange}
+Along $(00\ell)$ we select $|\phi_f|\leq10^\circ$ about the plane of incidence. We average over $0.1^\circ$ in $2\theta$ for the calculation and $0.05^\circ$ for the measured points. We convert the bin centers to $L=2c\sin\theta/\lambda$ using Table~\ref{tab:si_band_mapping}.
+{We retain negative values after subtracting the background and any contribution from an earlier exposure.}
 
-\reviewtext{PFM21-23-SI}{CHANGED: Specify the display-only floor and preserve signed observations and numerical selections.}{Every retained bin at or above 0.01 counts per native-pixel area is displayed. Lower positive values remain in the saved arrays but fall below the displayed range.} Of the 671 retained Bi$_2$Se$_3$ bins, 103 have nonpositive net intensity, as do 202 of the 746 Bi$_2$Te$_3$ bins. Nonpositive observations and calculated values remain in the saved arrays and produce gaps on the logarithmic axes. Thin bars show the counting uncertainty, and faint shading retains the combined counting and background-sensitivity half-width. Bars and shading reach the panel's positive lower limit where their lower endpoints fall below that limit. This truncation changes only the display. Both components are specified in Sec.~\ref{subsec:si_uncertainty}.
+\begin{table}[!htbp]
+\centering\small
+\renewcommand{\arraystretch}{1.07}
+\caption{Profile coverage at each incidence, using the full bin widths. For Bi$_2$Se$_3$ the axial rows count only bins with all four corners of every pixel above the film horizon.}
+\label{tab:si_profile_coverage}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Angle of incidence & $5^\circ$ & $10^\circ$ & $15^\circ$\\
+\midrule
+\multicolumn{4}{@{}l}{Bi$_2$Se$_3$ (Fig.~\ref{fig:si_bi2se3_both})}\\
+Lower $L_{\mathrm{proj}}$ limit & 1.8 & 3.2 & 4.8\\
+Non-specular bins with fitted pixels / total & 378/381 & 309/339 & 284/291\\
+First axial bin, lower edge in $L$ & 2.01 & 3.43 & 5.08\\
+Axial bins & 250 & 206 & 155\\
+Pixels in these bins & 35,477 & 32,671 & 28,403\\
+Pixels entering the fit & 5,964 & 9,021 & 3,850\\
+\midrule
+\multicolumn{4}{@{}l}{Bi$_2$Te$_3$ (Fig.~\ref{fig:si_bi2te3_both})}\\
+Non-specular bins with fitted pixels / total & 311/456 & 283/402 & 239/354\\
+First axial bin, center in $L$ & 2.43 & 3.19 & 3.19\\
+Axial bins & 223 & 201 & 201\\
+Bins wholly below the film horizon & 0 & 8 & 58\\
+\bottomrule
+\end{tabular*}
+\end{table}
 
-\begin{figure}[!htbp]
+\paragraph{Reading the images and profiles.}
+In Figs.~14, 15, 20 and 22 and Figs.~\ref{fig:si_bi2se3_both} and~\ref{fig:si_bi2te3_both}, each displayed image point is the mean of $12\times12$ detector pixels including background. The logarithmic scale spans 12--200 counts per pixel. Figures~14 and 15 show columns 0--1559. Here we extend the images to column 2999. We use the individual pixels for the profiles. {Orange curves give the calculated counts.}
+
+{The profile scale is linear within $\pm2$ counts per pixel and logarithmic in magnitude beyond. The enlargement in Fig.~22(b) is linear. The bars give counting uncertainties. They omit uncertainty in the background and in the correction for earlier exposures. In Fig.~14(b) the counting variance includes $0.15255^2$ times the variance of the earlier exposure (Sec.~\ref{subsec:si_uncertainty}).}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Coordinates used to select each band and plot the axial profiles. The three angles in each row correspond to the $5^\circ$, $10^\circ$ and $15^\circ$ settings, respectively.}
+\label{tab:si_band_mapping}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Quantity & Bi$_2$Se$_3$ & Bi$_2$Te$_3$\\
+\midrule
+Incidence for mapping & $5.269^\circ$, $10.269^\circ$, $15.268^\circ$ & $5.034^\circ$, $10.021^\circ$, $15.016^\circ$\\
+Wavelength for band positions (\AA) & 1.54190 & 1.541851\\
+$c$ for $(00\ell)$ (\AA) & 28.636 & 30.486516\\
+$\lambda$ for $(00\ell)$ (\AA) & 1.540592925 & 1.540591\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Bi$_2$Se$_3$.}
+As the incidence increases, the film horizon moves to larger $2\theta$. We raise the lower $L_{\mathrm{proj}}$ limits, keeping the bands and upper limits fixed (Tables~\ref{tab:si_ordered_profile_regions} and~\ref{tab:si_profile_coverage}). The last axial bin ends at $2\theta=31.2^\circ$ ($L=9.997$). For the band positions we use Table~\ref{tab:si_band_mapping}. For the horizon we use $5.368^\circ$, $10.361^\circ$ and $15.358^\circ$. In Fig.~13 a ray leaving a tilted interface can pass below this horizon (Sec.~\ref{subsec:si_joined_profile_fit}).
+
+\Needspace{4\baselineskip}
+For each Cu line we sampled $\pm1$ standard deviation horizontally and vertically. We weighted $(-,-)$, $(-,+)$, $(+,-)$ and $(+,+)$ by 0.18672, 0.19886, 0.41555 and 0.19886, respectively.
+\par\begingroup
+For each exposure we fitted the background on a grid centered at column 1453.12 and row 1596.422, interpolating linearly every 50 pixels in radius and $180^\circ$ in azimuth. At $10^\circ$ we subtracted 0.13996 times the earlier Bi$_2$Te$_3$ exposure. Above the film horizon at $15^\circ$ we subtracted 0.23742 times the calculated $5^\circ$ signal shifted by $(-0.343,0.154)$ pixels in column and row.
+
+At $15^\circ$ the exit angle for $(003)$ is $9.26^\circ-15.36^\circ=-6.10^\circ$ in the incidence plane. The calculated intensity there is zero. For the 95 bins below $L=5.08$ we used the measured $5^\circ$ image after background subtraction, with the same shift and a scale of 0.1476 (Sec.~S3.3). Omitting eight reserved pixels and 242 near $(003)$ leaves 6,381 pixels outside the fit. We add the weights of each reused pixel before squaring them to propagate its variance.
+
+The axial bands above the film omit 3, 11 and 3 reserved pixels, 114 and 130 pixels affected by earlier peaks at $10^\circ$ and $15^\circ$, and 150 filled for display in Fig.~10 at $10^\circ$. Of 40 non-specular bins outside the fit, 35 overlap earlier images and five fall outside the selected windows. They include 19,334, 102,833 and 17,998 pixels at the three angles.
+\par\endgroup
+
+\paragraph{Bi$_2$Te$_3$.}
+All four corners of each selected non-specular pixel clear the film. At A on the left $r=4$ band in Fig.~15, $10.0\leq L_{\mathrm{proj}}<10.1$. Averaging 1,644, 1,532 and 1,500 pixels gives 29.62, 17.05 and 12.03 net counts per pixel, respectively.
+
+At $15^\circ$ we extended the calculation using four Cu $K\alpha$ directions for $(00\ell)$ and 25 non-specular bins and two opposite deviations for the remaining weak bins.
+
+We fitted one mixture of crystallite populations and one scale per exposure to 201 regions and an additional 808, 1,089 and 4,111 pixels, respectively. We fixed the background on a grid with knots every 50 pixels and $180^\circ$. At $10^\circ$ a correction from background controls affected 5,381 pixels, including 5,367 in the $(00\ell)$ band. The full plate history is unknown. We used no correction for earlier exposures. Optical scattering may contribute to $(003)$ at $5^\circ$.
+
+\begin{figure}[p]
 \centering
-\includegraphics[width=\linewidth]{figures/profile_construction_guide.pdf}
-\caption{Construction of a finite-region detector profile. (a) A curved band crosses native detector pixels. Teal marks accepted area, with one profile interval darker. (b) The coordinate map straightens the band and retains that interval. Gray lines mark pixel or bin boundaries, and the dashed line marks the trajectory center. (c) Signal and normalization pass through the same overlap and mask weights before their sums are divided. This preserves partial-pixel contributions and gives mean intensity over the accepted area. Measurement and calculation use the same selection.}
-\label{fig:si_profile_construction}
+\includegraphics[width=\linewidth]{figures/bi2se3_both_sides.pdf}
+\caption{Bi$_2$Se$_3$ at (a) $5^\circ$, (b) $10^\circ$ and (c) $15^\circ$ incidence. The strongest axial peak moves from $(003)$ to $(006)$ to $(009)$. The outlines extend the bands in Fig.~14 to both sides. In (b,c) we subtracted the contributions from earlier exposures before averaging (Sec.~S5.2). We plot the left and right profiles one above the other on the same scale. The green $(00\ell)$ region spans both sides. White dashes follow $L_{\mathrm{proj}}=10$ and 16. Dark points give mean net counts per pixel with counting uncertainties. Orange curves show the calculation and blue dashes mark the Bragg positions.}
+\label{fig:si_bi2se3_both}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth]{figures/bi2te3_both_sides.pdf}
+\caption{Bi$_2$Te$_3$ at (a) $5^\circ$, (b) $10^\circ$ and (c) $15^\circ$ incidence. We show the images from Fig.~15 before masking. The outlines mark the left and right sides of the $r=1$, 3 and 4 bands and the central $(00\ell)$ region. White dashes trace $L_{\mathrm{proj}}=10$ and 16. Dark points give mean net counts per pixel with counting uncertainties. Orange curves show the calculation and blue dashes mark the Bragg positions. At $5^\circ$ the measured intensity near $L_{\mathrm{proj}}=4$ on $r=1$ exceeds the calculation on both sides.}
+\label{fig:si_bi2te3_both}
 \end{figure}

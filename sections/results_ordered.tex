@@ -1,64 +1,65 @@
 \section{Ordered Bi\texorpdfstring{$_2$}{2}Se\texorpdfstring{$_3$}{3} and Bi\texorpdfstring{$_2$}{2}Te\texorpdfstring{$_3$}{3} films}
 \label{sec:results_ordered}
 
-\begin{reviewchange}{R01}{Author comment of 2026-10-20: introduce MBE-grown specimens, their quintuple-layer structures and the quantitative detector/profile comparisons.}
-\reviewtext{PFM21-20}{Consolidates the structural introduction around the new atomic drawing.}{Bi$_2$Se$_3$ and Bi$_2$Te$_3$ films grown by molecular beam epitaxy (MBE) provide ordered references for testing the calculated area-detector intensities. Their quintuple layers contain five atomic planes, $X$--Bi--$X$--Bi--$X$, where $X$ is Se or Te, and are separated by van der Waals gaps.\cite{Callaert2019,Steiner2014}}
-
-\reviewtext{PFM21-20}{Uses the author-requested fitted simulation terminology consistently with the comparison captions.}{Figures~\ref{fig:ordered_bi2se3_test} and~\ref{fig:ordered_bi2te3_test} compare measured and simulated images at $5^\circ$ incidence. The measured profiles show reflection positions, line shapes and relative intensities. Orange solid lines show the fitted simulation.}
-\end{reviewchange}
+\par\begingroup
+{Bi$_2$Se$_3$ and Bi$_2$Te$_3$ films grown by molecular beam epitaxy (MBE) provide ordered references for testing the calculated area-detector intensities. Their quintuple layers contain five atomic planes, $X$--Bi--$X$--Bi--$X$, where $X$ is Se or Te, and are separated by van der Waals gaps.}
 
 \begin{figure}[H]
   \centering
-  \reviewfigure{PFM21-20}{Redraws the supplied CIF as a conventional ball-and-stick structure, with an oblique unit cell and an enlarged quintuple-layer view.}{\includegraphics[width=0.96\linewidth]{figures/results_ordered/ordered_layer_structures.pdf}}
+  {\includegraphics[width=0.84\linewidth]{figures/results_ordered/ordered_layer_structures.pdf}}
   \captionsetup{font={small,stretch=1.0}}
-  \caption*{\reviewtext{PFM21-20}{Identifies both views, the cell outline, atom colors and nearest-neighbor sticks while retaining the supplied reference CIF.}{Bi$_2$Se$_3$ from the supplied \texttt{Bi2Se3\_reference.cif} (SI Sec.~S2). (a) Oblique view of three quintuple layers (QL) per repeat $c$, with one hexagonal unit cell outlined among periodic basal copies. (b) Enlarged view of one QL along $a$. \reviewtext{PFM02-01}{Strengthens the species contrast and labels while preserving the CIF geometry and connectivity.}{Dark-blue Bi and gold Se spheres are joined by nearest-neighbor Bi--Se sticks.} Bi$_2$Te$_3$ shares this sequence with Te in place of Se.}}
+  \caption*{{Crystal structure of Bi$_2$Se$_3$. (a) The outline marks one hexagonal cell within the repeated basal lattice. Each repeat along $c$ contains three quintuple layers (QLs). Van der Waals gaps separate the facing Se planes of adjacent QLs.\cite{Callaert2019} (b) The teal brackets link the bottom QL to the enlarged view of its five planes along $a$. {Sticks join nearest-neighbor Bi (dark blue) and Se (gold) atoms.} Bi$_2$Te$_3$ has the same sequence with Te in place of Se.\cite{Steiner2014}}}
 \end{figure}
 
-\begin{reviewchange}{R02}{PFM29-11/26: use parenthesized reflection labels and consistent non-specular versus crystallite-specular terminology.}
-\reviewtext{PFM02-02-motivation}{Motivates coordinate-based region selection from the curved measured features.}{The non-specular features curve across detector rows and columns. To follow the $r=1$, $r=3$ and $r=4$ families defined by Eq.~\eqref{eq:hexagonal_family_index}, we select finite bands in momentum-transfer space and sum the corresponding detector pixels.} \reviewtext{PFM21-21}{Connects the detector pixel to real internal phase transfer, preserving the calibrated map while distinguishing transfer from a reciprocal vector.}{The calibrated position of each pixel center and the scattering point determine its outgoing ray. At the reference incidence and wavelength, sample rotation and refraction give real internal phase vectors $\mathbf k'_i$ and $\mathbf k'_f$. Their difference is $\mathbf q_{\mathrm{int}}=\mathbf k'_f-\mathbf k'_i$. Its component along the substrate normal is $q_{\mathrm{int},z}=\mathbf q_{\mathrm{int}}\cdot\hat{\mathbf n}_s$. Expressing this reciprocal-space height in units of $2\pi/c$ gives}
+For each film we fitted selected regions at $5^\circ$, $10^\circ$ and $15^\circ$ incidence jointly, with one intensity scale per exposure (Figs.~\ref{fig:ordered_bi2se3_test} and~\ref{fig:ordered_bi2te3_test}).
+\par\endgroup
+
+\par\begingroup
+The $r=1$, 3 and 4 features curve across detector rows. To follow each one we map the center of every unmasked pixel back through the film surface (Sec.~\ref{sec:detector_mapping}). The real internal transfer $\mathbf q_{\mathrm{int}}=\mathbf k'_f-\mathbf k'_i$ has a component $q_{\mathrm{int},z}=\mathbf q_{\mathrm{int}}\cdot\hat{\mathbf n}_s$ along the substrate normal. Its height in units of $2\pi/c$ is
 \begin{equation}
-  \reviewtext{PFM21-21}{Uses phase-transfer notation without changing the coordinate values or equation number.}{L_{\mathrm{proj}}=\frac{q_{\mathrm{int},z}c}{2\pi}},
+  {L_{\mathrm{proj}}=\frac{q_{\mathrm{int},z}c}{2\pi}}.
   \label{eq:lproj_detector_mapping}
 \end{equation}
-\reviewtext{PFM21-21}{Distinguishes detector-projected height, intrinsic rod position and integer Bragg order.}{Thus $L_{\mathrm{proj}}$ is a dimensionless height above the substrate plane in reciprocal space. Intrinsic $L$ instead measures position along an individual crystallite's reciprocal rod. For a tilted crystallite, both the basal and rod components project onto the substrate normal, so the two coordinates generally differ. At a Bragg point, $\mathbf q_{\mathrm{int}}=\mathbf G'$, and an aligned crystallite gives $L_{\mathrm{proj}}=\ell$. SI Secs.~S1 and S4 specify the retained geometric and optical map.}
+A tilted crystallite projects both basal and rod components onto $\hat{\mathbf n}_s$, so $L_{\mathrm{proj}}$ can differ from the coordinate $L$ along its rod. At an aligned Bragg point $L_{\mathrm{proj}}=\ell$.
 
-\reviewtext{PFM02-02-regions}{Explains how finite reciprocal-space intervals select the native pixels and retain detector-area normalization.}{The in-plane magnitude $q_{\mathrm{int},R}=(|\mathbf q_{\mathrm{int}}|^2-q_{\mathrm{int},z}^2)^{1/2}$ selects a band around each family. Within that band, successive intervals of width $\Delta L_{\mathrm{proj}}=0.2$ define the profile bins on each detector side. A bin contains the valid native pixels whose mapped centers lie inside both intervals. We sum their measured counts, subtract the sum of the estimated background over the same pixels, and divide by their accepted native-pixel area. The background is a smooth field estimated from detector controls outside protected diffraction regions. Figure~\ref{fig:ordered_profile_extraction} follows this selection from detector coordinates to reciprocal space and the measured profile. SI Sec.~S5 gives the bounds and background procedure.}
+The left $r=4$ band in Fig.~\ref{fig:ordered_bi2se3_test}(a) illustrates how we obtain a profile. The range of in-plane transfer $q_{\mathrm{int},R}=(|\mathbf q_{\mathrm{int}}|^2-q_{\mathrm{int},z}^2)^{1/2}$ sets the edges of the band. Within it, the pixels in a narrow interval of $L_{\mathrm{proj}}$ trace the arc marked A. We subtract the background and average the counts over the unmasked pixels along this arc. The mean gives point A on the profile. Repeating the average at successive heights lets us compare arcs of different lengths (SI Sec.~S5).
 
-The $(00\ell)$ profiles retain the separate coordinate $L=2c\sin\theta/\lambda$, converted from detector $2\theta$. Measured and calculated signals use the same pixel selection and area normalization.
-\end{reviewchange}
+For $(00\ell)$ we average within $|\phi_f|\leq10^\circ$ in intervals of $2\theta$ and convert their centers to $L=2c\sin\theta/\lambda$. We plot the measurements in bins half as wide as the simulated bins. For Bi$_2$Se$_3$ at $15^\circ$ we use the full bin width for both.
+\par\endgroup
 
+\begingroup
+\setlength{\intextsep}{6pt}
 \begin{figure}[H]
   \centering
-  \reviewfigure{PFM02-02-figure}{Shows the actual native-pixel selections, coordinate map, background controls and one reproduced measured profile bin.}{\includegraphics[width=\linewidth]{figures/results_ordered/profile_extraction.pdf}}
-  \captionsetup{font={small,stretch=1.0}}
-  \caption[Extraction of an ordered-film detector profile]{\reviewtext{PFM02-02-caption}{Defines the actual detector-to-reciprocal-space selection and background subtraction illustrated in every panel.}{Extraction of the Bi$_2$Se$_3$ profiles at $5^\circ$ incidence. (a) Measured intensity after background subtraction, with the retained $r=1$, 3 and 4 regions outlined in blue, purple and orange. The dotted line separates detector sides. (b) Native pixel centers from the $r=4$, $+$ region mapped to $q_{\mathrm{int},R}$ and $q_{\mathrm{int},z}$. The right axis expresses the same height as $L_{\mathrm{proj}}$. (c) Estimated background field and the blue centers of the control cells used to fit it. Detector images use $4\times4$-pixel area averages for display. (d) Measured and background sums divided by accepted native-pixel area, shown as a gray dashed line and purple line. Dark points show their difference, including negative values. Green tracks the same 3,216 native pixels in $5.0\leq L_{\mathrm{proj}}<5.2$ through every panel. SI Sec.~S5 gives the count sums for this bin.}}
-  \label{fig:ordered_profile_extraction}
-\end{figure}
-
-\begin{figure}[H]
-  \centering
-  \reviewfigure{PFM21-22-Bi2Se3-figure}{CHANGED: Solid fit lines, a 0.01 display floor, every visible decade and clearer uncertainty display. Detector panels, numerical arrays and selection masks are preserved.}{\includegraphics[width=\linewidth]{figures/results_ordered/bi2se3_comparison.pdf}}
-  \reviewanchor{PFM21-26}{CLOSED: The author closed this comment with no further profile change. Existing numerical values and guides are retained.}
-  \reviewanchor{PFM21-28}{CHANGED: Following the author's clarification under note 27, all family labels are aligned at the right edge of the comparison figures.}
-  \reviewanchor{PFM21-29}{KEPT: The same-source 4-by-4 and 12-by-12 comparison shows display coarsening, with broad features in both views. The latest simulated source is a 12-by-12 overview, so the matched maps are retained. The diagnostic is supplied in the review evidence.}
-  \captionsetup{font={small,stretch=1.0}}
-  \caption[Bi2Se3 detector comparison and selected rod profiles]{\reviewtext{R05}{Author request of 2026-10-20: logarithmic detector colors, concise caption and saved calculated profiles.}{Bi$_2$Se$_3$ at $5^\circ$ incidence. Upper maps compare background-subtracted measurement and simulation as $12\times12$-pixel area averages on a common logarithmic color scale. Below, dark points with counting-error bars are measured profiles. \reviewtext{PFM21-22}{CHANGED: Uses the author-requested caption wording, fitted simulation. The plotted lines and numerical values are unchanged.}{Orange solid lines show the fitted simulation.} \reviewtext{PFM21-24}{CHANGED: The band label identifies counting and background sensitivity, distinct from counting bars; numerical widths are unchanged.}{Gray bands show counting and background sensitivity, and blue dashed lines mark ideal Bragg positions.} \reviewanchor{PFM21-25}{CHANGED: Removed exclusion shading and its legend. Numerical selections and gaps across rejected bins are preserved.} The $-$/\,$+$ panels distinguish detector sides. \reviewcontinuation{PFM21-21}{Their horizontal coordinate is $L_{\mathrm{proj}}$ (Projected $L$).} \reviewtext{PFM21-23}{CHANGED: A display-only floor of 0.01 counts per native-pixel area crops the low ordinate range. Signed observations and selections are unchanged.}{Profiles use logarithmic net counts per native-pixel area, displayed from 0.01 upward.} \reviewanchor{PFM21-27}{CHANGED: Removed the 10^-4 extent and labeled every visible decade. The author follow-up places all r labels at the right edge. Saved values are unchanged.} See SI Secs.~S5 and S8.3.}}
+  {\includegraphics[width=\linewidth]{figures/results_ordered/bi2se3_incidence_profiles.pdf}}
+  {}
+  {}
+  {}
+  \captionsetup{font={footnotesize,stretch=1.0},skip=5pt}
+  \caption[Bi2Se3 detector regions and profiles at three incidence angles]{Bi$_2$Se$_3$ at (a) $5^\circ$, (b) $10^\circ$ and (c) $15^\circ$ incidence. The strongest axial peak moves from $(003)$ to $(006)$ to $(009)$. Each five-minute exposure shows the left non-specular bands and the central $(00\ell)$ sector. White dashes trace $L_{\mathrm{proj}}=10$ and 16. A identifies one $r=4$ bin. Dark points give net counts per pixel with counting errors. Orange curves show the fitted calculation. The axial curves start at $L=5.91$ in (a) and $4.82$ in (b,c), above $(003)$. Blue dashes mark Bragg positions (SI Sec.~S5).}
   \label{fig:ordered_bi2se3_test}
 \end{figure}
+\endgroup
 
 \begin{figure}[H]
   \centering
-  \reviewfigure{PFM21-22-Bi2Te3-figure}{CHANGED: Apply the same profile-display revision to Bi2Te3, preserving detector panels, numerical arrays and selection masks.}{\includegraphics[width=\linewidth]{figures/results_ordered/bi2te3_comparison.pdf}}
-  \captionsetup{font={small,stretch=1.0}}
-  \caption[Bi2Te3 detector comparison and selected rod profiles]{\reviewtext{PFM21-22-Bi2Te3-caption}{PFM21-22/23/24/25/27: apply the same solid-line, display-floor, uncertainty-label and exclusion-display conventions to Bi2Te3.}{Bi$_2$Te$_3$ at $5^\circ$ incidence, using the detector and profile conventions of Fig.~\ref{fig:ordered_bi2se3_test}, with its own detector color limits. The upper maps show measurement after background subtraction and the simulation. Dark markers show measured bins with thin counting-error bars. Orange solid lines show the fitted simulation. Faint gray bands show counting and background sensitivity. Corresponding rows in Figs.~\ref{fig:ordered_bi2se3_test} and~\ref{fig:ordered_bi2te3_test} share intensity and horizontal axes across both materials and detector sides. Different families use different upper ordinate limits. All measured profiles retain their area normalization, without individual family rescaling. Every accepted bin within the displayed intensity range is shown. Blue dashed guides mark the ideal Bragg positions, including $(003)$, $(006)$, and $(009)$. The profiles show the relative measured feature strengths within each image.}}
+  {\includegraphics[width=\linewidth]{figures/results_ordered/bi2te3_incidence_profiles.pdf}}
+  \captionsetup{font={footnotesize,stretch=1.0}}
+  \caption[Bi2Te3 detector regions and profiles at three incidence angles]{Bi$_2$Te$_3$ at (a) $5^\circ$, (b) $10^\circ$ and (c) $15^\circ$ incidence. The strongest axial peak changes from $(003)$ in (a) to $(006)$ in (b). The outlines show the left non-specular bands and the central $(00\ell)$ sector before masking. A identifies one $r=4$ bin. White dashes trace $L_{\mathrm{proj}}=10$ and 16. Dark points show mean net counts per unmasked pixel with counting errors. Orange curves show the fitted calculation. The axial curves start at $L=3.86$ in (a) and $3.90$ in (b,c), above $(003)$. Blue dashes mark Bragg positions.}
   \label{fig:ordered_bi2te3_test}
 \end{figure}
 
 \Needspace{6\baselineskip}
-\begin{reviewchange}{R03}{PFM29-11/26 and author-approved core-versus-tail argument: distinguish model sensitivity from verified robustness or broad-component necessity. Direct transverse profiles and controlled comparisons remain evidence gates.}
-The non-specular peak positions test the indexing and calibrated detector mapping. Selected angular profiles constrain the central orientation population through their widths, after accounting for source spread and finite detector integration. When the Gaussian core dominates and the broad component varies slowly across a profile, its width is mainly sensitive to the Gaussian component.
+\par\begingroup
+The non-specular peak positions test the indexing and calibrated detector mapping. For the in-plane peaks, the azimuthal widths primarily reflect the Gaussian spread in crystallite tilt when the broad component is weak and varies slowly across each peak. We account for the angular spread of the beam and the finite area of each pixel.
 
-The simultaneous $(003)$ and $(006)$ features probe a different part of the orientation distribution. For a specified incident wavevector, the Ewald condition selects different crystallite-normal directions for each $(00\ell)$ order. The Lorentzian component assigns greater weight to large tilts than the Gaussian core and can contribute to both orders in one exposure. Each contribution is specular relative to its own crystallite. A fixed-parameter removal of the broad component tests its contribution to the predicted signal. Comparing against a reoptimized Gaussian-only model tests whether the additional component is required by the measured profiles.
+As we increase the incidence from $5^\circ$ to $10^\circ$ to $15^\circ$, the strongest $(00\ell)$ peak above the film horizon in Fig.~\ref{fig:ordered_bi2se3_test} changes from $(003)$ to $(006)$ to $(009)$. In Bi$_2$Te$_3$, the $(009)$ reflection is particularly weak because its structure factor is small.\cite{Dubroka2017Bi}
 
-Structural information enters through the relative reflection strengths $|F_{hk\ell}|^2$. Once geometry and orientation are constrained, integrated counts from matched reflection regions test those strengths, with one intensity scale for each image. Source and optical weights remain part of the calculation. The transverse $\phi_f$ profile probes angular spreading, while the radial $2\theta$ profile also includes structural and optical intensity variation. Table~\ref{tab:refinement_workflow} and SI Sec.~S8 give the sequence from calibration to this relative-intensity comparison. The profiles shown here describe the measured $5^\circ$ patterns and their associated reflection families.
-\end{reviewchange}
+For a specified incident wavevector, the Ewald condition selects different crystallite-normal directions for each $(00\ell)$ order. The Lorentzian component assigns greater weight to large tilts than the Gaussian core and can contribute to several orders in one exposure.
+
+For each film in Figs.~\ref{fig:ordered_bi2se3_test}, \ref{fig:ordered_bi2te3_test}, \ref{fig:pbi2_polytype_cases} and~\ref{fig:pbi2_case_c}, we reserved the same detector regions when fitting profiles, their individual pixels, a combination of both or all remaining pixels. We also evaluated the previous coefficients on these regions. We chose the fit with the lowest covariance-weighted squared error per reserved pixel. This use of the reserved pixels precludes an independent test on them.
+
+The previous coefficients gave the lowest error for Bi$_2$Se$_3$ and PbI$_2$ Sample~II. For Bi$_2$Te$_3$ the profile fit reduced the error only slightly, from 1.11794 to 1.11777. Fitting the pixels within the profiles gave the lowest error for PbI$_2$ Samples I and III.
+
+Where we measure the background can affect the intensity of a weak peak.\cite{Fenter2006CCD} If the background bands contain intensity from the same arc, we subtract part of the signal. We then need to account for this loss in the calculation,\cite{Shen2024OffSpecular} as we did in Fig.~\ref{fig:radial_streak} (SI Sec.~S3.4).
+\par\endgroup

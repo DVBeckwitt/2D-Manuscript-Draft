@@ -1,0 +1,142 @@
+\Needspace{7\baselineskip}
+\subsection{From the Debye ring to a detector pixel}
+\label{sec:correlated_effects}
+\label{sec:bandwidth_mosaic_cap}
+\label{sec:detector_mapping}
+
+\par\begingroup
+The intensity $I$ is the signal, in counts, accumulated on the detector from the diffracted X-rays during an exposure. We integrate this signal over regions called pixels. A pixel $p$ collects diffracted X-rays from a region of the Ewald sphere [Fig.~\ref{fig:mosaic_ewald_selection}(a)].
+
+Viewed from $\mathbf r_{\mathrm{hit}}$, the four edges of the pixel enclose a solid angle $\Omega_p$. A small area within the pixel subtends a solid angle $d\Omega_f$ about the outgoing direction $\mathbf k_f$. One region of that pixel can subtend a larger solid angle than another of equal area. The X-rays within $d\Omega_f$ contribute $dI$ counts. Integrating the intensity per steradian $dI/d\Omega_f$ over $\Omega_p$ gives the pixel intensity $I_p$,\cite{Gasser2026Lorentz}
+\begin{equation}
+  I_p=\int_{\Omega_p}\frac{dI}{d\Omega_f}\,d\Omega_f .
+  \label{eq:full_pixel_integral_main}
+\end{equation}
+\par\endgroup
+
+\par\begingroup
+{For a given $(hk\ell)$, each diffracted ray along $\hat{\mathbf r}$ corresponds to a point $\mathbf G'=k\hat{\mathbf r}-\mathbf k_i$ on the Ewald sphere [Eq.~\eqref{eq:exit_wavevector}]. Integrating along the Debye ring over the range of azimuths $\gamma$ within $\Omega_p$ sums the intensities of the crystallites contributing to that pixel.}
+
+\setlength{\intextsep}{6pt}
+\begin{figure}[H]
+  \centering
+  \captionsetup{font={footnotesize,stretch=1.0},skip=5pt}
+  {\includegraphics[width=0.95\linewidth,height=0.53\textheight,keepaspectratio]{figures/mosaic/bragg_arc_pixel_overview.pdf}}
+  {}
+  {}
+  \caption[From Ewald selection to the signal in one detector pixel]{(a) We trace the X-rays collected by one pixel back to the orange arc of the Debye ring (teal). Purple shading shows $A_{hk\ell}$ and the blue sector marks $\gamma$. (b) The projected arc crosses $DA$ at $\gamma_-$ and $AB$ at $\gamma_+$. (c) The shaded area gives the pixel intensity from this reflection (SI Sec.~S1.4).}
+  \label{fig:mosaic_ewald_selection}
+\end{figure}
+
+\Needspace{3\baselineskip}
+{As we vary the azimuth $\gamma$ around the ring, the diffracted ray traces a curve $(x'(\gamma),z'(\gamma))$ on the detector.}
+{In Fig.~\ref{fig:mosaic_ewald_selection}(b), the curve enters the pixel through $DA$ and exits through $AB$.} SI Sec.~S1.3 gives the construction for a tilted detector.
+\par\endgroup
+
+\Needspace{6\baselineskip}
+\par\begingroup
+Each $\gamma$ selects a point $\mathbf G'(\gamma)$ whose Bragg-direction density we calculated in the previous section by summing over all contributing crystallites [Eq.~\eqref{eq:bragg_direction_probability}]. Multiplying this density by $|F_{hk\ell}|^2$ gives the intensity per steradian on the Bragg sphere,
+\begin{equation}
+  \frac{dI_{hk\ell}}{d\Omega_G}
+  = |F_{hk\ell}|^2\frac{dP_{hk\ell}}{d\Omega_G}
+  = |F_{hk\ell}|^2 A_{hk\ell}(\alpha_G).
+  \label{eq:bragg_sphere_intensity_main}
+\end{equation}
+\par\endgroup
+
+\Needspace{6\baselineskip}
+\par\begingroup
+{The Lorentz factor $1/(k^2G)$ and the scale $C$ convert the intensity at $\alpha_G(\gamma)$ to the signal per radian of $\gamma$ (SI Sec.~S1.3),}
+\begin{equation}
+  \frac{dI_{\rm arc}}{d\gamma}
+    = \frac{C}{k^2G}
+      \left.\frac{dI_{hk\ell}}{d\Omega_G}\right|_{\mathbf G'(\gamma)}
+    = C\,\frac{|F_{hk\ell}|^2}{k^2G}\,
+       A_{hk\ell}\!\left(\alpha_G(\gamma)\right).
+  \label{eq:selected_arc_intensity_main}
+\end{equation}
+{We fit one scale for the entire measurement, $C=\Phi_{\rm inc}\,g_{\rm det}(2\pi)^3 r_e^2 N_{\rm cell}/V_{\rm cell}$.}
+Here $\Phi_{\rm inc}$ is the incident photon fluence, $g_{\rm det}$ the mean signal recorded per photon reaching the detector, $r_e$ the classical electron radius and $N_{\rm cell}$ the number of illuminated unit cells of volume $V_{\rm cell}$.
+\par\endgroup
+
+\Needspace{6\baselineskip}
+\par\begingroup
+Integrating Eq.~\eqref{eq:selected_arc_intensity_main} from $\gamma_-$ to $\gamma_+$ gives the shaded area in Fig.~\ref{fig:mosaic_ewald_selection}(c). Summing over the arcs within the pixel gives the intensity collected from $(hk\ell)$,
+\begin{equation}
+ I_{hk\ell}(x'_p,z'_p)
+   = C\,\frac{|F_{hk\ell}|^2}{k^2G}
+     \sum_{\text{arcs in }p}\int_{\gamma_-}^{\gamma_+}
+           A_{hk\ell}\!\left(\alpha_G(\gamma)\right)\,d\gamma .
+ \label{eq:pixel_curve_integral_main}
+\end{equation}
+\par\endgroup
+
+\Needspace{9\baselineskip}
+{We sum Eq.~\eqref{eq:pixel_curve_integral_main} over reflections to obtain $I_p$ for our single incident X-ray.} Dividing by the solid angle $\Delta\Omega_p$ subtended by the pixel gives the mean signal per steradian,
+\begin{equation}
+ \left\langle \frac{dI}{d\Omega_f}\right\rangle_p
+ = \frac{I_p}{\Delta\Omega_p},\qquad
+ \Delta\Omega_p=\int_p
+ \frac{|\hat{\mathbf n}_{\rm det}\cdot\hat{\mathbf r}|}{r^2}\,dx'\,dz' .
+ \label{eq:pixel_mean_signal_per_solid_angle}
+\end{equation}
+Here $r$ is the distance from $\mathbf r_{\mathrm{hit}}$ to the detector element $dx'\,dz'$ along $\hat{\mathbf r}$.
+
+To find which crystallites contribute to a pixel, we trace the ray back into the film. Refraction changes only the component of the wavevector normal to the surface. At a Bragg point the real phase vectors inside the film give $\mathbf q_{\mathrm{int}}=\mathbf k'_f-\mathbf k'_i=\mathbf G'$. Taking $|\mathbf k'_f|=|\mathbf k'_i|$ gives us an Ewald sphere, an approximation in an absorbing film (SI Sec.~S4).
+
+For each ray we account for the illuminated volume and the polarization factor for unpolarized X-rays.\cite{Gasser2025Corrections} We also include Fresnel transmission on entry and exit. Both paths contribute to the attenuation,\cite{RobinsonTweet1992} which we average over the film thickness [SI Eq.~(S13)].
+
+\Needspace{0.56\textheight}
+We illustrate a diffraction point A on the $(103)$ Debye ring in Fig.~\ref{fig:ewald_to_detector_mapping}(a). The corresponding ray strikes the detector at the open circle in (b). Tilting the detector moves the same ray's point of incidence nine columns to the right and twelve rows up [Fig.~\ref{fig:ewald_to_detector_mapping}(c)].
+
+\begin{figure}[H]
+  \centering
+  \captionsetup{font={footnotesize,stretch=1.0}}
+  {\includegraphics[width=\linewidth]{figures/geometry/ewald_bragg_to_detector_mapping.pdf}}
+  \caption{(a) We follow one diffracted ray $\mathbf k_f$ at A on the $(103)$ Debye ring (dashed). (b,c) As we tilt the detector about the beam center (triangle), the projected arc shifts and the same ray strikes a different pixel (open circles). {We use one X-ray at $20^\circ$ incidence and a hexagonal lattice with Gaussian mosaic spread $\sigma=3^\circ$ (SI Sec.~S1.4).} We normalize the signal per radian in (a) to its maximum and the $2\times2$ pixel sums in (b,c) to their common maximum.}
+  \label{fig:ewald_to_detector_mapping}
+\end{figure}
+
+\par\begingroup
+{We can now replace our single incident X-ray with a beam of finite size, divergence and wavelength spread. Two transverse coordinates and two angles specify a ray in the phase space of the beam. For each combination $s$ of direction and wavelength $\lambda_s$, we average the pixel intensity over the distribution of beam positions at that direction to obtain $I_{p,s}$.} Since the incident rays are mutually incoherent, we sum their intensities, weighting each by the fraction $w_s$ of the incident fluence it represents,
+\begin{equation}
+ \overline I_p=\sum_s w_s I_{p,s},\qquad \sum_s w_s=1 .
+ \label{eq:beam_averaged_bragg_pixel}
+\end{equation}
+\par\endgroup
+
+\clearpage
+\begin{samepage}
+\subsection{{Specular reflectivity}}
+\label{sec:reflectivity}
+
+\par\begingroup
+At the $5^\circ$ incidence setting, we see the intensity rise sharply as $2\theta$ approaches $1^\circ$ [Fig.~\ref{fig:reflectivity_profile}(a)]. For specular reflection from a plane parallel to the substrate, we would expect $2\theta=2\theta_i$.
+
+We assume that the reflecting interfaces follow the crystallite layers. Since the incident and reflected rays make equal angles with each interface, tilting $\hat{\mathbf n}_c$ by $\alpha$ in the plane of incidence rotates the reflected ray by $2\alpha$. A ray incident at $0.5^\circ$ to the layers therefore reflects at $2\theta=1^\circ$. It leaves the tilted layers but points $4^\circ$ below the film surface.
+\par\endgroup
+\par
+\end{samepage}
+
+\begingroup
+\setlength{\intextsep}{6pt}
+\begin{figure}[H]
+  \centering
+  \captionsetup{font={footnotesize,stretch=1.0},skip=5pt}
+  {\includegraphics[width=\linewidth]{figures/correlated_effects/fig_bi2se3_reflectivity_profile.pdf}}
+  \caption{{Bi$_2$Se$_3$ at $5^\circ$ incidence. (a) Measured net counts (black) and their smooth empirical fit (orange). The synthetic guides illustrate Parratt reflectivity (blue dashes) and kinematic diffraction (purple dots). (b) Enlargement of the teal box. The shading illustrates the crossover between the two regimes.}}
+  \label{fig:reflectivity_profile}
+\end{figure}
+\endgroup
+
+\par\begingroup
+In Fig.~\ref{fig:reflectivity_profile} we allow rays to leave each local interface, neglecting shadowing and further propagation through the film or substrate (SI Sec.~S4.2).
+
+At low angles we calculate the reflectivity $R_{\mathrm P}$ by Parratt recursion,\cite{Parratt1954} including absorption and N\'evot--Croce roughness factors at both interfaces.\cite{NevotCroce1980} At higher angles we use the kinematic diffraction from the finite stack, $R_{\mathrm{kin}}$.
+
+In the physical model we match the two scales for each stack and wavelength and increase $w$ smoothly from zero to one. Across wavelengths the join spans $1.43^\circ$ to $2.45^\circ$ in scattering angle. A pixel can collect rays from both regimes. We average over crystallite orientations and incident rays and fit the full profile on one scale (SI Sec.~S4).
+
+At $2\theta=1.95^\circ$ we measure 274 counts per pixel. Parratt recursion alone gives 633 and kinematic diffraction alone gives 119. Joining the two gives 270.
+\par\endgroup
+
+\clearpage

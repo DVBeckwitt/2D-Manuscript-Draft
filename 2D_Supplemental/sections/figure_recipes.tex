@@ -1,14 +1,14 @@
 \Needspace{10\baselineskip}
-\section{Mosaic distributions and figure settings}
+\section{Mosaicity and the distribution of diffracted intensity}
 \label{sec:si_figure_recipes}
 \label{sec:si_mosaic_distribution}
 
-Normal tilts spread each basal-orientation ring into a band or cap on its Bragg sphere. The distribution of crystallite normals supplies the weights for this average. Figure settings and measured-profile extraction are specified separately below.
+At the purple point in Fig.~7(d), the intensity depends on how many crystallites bring the tip of $\mathbf G'$ into a small solid angle about this direction.
 
-\subsection{Normal distribution and orientation averaging}
-The crystallite-normal tilt $\alpha$ is measured from the substrate normal $\hat{\mathbf n}_s$. The azimuth $\phi$ rotates the tilted crystallite about sample $z$, and the basal angle $\beta$ rotates its lattice about the local normal $\hat{\mathbf n}_c$. \reviewtext{PFM21-07}{Carry the distinct basal and normal-azimuth rotation axes into the SI definition.}{The axes coincide when $\alpha=0$. Tilt carries the $\beta$ axis with $\hat{\mathbf n}_c$, while the $\phi$ axis remains along $\hat{\mathbf n}_s$.} All reciprocal vectors rotate together. The construction figures assign equal statistical weight to opposite normal directions. The directed finite-stack calculation for main-text Fig.~11 is specified separately in Sec.~\ref{subsec:si_joined_profile_fit}.
+\subsection{Crystallites contributing to a given Bragg direction}
+The tilt $\alpha$ of $\hat{\mathbf n}_c$ from $\hat{\mathbf n}_s$ and its azimuth $\phi$ specify the crystallite normal. In Fig.~7, $\hat{\mathbf s}_{\rm sub}$ in (a--c) and $\hat{\mathbf n}_{\rm sub}$ in (e) denote $\hat{\mathbf n}_s$ along sample $z$. We take $0\leq\alpha\leq\pi$ and $0\leq\beta,\phi<2\pi$. {At $\alpha=0$ the axes of $\phi$ and basal rotation $\beta$ coincide. As we tilt the crystallite, the axis of $\beta$ follows $\hat{\mathbf n}_c$ while that of $\phi$ remains along $\hat{\mathbf n}_s$.} All reciprocal vectors rotate together. The angle $\widetilde{\alpha}_G$ between $\hat{\mathbf n}_c$ and $\mathbf G'$ stays fixed, while the angle $\alpha_G$ between $\hat{\mathbf n}_s$ and $\mathbf G'$ can change.
 
-Let $\sigma>0$ be the standard deviation of the unwrapped Gaussian and $\Gamma>0$ the half-width at half-maximum of the unwrapped Lorentzian. The integer $m$ labels periodic copies, and $Z_{\mathrm G}$ and $Z_{\mathrm L}$ are spherical normalization constants. With angles in radians, the wrapped Gaussian and Lorentzian profiles $\omega_{\mathrm G}$ and $\omega_{\mathrm L}$ are\cite{Levy1939Circular}
+In Figs.~6 and~7 we assign equal weight to opposite normals and wrap the Gaussian\cite{Kurz2014WrappedNormal} and Lorentzian\cite{Levy1939Circular} distributions with period $\pi$. In Fig.~13 we distinguish the two senses of a finite stack (Sec.~\ref{subsec:si_joined_profile_fit}). Before wrapping, $\sigma>0$ is the Gaussian standard deviation and $\Gamma>0$ the Lorentzian half-width at half-maximum. With $m$ indexing the periodic copies and $Z_{\mathrm G}$ and $Z_{\mathrm L}$ normalizing the two distributions, we have
 \begin{equation}
 \begin{aligned}
  \omega_{\mathrm G}(\alpha)
@@ -20,15 +20,15 @@ Let $\sigma>0$ be the standard deviation of the unwrapped Gaussian and $\Gamma>0
 \end{aligned}
 \label{eq:si_wrapped_mosaic_components}
 \end{equation}
-The Lorentzian expression is the closed form of the wrapped sum. \reviewtext{PFM21-08}{Preserve the common normal population and distinguish it from a prescribed profile for an individual reciprocal vector.}{Both profiles describe the same crystallite-normal population for every reflection. The Bragg-direction density follows from the orientation average below.}
+The ratio in the second line sums the periodic copies of the Lorentzian. {All reflections share the same distribution of crystallite normals.}
 
-A tilt interval covers spherical area proportional to $\sin\alpha$. The constants $Z_{\mathrm G}$ and $Z_{\mathrm L}$ therefore satisfy
+A given interval $d\alpha$ includes more directions near $\alpha=\pi/2$ than near either pole. It subtends $2\pi\sin\alpha\,d\alpha$ steradians. We therefore obtain $Z_{\mathrm G}$ and $Z_{\mathrm L}$ by integrating the sum and the ratio, respectively, against $\sin\alpha\,d\alpha$ from $0$ to $\pi$, giving
 \begin{equation}
  \int_0^\pi\omega_{\mathrm G}(\alpha)\sin\alpha\,d\alpha
  =\int_0^\pi\omega_{\mathrm L}(\alpha)\sin\alpha\,d\alpha=1.
 \label{eq:si_mosaic_component_normalization}
 \end{equation}
-For Lorentzian fraction $\rho\in[0,1]$, the mixed profile and probability for a normal direction are
+With $\rho\in[0,1]$ the Lorentzian fraction and $\phi$ uniformly distributed, the probability of finding a normal within $\sin\alpha\,d\alpha\,d\phi$ is given by
 \begin{equation}
 \begin{aligned}
  \omega(\alpha)&=(1-\rho)\omega_{\mathrm G}(\alpha)+\rho\omega_{\mathrm L}(\alpha),
@@ -39,30 +39,210 @@ For Lorentzian fraction $\rho\in[0,1]$, the mixed profile and probability for a 
 \label{eq:si_mosaic_orientation_probability}
 \end{equation}
 
-\begin{reviewchange}{PFM26-03-SI}{Replace the implicit angular part of an intensity average by the explicit normalized direction average. Separate the normal probability from the reflection-dependent density and retain one basal average.}
-For a fixed normal, uniform basal rotation with weight $d\beta/(2\pi)$ gives a non-specular ring or a $(00\ell)$ point. Let $\mathbf G'(\alpha,\beta,\phi)$ be the reciprocal vector after the common crystallite rotation, with fixed magnitude $G$. For a trial unit direction $\hat{\mathbf u}$ at polar angle $\alpha_G$, the spherical delta function $\delta_\Omega(\hat{\mathbf u},\hat{\mathbf v})$ selects $\hat{\mathbf u}=\hat{\mathbf v}$ and has unit integral over $d\Omega_G$. The Bragg-direction probability per solid angle is
+\par\begingroup
+%
+%
+Equation~\eqref{eq:si_mosaic_orientation_probability} gives the distribution of crystallite normals. With the normal fixed, varying $\beta$ leaves the $(003)$ direction unchanged. For $(103)$ the tip of $\mathbf G'$ traces a ring. We therefore need to find how much of each ring falls within a small solid angle about the purple point in Fig.~7(d).
+
+\Needspace{16\baselineskip}
+We first hold the tilt $\alpha$ fixed and follow the tip of $\mathbf G'$ around the ring in Fig.~7(a). In units of $G$ the purple point in Fig.~7(d) is at height $u_G=\cos\alpha_G$ along $\hat{\mathbf n}_s$. The ring center is at $c_Gu_n$, where $c_G=G_z/G=\cos\widetilde{\alpha}_G$ and $u_n=\cos\alpha$. Measuring the basal rotation $\Delta\beta$ from the top of the ring, we reach the selected height when
+\begin{subequations}\label{eq:si_mosaic_intensity_average}
 \begin{equation}
- A_{hk\ell}(\alpha_G)=\int dP_{\mathrm{normal}}
- \left[\frac{1}{2\pi}\int_0^{2\pi}
- \delta_\Omega\!\left(\hat{\mathbf u},
- \frac{\mathbf G'(\alpha,\beta,\phi)}{G}\right)d\beta\right].
- \label{eq:si_mosaic_intensity_average}
+ u_G=c_Gu_n+\sin\widetilde{\alpha}_G\sin\alpha\cos\Delta\beta .
+ \label{eq:si_mosaic_ring_average}
 \end{equation}
-The normal integral covers $0\leq\alpha\leq\pi$ and $0\leq\phi<2\pi$ with the probability in Eq.~\eqref{eq:si_mosaic_orientation_probability}. The bracket is the normalized basal ring. Averaging it over the normals gives the bands and caps in main-text Fig.~7(c). Azimuthal symmetry makes the result a function of $\alpha_G$ alone. Integrating the spherical delta over $d\Omega_G$ gives $\int A_{hk\ell}\,d\Omega_G=1$.
+In one basal rotation the tip passes through each intermediate height twice, once going down and once coming up. At each crossing one azimuth $\phi$ brings the tip to the purple point. The filled and open normals in Fig.~7(e) show one such pair.
 
-For positive $(00\ell)$, the reciprocal vector follows the normal and $A_{00\ell}(\alpha_G)=\omega(\alpha_G)/(2\pi)$. For non-specular reflections, the basal ring produces a reflection-dependent density from the same normal population. The isotropic limit $\omega=1/2$ gives $A_{hk\ell}=1/(4\pi)$ for every reflection. Ewald selection and the pixel boundary then select contributions from this density, as described in Sec.~\ref{subsec:si_pixel_acceptance}.
-\end{reviewchange}
+Where the height changes slowly with $\beta$, more crystallites contribute to a band of height $|du_G|$. The two crossings each span $|d\beta|$. Uniform $\phi$ distributes their combined fraction $2|d\beta|/(2\pi)$ over the band of solid angle $2\pi|du_G|$. Dividing by this solid angle and differentiating Eq.~\eqref{eq:si_mosaic_ring_average} gives
+\[
+ \frac{2|d\beta|/(2\pi)}{2\pi|du_G|}
+ =\frac{1}{2\pi^2|du_G/d\beta|},\qquad
+ \left|\frac{du_G}{d\beta}\right|
+ =\sqrt{\sin^2\widetilde{\alpha}_G\sin^2\alpha-(u_G-c_Gu_n)^2}.
+\]
+We sum over the tilts for which the ring reaches $u_G$. The two crossings coincide at the limiting tilts, where the square root vanishes,
+\[
+ \alpha_{\min}=|\alpha_G-\widetilde{\alpha}_G|,\qquad
+ \alpha_{\max}=\arccos[\cos(\alpha_G+\widetilde{\alpha}_G)].
+\]
+The upper limit is simply $\alpha_G+\widetilde{\alpha}_G$ when this sum is at most $\pi$. Weighting each tilt by $\omega(\alpha)\sin\alpha\,d\alpha$ [Eq.~\eqref{eq:si_mosaic_orientation_probability}] gives the fraction of crystallites per steradian at $\mathbf G'/G$,
+\begin{equation}
+ A_{hk\ell}(\alpha_G)=\frac{1}{2\pi^2}
+ \int_{\alpha_{\min}}^{\alpha_{\max}}
+ \frac{\omega(\alpha)\sin\alpha\,d\alpha}
+ {\sqrt{\sin^2\widetilde{\alpha}_G\sin^2\alpha-(u_G-c_Gu_n)^2}} .
+ \label{eq:si_mosaic_tilt_average}
+\end{equation}
+Thus $dP_{hk\ell}=A_{hk\ell}(\alpha_G)\,d\Omega_G$ [main-text Eq.~(11)]. Over the sphere we count one full basal rotation for each normal, so $\int A_{hk\ell}\,d\Omega_G=1$.
 
-\subsection{Figure parameters and display settings}
+To evaluate Eq.~\eqref{eq:si_mosaic_tilt_average} we complete the square in $u_n=\cos\alpha$. With $P=\sin\widetilde{\alpha}_G\sin\alpha_G$,
+\[
+ \sin^2\widetilde{\alpha}_G\sin^2\alpha-(u_G-c_Gu_n)^2
+ =P^2-(u_n-c_Gu_G)^2.
+\]
+Since $du_n=-\sin\alpha\,d\alpha$, we reverse the limits and integrate from $c_Gu_G-P$ to $c_Gu_G+P$. For $P>0$ we set
+\[
+ u_n=c_Gu_G-P\cos y,\qquad du_n=P\sin y\,dy,\qquad 0\leq y\leq\pi .
+\]
+The square root is now $P\sin y$ and cancels the same factor in $du_n$, giving
+\begin{equation}
+ A_{hk\ell}(\alpha_G)=\frac{1}{2\pi^2}
+ \int_0^\pi\omega\!\left(\arccos[c_Gu_G-P\cos y]\right)dy .
+ \label{eq:si_mosaic_cone_average}
+\end{equation}
+\end{subequations}
+In Fig.~7(e) we measure $\psi_G$ about $\hat{\mathbf u}=\mathbf G'/G$ from the smallest tilt. Since $y$ starts at the largest tilt, $\psi_G=\pi-y$ on this half of the circle.
 
-The schematics isolate how geometry and orientation change the scattering pattern. The following settings specify their physical construction and the separate intensity-to-color conversions.
+For an isotropic powder $\omega=1/2$ gives $A_{hk\ell}=1/(4\pi)$. For $P=0$ all contributing normals have the same tilt $\alpha=\arccos(c_Gu_G)$ and $A_{hk\ell}=\omega(\alpha)/(2\pi)$. In particular, every basal rotation contributes to positive $(00\ell)$ at $\alpha=\alpha_G$.
+\par\endgroup
 
-\paragraph{Mosaic construction.}
-The Gaussian construction ($\rho=0$) uses schematic reciprocal-space radii 1.00 for $(hk\ell)$ and 1.40 for $(00\ell)$. Panel (a) pairs one tilted platelet and its already $\beta$-averaged ring with the reciprocal-space tilt construction below. Panel (b) pairs three equally spaced azimuthal snapshots with their reciprocal-space rings below. Each ring is raised along its normal for clarity, with platelet and ring drawn at independent scales. Both undergo the same rotation about sample $z$. The $\alpha$ arc joins sample $z$ to the normal. Dashed initial and solid current normals share a pivot. Horizontal $\phi$ arcs follow their tips about sample $z$. The lower view in (a) compares the tilted ring and axial point with the gray untilted reference. Each ring in (b) retains the full $\beta$ average, and the axial point traces the teal circle. The examples illustrate a continuous ensemble. Equal opacity and the thicker ring tracking (a) carry no probability weight. The reciprocal-space views in (a--c) show only the upper hemisphere.
+\subsection{From a tilted crystallite to a point on the Debye ring}
 
-Panel (c) displays the continuous Bragg-direction density, with black labels and leaders identifying the cap and band. Where visible surfaces overlap, the larger front- or back-surface value is shown. The density integrates to one over the full sphere, with half in each hemisphere. Gold and teal identify the reflections. For density $A$ in sr$^{-1}$, both colors use the dimensionless color coordinate $t=\ln(1+A/0.05)/\ln(1+25/0.05)$ and are mixed with white using fraction $0.94t$. The display hides values below $10^{-4}$ sr$^{-1}$ and leaves the density unchanged. The dashed neutral ring marks the rear surface.
+Tilting one crystallite carries the ring and the $(00\ell)$ point together [Fig.~7(a)]. Each ring in (b) includes all $\beta$ at one $\phi$. As we vary $\phi$ the rings overlap and the point traces a circle. Averaging over the tilts gives the band and cap in (c).
 
-\Needspace{10\baselineskip}
-\subsection{Measured Bi\texorpdfstring{$_2$}{2}Se\texorpdfstring{$_3$}{3} transverse profile}
+For this illustration we used a Gaussian ($\rho=0$) and Bragg radii of 1.00 and 1.40, respectively. We displaced the upper ring along the normal and drew it to a different scale from the platelet. Of the three equally spaced azimuths in (b), the thick ring identifies the one in (a). Line width and opacity carry no weight in (a,b).
+
+Each upper hemisphere in (c) contains half the weight. Where surfaces overlap we show the greater density $A$ in sr$^{-1}$. We mix a fraction $0.94\ln(1+A/0.05)/\ln(1+25/0.05)$ of each color with white, omitting $A<10^{-4}$~sr$^{-1}$ only from the display.
+
+We chose $\hat{\mathbf u}=(0,-G_R/G,G_z/G)$ on the gold band. With $k/G=2.5$ and $\mathbf k_i/G=\sqrt{(k/G)^2-1/4}\,\hat{\mathbf x}-\hat{\mathbf u}/2$ we have $|\mathbf k_i+\mathbf G'|=k$. The Ewald sphere therefore passes through this point in (d). The outgoing vectors run from $-\mathbf k_i/G$ to the rim of the Debye cone.
+
+\paragraph{Two crystallites contributing at the same tilt.}
+In Fig.~7(e) the two normals at $\alpha=36^\circ$ lie on opposite sides of the plane containing $\hat{\mathbf u}$ and $\hat{\mathbf n}_{\rm sub}$. Each gives a different pair $(\beta(\alpha),\phi(\alpha))$ for this same $\hat{\mathbf u}$. Here $\alpha_G=\widetilde{\alpha}_G=50^\circ$.
+
+To distinguish the two crossings in Eq.~\eqref{eq:si_mosaic_ring_average} we use the triple product $Y=(\hat{\mathbf u}\times\hat{\mathbf n}_c)\cdot\hat{\mathbf n}_{\rm sub}=-P\sin\psi_G$. Its magnitude is $|du_G/d\beta|$ in Eq.~\eqref{eq:si_mosaic_tilt_average}. Its sign tells us on which side of the plane the normal lies,
+\[
+ Y_\pm=\mp\sqrt{(1-c_G^2)(1-u_G^2)-(u_n-c_Gu_G)^2},
+\]
+where the upper sign corresponds to $0<\psi_G<\pi$ for a right-handed rotation about $\hat{\mathbf u}$.
+
+In the basal plane we measure $\Delta\beta$ between the projections of $\hat{\mathbf n}_{\rm sub}$ and $\hat{\mathbf u}$, starting at the top of the ring. In the substrate plane we measure $\Delta\phi$ from the projection of $\hat{\mathbf u}$ to that of $\hat{\mathbf n}_c$. The signed cross product $Y_\pm$ and the dot product of each pair fix the quadrant,
+\[
+ \Delta\beta_\pm(\alpha)=\operatorname{atan2}(Y_\pm,u_G-c_Gu_n),\qquad
+ \Delta\phi_\pm(\alpha)=\operatorname{atan2}(Y_\pm,c_G-u_Gu_n).
+\]
+In Fig.~7(e), $\Delta\beta=\Delta\phi=-74.18^\circ$ for the filled normal and $+74.18^\circ$ for the open one. Adding the respective reference angles gives $\beta,\phi$ modulo $2\pi$. The two solutions coincide at $Y=0$ unless a projection vanishes, leaving its azimuth undefined.
+
+\Needspace{8\baselineskip}
+\paragraph{Selecting the $(006)$ reflection.}
+For one ray at $\theta_i=\theta_{006}$ in Fig.~9, untilted layers diffract at $(006)$. Neglecting refraction, $\theta_{00\ell}=\arcsin[\ell\lambda/(2c)]$. With $\lambda=1.54190126$~\AA\ and $c=28.636$~\AA\ for Bi$_2$Se$_3$, $\theta_{006}=9.296^\circ$. Each ring comes closest to $\hat{\mathbf n}_s$ in the plane of incidence, where $\alpha_{\min}=|\theta_{00\ell}-\theta_i|$. Even here the $(003)$ ray leaves just below the horizon at $2\theta_{003}-\theta_i=-0.031^\circ$.
+
+To show the tails we used $\sigma=1.15^\circ$, $\Gamma=3.00^\circ$ and $\rho=0.75$. The $27^\circ$ caps in (a) are shaded as $\sqrt{\omega(\alpha)/\omega(0)}$. In (b) we enlarged the horizontal scale eightfold. Teal and lavender give the Gaussian and Lorentzian contributions to $\omega(\alpha)/\omega(0)$. The percentages exclude the structure factor and detector acceptance.
+
+\Needspace{7\baselineskip}
+\subsection{The \texorpdfstring{$(003)$}{(003)} arc and the radial streaks in Bi\texorpdfstring{$_2$}{2}Se\texorpdfstring{$_3$}{3}}
 \label{subsec:si_measured_transverse_profile}
-The $(003)$ azimuthal profile measures transverse spreading within a fixed scattering-angle band. At $5^\circ$ incidence, the selected region is $9.1^\circ\leq2\theta\leq9.6^\circ$ and $-8^\circ\leq\phi_f\leq6^\circ$. After subtracting the recorded dark pedestal of $12.418$ counts/pixel, intensity is averaged over accepted native-pixel area in $0.5^\circ$ bins of $\phi_f$. Images retain native proportions. For intensity $I$ in counts/pixel, the overview and detail display weak and strong features using the inverse-hyperbolic-sine transformations $\operatorname{asinh}(I/10)$ and $\operatorname{asinh}(I/100)$, with color limits 20--800 and 0--90000, respectively. The profiles use the counts before these display transformations.
+We can follow the intensity about $(003)$ in two directions. Along the Debye ring we vary $\phi_f$ at nearly constant $2\theta$ [Fig.~8(b)]. Along the radial streak we vary $2\theta$ near the plane of incidence [Fig.~10(b)].
+
+At $5^\circ$ incidence we selected $9.1^\circ\leq2\theta\leq9.6^\circ$ and $-8^\circ\leq\phi_f\leq6^\circ$ for the arc. We subtracted the recorded dark level of $12.418$ counts per pixel and averaged over the accepted detector area in $0.5^\circ$ bins of $\phi_f$.
+
+As we increase the incidence from $5^\circ$ to $10^\circ$ to $15^\circ$, the most pronounced radial streak shifts from $(003)$ to $(006)$ to $(009)$. We recorded the three five-minute exposures on 1 August 2024. A separate scan of the direct beam and five axial orders placed these peaks at $9.26^\circ$, $18.59^\circ$ and $28.04^\circ$ in $2\theta$.
+
+To see which layer tilts contribute, we resolve $\mathbf Q$ in the plane of incidence [Fig.~10(c)]. We take $Q_\parallel$ along the projection of $\mathbf k_i$ onto the substrate and $Q_z$ along $\hat{\mathbf n}_s$. For $\lambda=1.5418$~\AA\ and $c=28.636$~\AA, we have
+\[
+ Q_\parallel=k[\cos(2\theta-\theta_i)-\cos\theta_i],\qquad
+ Q_z=k[\sin(2\theta-\theta_i)+\sin\theta_i],\qquad
+ G_z=2\pi\ell/c .
+\]
+The Bragg arcs have radii $2\pi\ell/c$. Each Ewald section crosses the untilted rod at $Q_z=2k\sin\theta_i$. We enlarged the horizontal scale by a factor of 2.8.
+
+The layer normal has one direction along a given rod. As we follow the Ewald section, the tilt varies as $|\theta-\theta_i|$. We sample the greatest density of normals at $2\theta=2\theta_i$, closest to $(003)$, $(006)$ and $(009)$ in turn.
+
+The shading in Fig.~10(c) gives $\omega(|\theta-\theta_i|)/\omega(0)$. For this illustration we weighted opposite normals equally in Eq.~\eqref{eq:si_mosaic_orientation_probability} and used $\sigma=1.15^\circ$, $\Gamma=0.30^\circ$ and $\rho=0.21167$ from the earlier single-length $5^\circ$ fit. Section~\ref{subsec:si_joined_profile_fit} gives the separate joint fit for Fig.~13.
+
+In the plane of incidence the three strongest wings sample tilts below $0.61^\circ$, where the relative density exceeds $60\%$. The other six sample tilts above $4.39^\circ$, where it falls below $0.23\%$. Including $|\Delta\phi_f|\leq1^\circ$ (Sec.~S3.4) lowers the minimum for the first three to $39.4\%$ and leaves the maximum for the other six unchanged.
+
+\Needspace{8\baselineskip}
+\paragraph{Intensity on the high-angle side of each peak.}
+We measured the mean contrast from $0.75^\circ$ to $1.75^\circ$ above each Bragg position in $2\theta$ [gold intervals in Fig.~\ref{fig:si_measured_wings}]. For weak signals the choice of background can appreciably change the integrated intensity.\cite{Fenter2006CCD} In each detector row we subtracted the mean of two bands $3^\circ$--$5^\circ$ to either side of the plane of incidence. We averaged the signed differences within $\pm1^\circ$ of this plane.
+
+The same wing remained strongest at each incidence when we moved the background bands by $\pm1^\circ$ and varied the subtraction of the earlier exposure (Table~\ref{tab:si_wing_contrast}).
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=.98\linewidth]{figures/bi2se3_measured_profiles.pdf}
+\caption{Measured Bi$_2$Se$_3$ profiles after subtraction. Each point gives the mean contrast in one detector row. Lines join adjacent rows. The gold intervals mark the high-angle wings. The vertical scale differs for each order.}
+\label{fig:si_measured_wings}
+\end{figure}
+
+\paragraph{Residual intensity from earlier exposures.}
+At $10^\circ$ the plate retained an image of the earlier Bi$_2$Te$_3$ scan. At $15^\circ$ it retained the $5^\circ$ Bi$_2$Se$_3$ exposure. We found no matching image at $5^\circ$. We shifted each earlier image by cubic interpolation and subtracted $gS$, where $S$ is the shifted intensity. The scale $g$ and the shifts in columns and rows were $(0.1450,-0.290,0.191)$ at $10^\circ$ and $(0.1476,-0.343,0.154)$ at $15^\circ$.
+
+\Needspace{5\baselineskip}
+Increasing $g$ to remove the brightest spots deepened the negative rims around them. Where $S$ exceeded 12000 counts per pixel, we set $H=S-12000$ and subtracted an additional
+\[
+ gH\left[-0.03462+0.05819\,\frac{H}{60000}
+ -\frac{0.09269\,\delta_x^2 S+0.02181\,\delta_y^2 S+0.03366\,\delta_x S+0.00199\,\delta_y S}{S}\right].
+\]
+Here $\delta$ and $\delta^2$ denote centered first and second differences over adjacent columns $x$ or rows $y$. We fitted both spots together against local quadratic ($10^\circ$) and planar ($15^\circ$) backgrounds, alternating $2\times2$ pixel blocks for fitting and checking. The expression includes the $36\%$ of the fitted correction we applied. Larger corrections deepened a negative residual at $15^\circ$. The correction affected 38 and 46 pixels, respectively, all outside the wings.
+
+At $15^\circ$ the mean contrast within $0.14^\circ$ of $(003)$ changes from $376$ counts per pixel with the shape correction to $-714$ with the alternate scale and shifts $(0.1700,-0.189,0.311)$. This sensitivity precludes a peak-height comparison with $(006)$.
+
+\Needspace{7\baselineskip}
+\paragraph{Display of the measured images.}
+We calculated the profiles before smoothing or rescaling the images. In Fig.~8 we retained the detector proportions and used $\operatorname{asinh}(I/10)$ for the overview and $\operatorname{asinh}(I/100)$ for the detail, with limits of 20--800 and 0--90000 counts per pixel, respectively.
+
+In Fig.~10(b) we used background bands $7^\circ$--$9^\circ$ from the plane of incidence. For display at $10^\circ$ we shifted the earlier Bi$_2$Te$_3$ $(003)$ image by $(0.287,-0.057)$ pixel in columns and rows at fixed scale, tapering the shift to zero over radii 3--5 pixels. We fitted the shift against a quadratic background outside $\pm0.28^\circ$ of Bi$_2$Se$_3$ $(003)$. For display only, we interpolated on the low-angle side of $(006)$ at $10^\circ$ and across $(003)$ at $15^\circ$. We held the measured boundaries fixed and averaged the four neighbors in $\operatorname{asinh}(I/7)$. Neither region entered the fit. We used Gaussian smoothing ($\sigma=0.8$ pixel) and bilinear interpolation. The $\operatorname{asinh}(I/7)$ scale spans $-200$ to $10^5$ counts per pixel. Blue denotes negative values. We smoothed the colors with a Gaussian of width $\sigma=1/120$ of the image width.
+
+\Needspace{9\baselineskip}
+\subsection{Mosaic weighting of axial scattering in Bi\texorpdfstring{$_2$}{2}Se\texorpdfstring{$_3$}{3}}
+At one incidence we can observe several finite-thickness fringes if the mosaic spread includes the tilt required for each fringe. Wingert et al.\ observed this effect in a Cr film.\cite{Wingert2020Cr} For 11 repeats the minima near $(003)$ are $0.28^\circ$ apart in $2\theta$ [Fig.~\ref{fig:si_fringe_visibility}, top]. In the plane of incidence the angle between the corresponding layer normals is only $0.14^\circ$.
+
+Mosaicity determines the weight of each of these orientations. The number of coherent repeats determines where the minima fall. When the thickness varies, a minimum for one stack falls at an angle where other stacks still scatter [Fig.~\ref{fig:si_fringe_visibility}, bottom]. Morelh\~ao et al.\ averaged intensities over different numbers of quintuple layers in Bi$_2$Te$_3$ films.\cite{Morelhao2017Bi2Te3}
+
+For an axial reflection the layer normal lies along $\mathbf Q$ or opposite to it. Measuring the detector azimuth $\Delta\phi_f$ from the specular direction, we obtain the tilt for the first orientation by projecting $\mathbf Q/|\mathbf Q|$ onto $\hat{\mathbf n}_s$,
+\[
+ \cos\alpha=\sin\theta_i\sin\theta+\cos\theta_i\cos\theta\cos\Delta\phi_f.
+\]
+In the plane of incidence, $\Delta\phi_f=0$ and $\alpha=|\theta-\theta_i|$. The opposite normal has tilt $\pi-\alpha$. For a stack of $N$ repeats of length $c$ with termination $t$, reversing the normal changes the sign of the component of the internal phase transfer along that normal. We denote the two squared amplitudes by $S_{Nt,+}$ and $S_{Nt,-}$ [Eqs.~\eqref{eq:si_finite_stack_amplitude} and~\eqref{eq:si_internal_phase_coordinate}].
+
+We weight each squared amplitude by the density of normals $D_j=\omega_j^d/(2\pi)$ for its orientation and mosaic component $j$ [Eq.~\eqref{eq:si_directed_normal_components}]. Let $w_{Ntj}$ be the fitted joint probability of length $Nc$, termination $t$ and component $j$. Before averaging over the beam and integrating over a pixel, we sum
+\[
+ \sum_{N,t,j}w_{Ntj}\left[S_{Nt,+}D_j(\alpha)+S_{Nt,-}D_j(\pi-\alpha)\right].
+\]
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{figures/bi2se3_fringe_visibility.pdf}
+\caption{Bi$_2$Se$_3$ intensity per pixel area for one ray at $1.54059$~\AA. Averaging over the fitted distribution of coherent thicknesses (bottom) fills the minima seen for 11 repeats (top). Both rows use the same mosaic, exposure scales and $\operatorname{asinh}(I/7)$ scale from 0 to $10^5$. In Fig.~10(a) we also average over the beam and integrate over each pixel.}
+\label{fig:si_fringe_visibility}
+\end{figure}
+
+\paragraph{Comparison with the nine measured regions in Fig.~10.}
+To compare the calculation with Fig.~10(b), we centered each order on its strongest exposure and fitted 32,440 signed pixels before smoothing, excluding the two residual regions. Where the background bands include scattering from the film, subtracting their mean removes some of the signal. Shen et al.\ accounted for this loss in calculating liquid-surface scattering.\cite[SI Sec.~S8]{Shen2024OffSpecular} We used the same bands, Gaussian smoothing and bilinear resampling for the measurement and calculation (Sec.~S3.3).
+
+We gave each of the nine regions equal weight and used one scale per exposure. For each pixel we took the difference $u$ between measured and calculated $\operatorname{asinh}(I/7)$, with $I$ in counts per pixel. We minimized the average of the nine regional means of $\sqrt{1+u^2}-1$. For small differences this quantity varies as $u^2/2$. For large differences it grows nearly linearly.
+
+For the August exposures we used mean incidence angles of $5.368^\circ$, $10.361^\circ$ and $15.358^\circ$, $c=28.639$~\AA\ and termination cut 2 (Sec.~\ref{subsec:si_joined_profile_fit}). We averaged over the Cu doublet ($0.7\%$ fractional FWHM per line), beam position and direction, and each $100~\mu$m pixel. Of the stacks with 4 to 32 coherent repeats, 11 gave the smallest discrepancy ($31.5$~nm, $\sigma=1.33^\circ$), only $0.12\%$ below that for 10.
+
+Allowing a Gaussian distribution over these integers gave a mean of 8.39 repeats ($24.0$~nm) and a standard deviation of 2.96 repeats ($8.5$~nm). We used the resulting directed mosaic ($\sigma=1.34^\circ$, $\Gamma=0.10^\circ$, Lorentzian fraction 0.295) in both rows of Fig.~\ref{fig:si_fringe_visibility}.
+
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Mean contrast in the strongest high-angle wing at each incidence, in counts per pixel. The range gives the measured means as we varied the subtractions in Sec.~\ref{subsec:si_measured_transverse_profile}. The calculation includes beam averaging and pixel integration.}
+\label{tab:si_wing_contrast}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ccrrr@{}}
+\toprule
+Incidence & Reflection & Measured & Range after subtraction & Calculated\\
+\midrule
+$5^\circ$  & $(003)$ & 141.2 & 134.3--143.5 & 77.8\\
+$10^\circ$ & $(006)$ & 293.7 & 285.3--295.8 & 188.6\\
+$15^\circ$ & $(009)$ & 10.6 & 10.3--10.8 & 1.8\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Averaging over thicknesses fills the minima but improves the fit by only $0.7\%$. We underestimate all three wings (Table~\ref{tab:si_wing_contrast}). This distribution is illustrative. The coherent thickness may differ from the film thickness.\cite{Miller2022Laue}
+
+\Needspace{13\baselineskip}
+\paragraph{Contributions above $(003)$ in Fig.~13.}
+The separate fit in Fig.~13 uses a mean incidence of $5.38559^\circ$ at the $5^\circ$ setting and $c=28.50$~\AA\ (Sec.~\ref{subsec:si_joined_profile_fit}). Near $(003)$, stacks of 10, 13 and 16 repeats then give fringe spacings of approximately $0.31^\circ$, $0.24^\circ$ and $0.19^\circ$ in $2\theta$.
+
+To determine how much each population contributes above $(003)$, we summed its fitted intensity from $10.1^\circ$ to $15^\circ$ in Fig.~\ref{fig:si_fringe_profiles}, weighting each bin by the detector area it samples. In the order listed in Sec.~\ref{subsec:si_joined_profile_fit}, the three Gaussian components account for 27.71\%, 47.04\% and 21.17\% of these counts. The Lorentzian component supplies the remaining 4.08\%.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.97\linewidth]{figures/bi2se3_joint_components.pdf}
+\caption{Contributions to the Bi$_2$Se$_3$ fit in Fig.~13. (a) Each curve includes the fitted weight of one population. The legend gives the number of coherent repeats and the Gaussian standard deviation (G) or Lorentzian half-width (L). (b) Fraction of the calculated intensity in each bin from each population.}
+\label{fig:si_fringe_profiles}
+\end{figure}

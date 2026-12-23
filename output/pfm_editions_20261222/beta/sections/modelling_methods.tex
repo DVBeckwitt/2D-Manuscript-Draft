@@ -1,0 +1,149 @@
+\section{Diffraction Model}
+\label{sec:diffraction_model}
+\par\begingroup
+We can begin our model with a single X-ray of incident wavevector $\mathbf{k}_i$ and wavelength $\lambda$, and we can introduce complications incrementally. Crystallite orientations distribute the scattered intensity, decorating the Ewald sphere wherever the elastic scattering condition is satisfied. The diffracted X-rays travel to the detector with wavevectors $\mathbf{k}_f$.
+\par\endgroup
+
+\subsection{Scattering and detector geometry}
+\label{sec:scattering_detector_geometry}
+\par\begingroup
+For an interplanar spacing $d$, we use Bragg's law, $2d\sin\theta=n\lambda$, where $\theta$ is the angle between the incident ray and the reflecting planes and $n$ is the diffraction order. With our single $\mathbf{k}_i$ and wavelength $\lambda$, we need to know $\theta$ to excite the reflection. We design the experiment so that rotating the sample on a goniometer brings the planes to this angle. The axis alignment and sample mounting determine the actual incidence.
+
+\Needspace{6\baselineskip}
+Momentum is transferred to the sample upon incidence. Assuming the associated recoil energy is negligible (elastic scattering), we obtain outgoing rays in different directions with the same wavevector magnitude $k$ as the incident ray,
+\par\endgroup
+\begin{equation}
+  k=|\mathbf{k}_i|=|\mathbf{k}_f|=\frac{2\pi}{\lambda}.
+  \label{eq:elastic_scattering}
+\end{equation}
+The wavevector transfer is
+\begin{equation}
+  \mathbf Q=\mathbf{k}_f-\mathbf{k}_i.
+  \label{eq:momentum_transfer}
+\end{equation}
+\Needspace{5\baselineskip}
+Since Bragg reflections occur when the spatial periodicities of the scattering phase and the crystal are commensurate, we require $\mathbf Q=\mathbf G_{hk\ell}$, so the outgoing wavevector is
+\begin{equation}
+  \mathbf{k}_f=\mathbf{k}_i+\mathbf G_{hk\ell},
+  \label{eq:exit_wavevector}
+\end{equation}
+where $\mathbf G_{hk\ell}$ is the reciprocal-lattice vector defined by the reference crystallite's reciprocal basis vectors $\mathbf a^{*}$, $\mathbf b^{*}$ and $\mathbf c^{*}$, which include the factor $2\pi$,
+\begin{equation}
+  \mathbf G_{hk\ell}=h\mathbf a^{*}+k\mathbf b^{*}+\ell\mathbf c^{*}.
+  \label{eq:bragg_matching}
+\end{equation}
+\Needspace{5\baselineskip}
+\par\begingroup
+Figure~\ref{fig:intro_2x3}(g) illustrates how the reciprocal-lattice point on the Ewald sphere determines the outgoing direction of $\mathbf{k}_f$ [Eq.~\eqref{eq:exit_wavevector}].
+\par\endgroup
+
+\Needspace{5\baselineskip}
+\begin{samepage}
+We can now follow our single X-ray to the detector (Fig.~\ref{fig:waxs_geometry_system}). The incident ray travels along $+y$ with wavevector $\mathbf k_i$. We take $z$ to be vertical and $x$ to complete the right-handed laboratory frame.\par
+\end{samepage}
+
+{The ray passes $z_b$ below the goniometer's center of rotation $C$ [Fig.~\ref{fig:sample_goniometer}(a)]. The sample surface lies a distance $z_s$ from $C$ along $-\hat{\mathbf n}_s$, where $\hat{\mathbf n}_s$ is the outward substrate normal. The incident ray intersects this surface at an angle $\theta_i$.}
+
+\begin{figure}[H]
+  \centering
+  \captionsetup{font={footnotesize,stretch=1.0}}
+  {\includegraphics[width=\linewidth]{figures/geometry/system_geometry_journal.pdf}}
+  \caption{{The incident ray (blue) meets the sample at $\mathbf r_{\mathrm{hit}}$, the origin of the diffracted ray (red). We measure $\theta_i$ from the surface (dashed) and $2\theta$ between the rays in the shaded plane.} On the perpendicular detector, $2\theta$ sets the radius $D\tan(2\theta)$ of the dashed circle and $\phi_f$ locates $P$ on it. The inset shows the detector rotations $\gamma_D$ and $\beta_D$.}
+  \label{fig:waxs_geometry_system}
+\end{figure}
+
+\Needspace{6\baselineskip}
+{For a given motor setting, the angle of incidence $\theta_i$ depends on how we mount the sample.} {At motor zero, a mounting tilt $\chi$ about $y$ inclines $\hat{\mathbf n}_s$ away from $z$ [Fig.~\ref{fig:sample_goniometer}(b)]. A rotation $-\psi$ about $z$ then sets the direction of the tilt and carries $y$ to $y_s$.}
+
+{The motor then rotates the sample about the goniometer axis $\hat{\mathbf g}$ through $C$. We specify this axis by its yaw $\phi_g$, measured from $+x$ to its horizontal projection, and its elevation $\theta_g$ above the horizontal plane.} {This rotation sets both the incidence on the sample and the orientation of the reflecting planes.}
+
+\begingroup
+\setlength{\intextsep}{5pt}
+\begin{figure}[H]
+  \centering
+  \captionsetup{font={footnotesize,stretch=1.0},skip=5pt}
+  {\includegraphics[width=0.823\linewidth]{figures/geometry/sample_goniometer_journal.pdf}}
+  \caption{{(a) The incident X-ray passes $z_b$ below $C$ and strikes the sample at an angle $\theta_i$ to its surface. We measure $z_s$ from $C$ to the surface along $-\hat{\mathbf n}_s$.} {(b) At motor zero, we tilt the sample by $\chi$ about $y$ (dashed outline), then rotate it by $-\psi$ about $z$ (shaded position).}}
+  \label{fig:sample_goniometer}
+\end{figure}
+\endgroup
+
+The direct beam travels $D$ from $\mathbf r_{\mathrm{hit}}$ to the beam center on the perpendicular detector (Fig.~\ref{fig:waxs_geometry_system}). From this center we measure $x'$ horizontally and $z'$ vertically upward. Rays scattered through $2\theta$ fall on the dashed circle. The azimuth $\phi_f$, measured from $+z'$ toward $-x'$, locates the diffracted ray at $P$.
+
+Tilting the detector moves $P$. In Fig.~\ref{fig:waxs_geometry_system}, $\gamma_D$ rotates the detector normal about $z$ and $\beta_D$ tilts it about the rotated $x$ axis. Sections~S1 and S8 of the Supporting Information (SI) give the ray geometry and alignment procedure.
+
+\Needspace{10\baselineskip}
+\begingroup
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\subsection{Structure Factor}
+\label{sec:structure_factor}
+\par\begingroup
+The waves scattered by the atoms in a unit cell interfere along $\mathbf{k}_f$. Let $a$ label atomic sites with occupancy fraction $o_a$, scattering factor $f_a$ and mean position $\mathbf{r}_a$. The displacement $\mathbf{u}_a$ is measured from $\mathbf{r}_a$. Following International Tables\mbox{\cite{Kuhs2006ADP}} and the IUCr report on atomic displacement parameters,\mbox{\cite{Trueblood1996}} the Cartesian mean-square displacement tensor in \AA$^2$ is $\mathbf{U}_a=\langle\mathbf{u}_a\mathbf{u}_a^{\mathsf{T}}\rangle$. The structure factor $F_{hk\ell}$ for the reciprocal vector $\mathbf{G}_{hk\ell}$ in Eq.~\eqref{eq:bragg_matching} is
+\begin{equation}
+  F_{hk\ell}(\lambda)=
+  \sum_a o_a f_a\!\left(|\mathbf G_{hk\ell}|,\lambda\right)
+  e^{-\frac12\mathbf G_{hk\ell}^{\mathsf T}\mathbf U_a\mathbf G_{hk\ell}}
+  e^{i\mathbf G_{hk\ell}\cdot\mathbf r_a}.
+  \label{eq:continuous_structure_factor}
+\end{equation}
+\begin{samepage}
+The first exponential is the Debye--Waller factor. For a given $G=|\mathbf G_{hk\ell}|$, the wavelength dependence of $f_a$ enters through the anomalous corrections $f'_a$ and $f''_a$,
+\[
+  f_a(G,\lambda)=f_{0,a}\!\left(\frac{G}{4\pi}\right)+f'_a(\lambda)+i f''_a(\lambda).
+\]
+SI Sec.~S2 gives the elastic scattering factor $f_{0,a}$ and the displacement parameters.\par
+\end{samepage}
+\par\endgroup
+
+\par\begingroup
+\noindent{For a single crystal rocked about the normal to the scattering plane, the Lorentz factor gives $I^{\mathrm{rock}}_{hk\ell}\propto |F_{hk\ell}|^2/\sin(2\theta)$ at fixed wavelength and polarization factor.\cite{Abbondanza2021Detector} At fixed incidence we distribute $I_{hk\ell}=|F_{hk\ell}|^2$ over orientations and apply the geometric weight in Eq.~\eqref{eq:selected_arc_intensity_main}.}
+\par\endgroup
+
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\subsection{Ideal 2D Powder}
+\label{sec:ideal_2d_powder}
+
+\par\begingroup
+In an ideal 2D powder, uniform basal rotation through $\beta$ about the crystallite normal $\hat{\mathbf n}_c$ carries each non-specular Bragg point $\mathbf G$ around a ring (Fig.~\ref{fig:bragg_components_rotation}). The in-plane lattice sets its radius $G_R$. The order $\ell$ and the repeat distance $c$ along the normal set its height $G_z=2\pi\ell/c$.
+
+For basal constant $a$ and hexagonal family label $r=h^2+hk+k^2$,
+\begin{equation}
+  G_R=\frac{4\pi}{\sqrt{3}\,a}\sqrt{r}.
+  \label{eq:hexagonal_family_index}
+\end{equation}
+\par\endgroup
+
+\par\begingroup
+{Thus, the tips of all $\mathbf G'$ obtained by rotating $\mathbf G$ through $\beta$ lie on a ring on the Bragg sphere of radius $G=|\mathbf G|$ centered at the reciprocal origin $O$. Each $\mathbf G'$ makes the same angle $\widetilde{\alpha}_G=\cos^{-1}(G_z/G)$ with the crystallite normal $\hat{\mathbf n}_c$. In Fig.~\ref{fig:bragg_components_rotation}, $\hat{\mathbf n}_c$ coincides with $\hat{\mathbf n}_s$, so $\widetilde{\alpha}_G=\alpha_G$, the polar angle measured from the substrate normal.}
+\par\endgroup
+
+\par\begingroup
+Uniform basal rotation gives equal weight to equal intervals $d\beta$,
+\begin{equation}
+  dI_{hk\ell}=I_{hk\ell}\frac{d\beta}{2\pi},
+  \qquad 0\leq\beta<2\pi.
+  \label{eq:bragg_ring_azimuth_normalization}
+\end{equation}
+\par\endgroup
+
+\setlength{\intextsep}{5pt}
+\begin{figure}[H]
+  \centering
+  \captionsetup{font={footnotesize,stretch=1.0},skip=5pt}
+  {\includegraphics[width=0.52\linewidth]{figures/geometry/bragg_components_rotation.pdf}}
+  \caption{{As we rotate the crystallite through $\beta$ about $\hat{\mathbf n}_c=\hat{\mathbf n}_s$, the tip of $\mathbf G$ moves from the open to the filled point along the purple ring. The ring's radius $G_R$ and height $G_z$ (teal) remain fixed, so the polar angle $\alpha_G$ (orange) stays constant.} The dashed arc marks the far side of the Bragg sphere.}
+  \label{fig:bragg_components_rotation}
+\end{figure}
+
+\par\begingroup
+\begin{samepage}
+We sum the intensities of all reflections that share the ring $(G_R,G_z)$.
+
+For $(00\ell)$, $G_R=0$, so basal rotation leaves the Bragg point fixed. These reflections are specular relative to the crystallite.
+\par\end{samepage}
+\par\endgroup
+\endgroup

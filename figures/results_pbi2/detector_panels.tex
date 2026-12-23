@@ -1,0 +1,20 @@
+%
+%
+%
+\begin{tikzpicture}[inner sep=0pt,outer sep=0pt,font=\footnotesize]
+  \begin{scope}
+    \clip (.35636\linewidth,0) rectangle (\linewidth,.515\linewidth);
+    \node[anchor=south east] at (\linewidth,0)
+      {\includegraphics[height=.515\linewidth]{figures/results_pbi2/detector_overview.png}};
+  \end{scope}
+  \node[anchor=south west] (detail) at (0,0)
+    {\includegraphics[width=.515\linewidth,angle=-90]{figures/results_pbi2/detector_detail.png}};
+  \begin{scope}[x={(detail.south east)},y={(detail.north west)}]
+    \draw[yellow!87!orange,line width=.8pt] (.12106,.02560) rectangle (.45627,.76844);
+    \draw[yellow!87!orange,line width=.8pt] (.61564,.02560) rectangle (.95085,.93785);
+    \node[white] at (.28867,.81) {$r=1$};
+    \node[white] at (.78325,.97) {$r=0$};
+    \node[white,rotate=90] at (.534,.207) {$2\theta=0$};
+    \draw[white,-{Stealth[length=3.5pt]},line width=.65pt] (.538,.110) -- (.716,.15);
+  \end{scope}
+\end{tikzpicture}%

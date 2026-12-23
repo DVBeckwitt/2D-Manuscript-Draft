@@ -1,0 +1,45 @@
+\section{Conclusion}
+\label{sec:refinement_workflow}
+At $5^\circ$ incidence on Bi$_2$Se$_3$, we see the $(006)$ reflection even though its Debye ring samples only the tail of the mosaic distribution [Fig.~\ref{fig:hk0_low_l_star}(a)]. At $10^\circ$ it is our strongest $(00\ell)$ reflection [Fig.~\ref{fig:ordered_bi2se3_test}(b)]. The structure factor for $(006)$ is the same in both measurements. At the Bragg angle for $(006)$ its Debye ring passes through $\hat{\mathbf n}_s$, where the density of crystallite normals is greatest [Fig.~\ref{fig:axial_bragg_caps}(b)].
+\Needspace{5\baselineskip}
+The pixel-integrated calculation reproduces the shift of the strongest radial streak with incidence (Fig.~\ref{fig:radial_all_orders}). It underestimates the mean intensity in each of the three strongest wings. The weaker orders constrain how much weight the mosaic distribution can assign to large tilts.
+
+In PbI$_2$ a shift of one trilayer by $(1/3,2/3)$ in the basal plane changes its phase on $r=1$ and leaves it unchanged on $r=3$. We can therefore use $r=3$ as a reference when examining the additional peaks and diffuse intensity along $r=1$ (Figs.~\ref{fig:pbi2_diffuse_cylinders}, \ref{fig:pbi2_polytype_cases} and~\ref{fig:pbi2_case_c}).
+
+Since beam divergence and mosaicity both broaden the measured arcs, we begin the refinement in Table~\ref{tab:refinement_workflow} by characterizing the beam. We calibrate the detector using the diffraction rings of a reference powder.\cite{Kieffer2020} We then use the positions of the indexed reflections to determine the sample alignment (SI Sec.~S8.1). With the beam and geometry fixed, we use the arc widths to constrain the mosaic distribution.
+
+\begin{table}[H]
+  \centering
+  \caption{Refinement workflow for a 2D powder (SI Sec.~S8). We hold earlier parameters fixed and share beam and detector parameters across images taken with the same setup.}
+  \label{tab:refinement_workflow}
+  \small
+  \setlength{\tabcolsep}{5pt}
+  \renewcommand{\arraystretch}{1.12}
+  \begin{tabularx}{\linewidth}{@{}l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+    \toprule
+    Step & What we measure & What we refine \\
+    \midrule
+    1. Beam &
+    Direct-beam widths at several detector distances &
+    Horizontal and vertical beam widths and divergences \\
+    2. Detector &
+    Ring positions from a powder with known lattice spacings &
+    Detector distance, tilts and beam center \\
+    3. Sample alignment &
+    Indexed $(00\ell)$ and non-specular peak positions at several motor angles &
+    Sample mounting, beam and sample heights and goniometer-axis alignment \\
+    4. Mosaicity &
+    {Non-specular arc widths, $(00\ell)$ widths in $\phi_f$ and $(00\ell)$ intensities away from the substrate specular direction} &
+    {Widths of the narrow and broad components and their relative weights} \\
+    5. Ordered structure &
+    Background-subtracted counts integrated over each reflection region &
+    Structural parameters for each film and one scale per image \\
+    6. Stacking in PbI$_2$ &
+    Intensity at and between the maxima along each rod &
+    Fraction $w_j$ of stacks with parent $j$ and fault probability $\epsilon_j$ per interface \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\Needspace{5\baselineskip}
+The value of calculating the entire image is that we can test one structure and mosaic distribution against many reflections of Bi$_2$Se$_3$ or Bi$_2$Te$_3$. Increasing the scale to match $(003)$ in Bi$_2$Se$_3$ at $5^\circ$ would increase the calculated intensity of every other reflection in that image as well. For each PbI$_2$ film, one set of stacking probabilities must account for the intensity at and between the peaks on all the rods.

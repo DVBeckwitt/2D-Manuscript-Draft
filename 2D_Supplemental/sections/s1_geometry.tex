@@ -1,27 +1,28 @@
 \section{Incident beam and scattering geometry}
 \label{sec:si_geometric_ray_acceptance}
 
-Sample tilt changes a reflection's direction, and detector tilt changes where its scattered rays land. The calculation therefore follows each incident ray to the sample and each outgoing ray to the detector. The same geometry places measured and calculated intensities on common scattering-angle axes.\cite{He2009,Ashiotis2015}
+As we tilt the sample we change which crystallites diffract. Tilting the detector changes where we collect the same diffracted X-rays (Fig.~12). We can follow one X-ray from the source to the detector and then work backwards from a pixel to find all the diffracted X-rays it collects (Figs.~3 and 11). We use the same geometry to assign scattering angles to the measured and calculated images.\cite{He2009,Ashiotis2015}
 
-Rotation preserves reciprocal-vector lengths and layer spacings. As in the main-text Ewald construction, $\mathbf G$ denotes a reference reciprocal vector and $\mathbf G'$ its rotated value in sample coordinates. Their common magnitude is $G=|\mathbf G|=|\mathbf G'|$. A laboratory subscript identifies the same vector in the laboratory frame, shown in the main-text sample-alignment figure. The reciprocal basis includes $2\pi$, matching the wavevector convention. The vector $\mathbf c^*$ is the reciprocal basis vector associated with the layer repeat.
+In rotating a crystallite we rotate all its reciprocal vectors together. The layer spacings remain fixed, so $G=|\mathbf G|=|\mathbf G'|$. Table~\ref{tab:si_coordinates} distinguishes the angles we measure from the crystallite normal $\hat{\mathbf n}_c$ and the substrate normal $\hat{\mathbf n}_s$. We use sample coordinates unless indicated by the subscript $\mathrm{lab}$. Our reciprocal basis includes $2\pi$, with $\mathbf c^*$ corresponding to the layer repeat.
 
 \begin{table}[!htbp]
 \centering\small
-\caption{Coordinates distinguishing crystallite structure, orientation and detector projection.}
+\caption{Coordinates of a reflection in the crystallite, on the Bragg sphere and on the detector.}
 \label{tab:si_coordinates}
 \begin{tabularx}{\linewidth}{@{}p{0.22\linewidth}X@{}}
 \toprule
 Symbol & Meaning \\
 \midrule
-$(h,k,\ell)$, $L$ & Integer Bragg indices and continuous crystallite-frame rod coordinate, with Bragg orders at $L=\ell$. \\
-$q_z$ & Crystallite-frame normal momentum component, defined in Sec.~\ref{subsec:si_rod_measure}. \\
-\reviewtext{PFM21-21-SI-table}{Distinguish mapped phase transfer from a reciprocal-lattice vector.}{$q_{\mathrm{int},z}$, $L_{\mathrm{proj}}$} & \reviewtext{PFM21-21-SI-table}{Use the same real internal phase-transfer notation as the main text, preserving the coordinate map.}{The real internal phase-transfer component along $\hat{\mathbf n}_s$ gives the projected height $L_{\mathrm{proj}}=q_{\mathrm{int},z}/|\mathbf c^*|$ (Sec.~\ref{sec:si_optics}).} \\
-$G_R,G_z$; $G'_R,G'_z$ & In-plane magnitudes and substrate-normal components of the reference and oriented reciprocal vectors, respectively. \\
+$(h,k,\ell)$, $L$ & The integer indices identify a Bragg reflection. Along the $(h,k)$ rod, $L$ varies continuously and equals $\ell$ at a Bragg order. \\
+$q_z$ & Component of the momentum transfer along $\hat{\mathbf n}_c$ (Sec.~\ref{subsec:si_rod_measure}). \\
+{$q_{\mathrm{int},z}$, $L_{\mathrm{proj}}$} & {The component of the real internal phase transfer along $\hat{\mathbf n}_s$ gives the projected height $L_{\mathrm{proj}}=q_{\mathrm{int},z}/|\mathbf c^*|$ (Sec.~\ref{sec:si_optics}).} \\
+$G_R,G_z$ and $G'_R,G'_z$ & In-plane magnitude and component along $\hat{\mathbf n}_s$ of $\mathbf G$ and $\mathbf G'$, respectively. \\
 $r$ & Radial-family label, $r=h^2+hk+k^2$. \\
-\reviewcontinuation{PFM26-01}{$\alpha_G$} & \reviewcontinuation{PFM26-01}{Polar coordinate of an oriented Bragg vector from $\hat{\mathbf n}_s$, with $0\leq\alpha_G\leq\pi$. It stays constant under basal rotation in main-text Fig.~5 and changes under mosaic tilt.} \\
-$\alpha$, $\phi$ & Crystallite-normal polar tilt from $\hat{\mathbf n}_s$ and azimuth about sample $z$, with $0\leq\alpha\leq\pi$ and $0\leq\phi<2\pi$. The finite $\Delta\alpha_G$ in the main-text tilt construction is a Bragg-vector angle change. \\
+{$\alpha_G$} & {Angle between $\mathbf G'$ and $\hat{\mathbf n}_s$, with $0\leq\alpha_G\leq\pi$. It stays constant as we vary the basal rotation in Fig.~5 and changes under mosaic tilt.} \\
+$\widetilde{\alpha}_G$ & Angle between $\hat{\mathbf n}_c$ and $\mathbf G'$, fixed by the reflection, with $0\leq\widetilde{\alpha}_G\leq\pi$. \\
+$\alpha$, $\phi$ & Tilt of $\hat{\mathbf n}_c$ from $\hat{\mathbf n}_s$ and its azimuth about sample $z$, with $0\leq\alpha\leq\pi$ and $0\leq\phi<2\pi$. In Fig.~6, $\Delta\alpha_G$ denotes the change in the Bragg-vector angle. \\
 $\beta$ & Basal rotation about the crystallite normal, with $0\leq\beta<2\pi$. \\
-$x',z'$; $x_D,y_D$ & Main-text in-plane detector axes and SI column/row axes, with $x_D=x'$ and $y_D=-z'$ in the reference frame. \\
+$x',z'$ and $x_D,y_D$ & The detector axes in Fig.~3 and the column and row axes used here. In the reference geometry $x_D=x'$ and $y_D=-z'$. \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -29,37 +30,40 @@ $x',z'$; $x_D,y_D$ & Main-text in-plane detector axes and SI column/row axes, wi
 \subsection{Source states and sample acceptance}
 \label{sec:si_bandwidth_mosaic_scaling}
 
-Beam size, divergence and wavelength spread broaden the image at fixed crystallite orientation. We average rays with different starting positions, directions and wavelengths. Ray $s$ has origin $\mathbf r_{0,s}$, wavelength $\lambda_s$ and external unit direction $\hat{\mathbf s}_{i,s}$, giving $\mathbf k_{i,s}=(2\pi/\lambda_s)\hat{\mathbf s}_{i,s}$.
+Two parallel X-rays can strike different points on the film. We begin with one incident X-ray $s$ of wavelength $\lambda_s$ traveling from $\mathbf r_{0,s}$ along $\hat{\mathbf s}_{i,s}$. Its incident wavevector is $\mathbf k_{i,s}=k_s\hat{\mathbf s}_{i,s}$, where $k_s=2\pi/\lambda_s$.
 
-The two transverse positions and two angles follow measured Gaussian distributions, and wavelength follows the specified spectrum. The numerical average uses $N_s$ rays with equal weights $w_s=1/N_s$. Latin-hypercube sampling\cite{McKay1979} stratifies each input distribution into equal-probability intervals. An antithetic construction pairs complementary sampling points, with a fixed seed making the draws reproducible. Section~\ref{sec:si_workflow} describes convergence checks for the ray count and detector integration. The Fig.~11 comparison instead uses the weighted source states specified in Sec.~\ref{subsec:si_joined_profile_fit}.
+In Fig.~4(a) the beam passes $z_b$ below the rotation center $C$. The center of the sample surface lies a distance $z_s$ from $C$ along $-\hat{\mathbf n}_s$. We follow our X-ray to the point $\mathbf r_{\mathrm{hit}}$ where it strikes the surface. We exclude parallel rays and intersections at or behind the ray origin. For Bi$_2$Se$_3$ and Bi$_2$Te$_3$ we extend the plane indefinitely so the film edges do not truncate the beam.
 
-The ray's intersection with the sample sets the scattering origin $\mathbf r_{\mathrm{hit}}$. In the reference geometry, $z_s$ runs from the rotation center $C$ to the surface center along $-\hat{\mathbf n}_s$, and $z_b$ measures the beam height below $C$. Only intersections a positive distance along the incident ray are retained, with parallel rays excluded. Each ray's grazing incidence $\theta_{i,s}$ follows the main-text definition using $\hat{\mathbf s}_{i,s}$. The displayed Bi$_2$Se$_3$ and Bi$_2$Te$_3$ calculations use an unbounded sample plane, so they include no sample-edge clipping.
+The mounting and motor rotations in Fig.~4(b) determine the direction of $\hat{\mathbf n}_s$. We first tilt the sample by $\chi$ about $y$, rotate it by $-\psi$ about $z$ and finally turn it by $\theta_m$ about the goniometer axis $\hat{\mathbf g}$. The yaw $\phi_g$ and elevation $\theta_g$ specify $\hat{\mathbf g}$. We measure incidence from the surface. With both directions in the same frame, $\theta_{i,s}=\sin^{-1}(-\hat{\mathbf s}_{i,s}\cdot\hat{\mathbf n}_s)$. The incident ray points into the film and $\hat{\mathbf n}_s$ points out.
 
 \Needspace{4\baselineskip}
-Wavelength and beam direction change which reciprocal vectors satisfy elastic scattering. In the refraction-free construction, each ray has an Ewald sphere centered at $-\mathbf k_{i,s}$ with radius $2\pi/\lambda_s$.\cite{AlsNielsenMcMorrow2001}
-
-The reciprocal vector and incident wavevector must be expressed in the same frame for Ewald selection. To trace the scattered ray to the detector, the rotation $\mathbf R_{\mathrm S}$ carries sample vectors into the laboratory frame, giving $\mathbf G'_{\mathrm{lab}}=\mathbf R_{\mathrm S}\mathbf G'$. It applies mounting tilt $\chi$ about $y$, azimuth $-\psi$ about $z$, then motor rotation $\theta_m$ about the goniometer axis $\hat{\mathbf g}$. Axis yaw $\phi_g$ and pitch $\theta_g$ set the direction of $\hat{\mathbf g}$, as shown in the main-text sample-alignment figure. Section~\ref{sec:si_optics} gives the optical corrections.
+These same rotations carry each $\mathbf G'$ into the laboratory frame, giving $\mathbf G'_{\mathrm{lab}}=\mathbf R_{\mathrm S}\mathbf G'$. Neglecting refraction, our X-ray selects the Bragg points on the Ewald sphere centered at $-\mathbf k_{i,s}$ with radius $2\pi/\lambda_s$.\cite{AlsNielsenMcMorrow2001} At each of these points $\mathbf k_{i,s}+\mathbf G'_{\mathrm{lab}}$ gives the outgoing wavevector. Section~\ref{sec:si_optics} gives the optical corrections.
 
 \subsection{Detector coordinates and acceptance}
 
-Detector tilt and scattering position determine where an outgoing ray lands. The calibrated rotation $\mathbf R_D$ and translation $\mathbf t_D$ place the detector plane $z_D=0$ in the laboratory. Detector $x_D,y_D$ increase with column and row, and reference $+z_D$ points opposite the outward detector normal. Together with the reference pixel $(x_0,y_0)$, they specify the detector distance, tilts and beam center. Distance $D$ runs from the sample hit to the direct-beam center along the reference beam axis for the untilted detector.
+From $\mathbf r_{\mathrm{hit}}$ our diffracted X-ray travels along the laboratory direction $\hat{\mathbf s}_f$ to $P$ in Fig.~3. For a perpendicular detector the beam center lies a distance $D$ from $\mathbf r_{\mathrm{hit}}$ along the reference beam. To locate $P$ when we tilt the detector, we express the ray in detector coordinates.\cite{Kriegner2013,Abbondanza2021Detector}
 
-Let $\hat{\mathbf s}_f$ be the outgoing laboratory unit direction. Express the scattering origin and outgoing direction in detector coordinates as $\mathbf o_D=\mathbf R_D^{\mathsf T}(\mathbf r_{\mathrm{hit}}-\mathbf t_D)$ and $\mathbf s_D=\mathbf R_D^{\mathsf T}\hat{\mathbf s}_f$. For $s_{D,z}\ne0$, the crossing of $z_D=0$ lies at ray distance $d_D=-o_{D,z}/s_{D,z}$. Column and row pitches $p_c,p_r$ then give the column and row coordinates $c_D,r_D$ of the hit:
+The calibrated rotation $\mathbf R_D$, translation $\mathbf t_D$ and reference pixel $(x_0,y_0)$ fix the detector tilts, distance and beam center. On the detector plane $z_D=0$, $x_D$ increases with column and $y_D$ with row. The reference $+z_D$ axis points opposite the outward detector normal. Our ray starts at $\mathbf o_D=\mathbf R_D^{\mathsf T}(\mathbf r_{\mathrm{hit}}-\mathbf t_D)$ and travels along $\mathbf s_D=\mathbf R_D^{\mathsf T}\hat{\mathbf s}_f$. At the detector, $o_{D,z}+d_Ds_{D,z}=0$. Thus the ray travels a distance $d_D=-o_{D,z}/s_{D,z}$ provided $s_{D,z}\ne0$. Dividing the two in-plane distances by the column and row pitches $p_c,p_r$ gives the hit in pixel coordinates,
 \begin{equation}
  c_D=x_0+\frac{o_{D,x}+d_Ds_{D,x}}{p_c},
  \qquad
  r_D=y_0+\frac{o_{D,y}+d_Ds_{D,y}}{p_r}.
  \label{eq:si_detector_pixel_coordinates}
 \end{equation}
-Accepted rays must approach the front face and have $d_D>0$. For $N_c$ columns and $N_r$ rows with integer pixel centers, the active bounds are $-1/2\leq c_D\leq N_c-1/2$ and $-1/2\leq r_D\leq N_r-1/2$. Each pixel collects intensity over the full area enclosed by its four sides. The same finite-area integration applies to angular bins, with the corresponding solid angle included once in the coordinate conversion. Section~\ref{subsec:si_detector_figure_settings} specifies the detector-angle drawing.
+We retain rays that strike the front face at $d_D>0$. For $N_c$ columns and $N_r$ rows, we number the pixel centers from zero. The outer edges therefore lie half a pixel beyond the first and last centers, giving $-1/2\leq c_D\leq N_c-1/2$ and $-1/2\leq r_D\leq N_r-1/2$. Section~\ref{subsec:si_detector_figure_settings} specifies the detector rotations in Fig.~3.
 
-Measured and calculated intensities are compared in the same angular coordinates. Scattering angle $2\theta$ is measured from the fixed incident reference direction. Outgoing azimuth $\phi_f$ runs from the upward reference toward negative columns, from $+z$ toward $-x$ in the untilted frame. The quadrant-resolving arctangent gives $\phi_f=\operatorname{atan2}(-s_{f,x},s_{f,z})$ on $[-\pi,\pi)$. The incident-ray azimuth is $\phi_i$.
+In both images we measure $2\theta$ from the reference incident direction. The outgoing azimuth $\phi_f$ increases from $+z$ toward $-x$ in the untilted frame, from the upward direction toward decreasing column number. We use $\phi_f=\operatorname{atan2}(-s_{f,x},s_{f,z})$ to retain the quadrant on $[-\pi,\pi)$. The incident azimuth is $\phi_i$.
 
 \Needspace{12\baselineskip}
 \subsection{Pixel integration and accepted wavevectors}
 \label{subsec:si_pixel_acceptance}
 
-A pixel collects a finite bundle of outgoing rays. Let $x',z'$ be physical distances along the detector's orthogonal in-plane axes, with lower edges $x'_-,z'_-$ and upper edges $x'_+,z'_+$. For one incident ray of wavelength $\lambda$, let $\mathbf r(x',z')$ run from its scattering point to the detector position. The incident and outgoing wavevectors are $\mathbf k_i$ and $\mathbf k_f$, their common magnitude is $k$, and $\mathbf q$ denotes the momentum transfer. In the sample frame, the accepted wavevectors are
+\begingroup
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 1pt}
+\setlength{\belowdisplayshortskip}{4pt plus 1pt minus 1pt}
+
+Equation~\eqref{eq:si_detector_pixel_coordinates} locates one diffracted X-ray on the detector. We now work backwards from the four sides of the pixel to find the range of outgoing directions it accepts [Fig.~11(a,b)]. In Fig.~3 we measure distances $x',z'$ along the detector. The pixel extends from $x'_-$ to $x'_+$ and from $z'_-$ to $z'_+$. Let $\mathbf r(x',z')$ point from $\mathbf r_{\mathrm{hit}}$ to a position in the pixel. For one incident wavevector $\mathbf k_i$ of wavelength $\lambda$, elastic scattering fixes the magnitude $k$ of $\mathbf k_f$. In sample coordinates the outgoing wavevectors and transfers $\mathbf q$ are
 \begin{equation}
 \begin{aligned}
  \mathbf k_f(x',z')&=k\frac{\mathbf r(x',z')}{|\mathbf r(x',z')|},
@@ -68,20 +72,19 @@ A pixel collects a finite bundle of outgoing rays. Let $x',z'$ be physical dista
 \end{aligned}
 \label{eq:si_pixel_wavevector_region}
 \end{equation}
-The full rectangle maps to a patch of the Ewald sphere, $|\mathbf q+\mathbf k_i|=k$. Fixing either detector coordinate at its lower or upper bound traces the four sides of this patch.
+The four edges and the area between them thus map to a patch of the Ewald sphere, $|\mathbf q+\mathbf k_i|=k$.
 
-\reviewtext{PFM26-02-SI}{Connect the full pixel integral to the differential scattering cross section before specifying its reflection distribution.}{Let $d\sigma/d\Omega_f$ be the differential scattering cross section and $dI/d\Omega_f$ the corresponding signal per outgoing solid angle. The signal is proportional to the cross section.} The unit ray direction is $\hat{\mathbf r}=\mathbf r/|\mathbf r|$, and $\hat{\mathbf n}_{\mathrm{det}}$ is the unit detector normal in the same frame. The intensity $I_p$ collected by pixel $p$ is
+Equal areas of a tilted detector can subtend different solid angles at the sample. We project $dx'\,dz'$ perpendicular to $\hat{\mathbf r}=\mathbf r/|\mathbf r|$ and divide by $|\mathbf r|^2$. With $\hat{\mathbf n}_{\mathrm{det}}$ the detector normal, the projection factor is $|\hat{\mathbf n}_{\mathrm{det}}\cdot\hat{\mathbf r}|$. {Multiplying by the recorded signal per steradian $dI/d\Omega_f$ and integrating gives the counts in pixel $p$,}
 \begin{equation}
  I_p=\int_{x'_-}^{x'_+}\!\int_{z'_-}^{z'_+}
  \frac{dI}{d\Omega_f}\!\left(\mathbf k_f(x',z')\right)
  \frac{|\hat{\mathbf n}_{\mathrm{det}}\cdot\hat{\mathbf r}|}{|\mathbf r|^2}
- \,dz'\,dx',
+ \,dz'\,dx'.
 \label{eq:si_pixel_area_integral}
 \end{equation}
-The final factor converts detector area to solid angle, accounting for distance and obliquity. It is included once.
 
-\begin{reviewchange}{PFM26-02-SI-D}{Derive one normalization from reciprocal-volume scattering to outgoing solid angle and then to the accepted intersection curve.}
-To obtain this density from the structural weight, consider the discrete, refraction-free Bragg construction with unit polarization and optical weights. Let $N_{\mathrm{cell}}$ be the total number of illuminated unit cells in the independent crystallites, $V_{\mathrm{cell}}$ their unit-cell volume and $r_e$ the classical electron radius. Atomic factors and $F_{hk\ell}$ are expressed in dimensionless electron units. The kinematic Bragg limit assigns the integrated reciprocal-space weight $I_{hk\ell}=|F_{hk\ell}|^2$ to each reflection.\cite{Gasser2026Lorentz} With $q=|\mathbf q|$, orientation averaging gives the density per $d^3q$,
+\par\begingroup
+For a discrete reflection only the portion of the Debye ring within this patch contributes [Fig.~11(a)]. The crystallite orientations distribute the structural weight $I_{hk\ell}=|F_{hk\ell}|^2$ over the Bragg sphere of radius $G$. We neglect refraction here and set the polarization and optical weights to unity. In the kinematic limit,\cite{Gasser2026Lorentz} the radial condition $q=|\mathbf q|=G$ and the direction density $A_{hk\ell}$ (Sec.~\ref{sec:si_mosaic_distribution}) give the structural weight per unit reciprocal volume,
 \begin{equation}
  \mathcal S_{hk\ell}(\mathbf q)
  = I_{hk\ell} A_{hk\ell}(\alpha_G)
@@ -89,72 +92,117 @@ To obtain this density from the structural weight, consider the discrete, refrac
  \qquad \int\mathcal S_{hk\ell}\,d^3q=I_{hk\ell}.
  \label{eq:si_discrete_reciprocal_density}
 \end{equation}
-Here $\delta$ is the one-dimensional Dirac delta and $A_{hk\ell}$ is the normalized direction density of Sec.~\ref{sec:si_mosaic_distribution}. The factor $G^{-2}$ compensates the radial volume element $q^2dq\,d\Omega_G$. Thus $\mathcal S$ has units of length cubed. The differential cross section and signal density are
+The one-dimensional Dirac delta $\delta(q-G)$ confines the intensity to the sphere at $G$. The factor $1/G^2$ cancels the $q^2$ in $d^3q=q^2dq\,d\Omega_G$ at $q=G$, preserving the integrated weight of the reflection. Thus $\mathcal S_{hk\ell}$ has units of length cubed. Laliena et al.\ obtain the same shell for coherent neutron scattering with the opposite sign for $\mathbf q$.\cite{Laliena2020Texture}
+
+Let $N_{\mathrm{cell}}$ count the illuminated unit cells of volume $V_{\mathrm{cell}}$ in independent crystallites and $r_e$ denote the classical electron radius. We express the atomic factors and $F_{hk\ell}$ in dimensionless electron units. Multiplying the differential cross section by the incident fluence $\Phi_{\rm inc}$ (photons per unit area over the exposure) and the uniform detector gain $g_{\rm det}$ (mean counts per photon reaching the detector, including detection efficiency) gives
 \begin{equation}
  \frac{d\sigma}{d\Omega_f}
  =\frac{(2\pi)^3r_e^2N_{\mathrm{cell}}}{V_{\mathrm{cell}}}
    \sum_{hk\ell}\mathcal S_{hk\ell}(\mathbf k_f-\mathbf k_i),
  \qquad
- \frac{dI}{d\Omega_f}\propto\sum_{hk\ell}\mathcal S_{hk\ell},
+ \frac{dI}{d\Omega_f}=\Phi_{\rm inc}g_{\rm det}\frac{d\sigma}{d\Omega_f}.
  \label{eq:si_cross_section_signal}
 \end{equation}
-The cross section has units of area. The proportionality between structural density and signal leaves one fitted intensity scale implicit for each measurement, shared by all pixels, reflections and source states. This scale has units of signal per volume. Geometry and wavelength dependence remain explicit.
+The cross section has units of area.
 
-For $0<G<2k$, let $\gamma$ measure angle around the Bragg--Ewald intersection circle, equivalently azimuth about this ray's $\mathbf k_i$. Let $2\theta_s$ be the angle between its incident and outgoing wavevectors. This per-ray angle can differ from the plotting angle defined relative to the reference beam above. Then $q=2k\sin\theta_s$ gives $d\Omega_f=q\,dq\,d\gamma/k^2$. Inserting Eq.~\eqref{eq:si_discrete_reciprocal_density} into the pixel integral and evaluating its radial delta gives
+For $0<G<2k$ the Ewald sphere cuts the Bragg sphere along a Debye ring. We measure $2\theta_s$ from $\mathbf k_i$ and the azimuth $\gamma$ about it. A solid angle $d\Omega_f$ covers an area $k^2d\Omega_f$ on the Ewald sphere.\cite{Gasser2026Lorentz} Using $q=2k\sin\theta_s$ to replace $2\theta_s$ gives
+\[
+ d\Omega_f=\sin(2\theta_s)\,d(2\theta_s)\,d\gamma
+           =\frac{q\,dq}{k^2}\,d\gamma .
+\]
+As $2\theta_s$ increases from $0$ to $\pi$, $q$ increases from $0$ to $2k$. Only $q=G$ contributes in Eq.~\eqref{eq:si_discrete_reciprocal_density}. The radial integral gives the Lorentz factor $\int_0^{2k}[\delta(q-G)/G^2](q/k^2)\,dq=1/(k^2G)$. We are left with an integral along the ring.
+
+At the azimuth $\gamma$ we select one Bragg direction $\mathbf G'(\gamma)/G$ on the Debye ring. At each tilt $\alpha$ we count the basal rotations and azimuths that place the Bragg tip in a small solid angle about this direction. Summing over the allowed tilts gives the fraction per steradian $A_{hk\ell}$ [Eq.~\eqref{eq:si_mosaic_tilt_average}]. The signal per radian of $\gamma$ is
 \begin{equation}
- I_{p,hk\ell}\propto\frac{I_{hk\ell}}{k^2G}
- \int_{\mathcal A_{p,hk\ell}} A_{hk\ell}(\alpha_G(\gamma))\,d\gamma,
+ \frac{dI_{\rm arc}}{d\gamma}
+ = C\,\frac{|F_{hk\ell}|^2}{k^2G}\,A_{hk\ell}\!\left(\alpha_G(\gamma)\right).
  \label{eq:si_discrete_circle_signal}
 \end{equation}
-where $\mathcal A_{p,hk\ell}$ contains all circle intervals whose rays enter the pixel. This change of measure supplies the Lorentz weighting for the stated experiment.\cite{Gasser2026Lorentz} In the isotropic limit, $A_{hk\ell}=1/(4\pi)$ and a complete circle has signal proportional to $I_{hk\ell}/(2k^2G)$. Finite pixel acceptance retains the corresponding portions of that circle.
-\end{reviewchange}
+We fit one scale $C=\Phi_{\rm inc}g_{\rm det}(2\pi)^3r_e^2N_{\mathrm{cell}}/V_{\mathrm{cell}}$ (counts per volume) for all pixels, reflections and incident rays in a measurement. For a given reflection and wavelength, $|F_{hk\ell}|^2/(k^2G)$ is fixed. Only $A_{hk\ell}$ varies along the ring.
+\par\endgroup
 
-\begin{reviewchange}{PFM26-05-SI}{Define the polar-coordinate density as the same physical curve measure, with its explicit wavelength dependence.}
-The selected signal per polar angle is defined by $dI_{\mathrm{arc}}=I(\alpha_G)\,d\alpha_G$. For $\hat{\mathbf G}'=\mathbf G'/G$ on a monotonic segment, it is $I(\alpha_G)\propto I_{hk\ell}A_{hk\ell}(\alpha_G)J_E(\alpha_G)$, with
+\par\begingroup
+As we vary $\gamma$, the diffracted ray traces the curve in Fig.~11(b). To find where it enters and leaves the pixel we use the plane through each edge and $\mathbf r_{\mathrm{hit}}$. Let $\mathbf u,\mathbf v$ point from $\mathbf r_{\mathrm{hit}}$ to successive corners $A,B,C,D$ taken clockwise as seen from the sample [Fig.~11(b)]. The cross product $\mathbf u\times\mathbf v$ is normal to that plane. A ray approaching the front face falls inside the pixel [Eq.~\eqref{eq:si_pixel_wavevector_region}] when $\mathbf k_f(\gamma)\cdot(\mathbf u\times\mathbf v)\geq0$ for all four edges. {The dot product vanishes at each crossing, giving $\gamma_-$ at $DA$ and $\gamma_+$ at $AB$.} Summing over all such arcs gives
 \begin{equation}
- J_E(\alpha_G)
- =\frac{1}{k^2G}\left|\frac{d\gamma}{d\alpha_G}\right|
- =\frac{\sin\alpha_G}
- {kG\left|\mathbf k_i\cdot(\hat{\mathbf n}_s\times\hat{\mathbf G}')\right|}.
-\label{eq:si_ewald_polar_factor}
+ I_{p,hk\ell}=
+ \sum_{\text{accepted arcs}}\int_{\gamma_-}^{\gamma_+}
+ \frac{dI_{\rm arc}}{d\gamma}\,d\gamma .
+ \label{eq:si_accepted_ring_integral}
 \end{equation}
-$J_E$ has units of length cubed. The product $I_{hk\ell}A_{hk\ell}J_E$ determines the relative signal per radian, with the same implicit intensity scale.
-\end{reviewchange}
-\reviewtext{PFM26-06-SI}{Retain independent pixel-edge crossings and distinguish the single-segment integral from the full pixel sum.}{The two polar limits in main-text Fig.~9 are the actual boundary crossings of one monotonic segment. Their midpoint depends on pixel acceptance. Add all accepted segments and reflections to obtain $I_p$. At polar turning points, integrate in $\gamma$.} With refraction, detector acceptance still uses external outgoing rays, while Sec.~\ref{sec:si_optics} supplies the internal scattering conditions. \reviewcontinuation{PFM26-02}{The finite-stack and optical calculation in Sec.~\ref{sec:si_optics} and the continuous-rod calculation in Sec.~\ref{subsec:si_rod_measure} use their stated structural measures. The discrete delta-function reduction above applies to the Bragg construction.}
+For one incident ray, we sum over reflections and divide by the solid angle $\Delta\Omega_p$ of the pixel to obtain the mean counts per steradian,
+\[
+ \frac{I_p}{\Delta\Omega_p}=
+ \frac{\displaystyle C\sum_{hk\ell}\frac{|F_{hk\ell}|^2}{k^2G}
+          \sum_{\text{accepted arcs}}\int_{\gamma_-}^{\gamma_+}
+             A_{hk\ell}(\alpha_G(\gamma))\,d\gamma}
+      {\displaystyle \int_{x'_-}^{x'_+}\!\int_{z'_-}^{z'_+}
+          \frac{|\hat{\mathbf n}_{\mathrm{det}}\cdot\hat{\mathbf r}|}{|\mathbf r|^2}\,dz'\,dx'} .
+\]
+In Fig.~11(c) the shaded area gives the contribution of one arc to the numerator. The denominator is the solid angle of the entire pixel [Eq.~\eqref{eq:si_pixel_area_integral}]. We likewise include the solid angle once when converting to angular bins. For an isotropic powder $A_{hk\ell}=1/(4\pi)$, so integrating over the full $2\pi$ gives $I_{\rm ring}=C|F_{hk\ell}|^2/(2k^2G)$.
+\par\endgroup
+When we include refraction, the external ray still determines the pixel and the internal wavevectors determine the scattering condition. {The radial delta function applies to discrete reflections. For finite stacks and continuous rods we use the intensity distributions in Secs.~\ref{sec:si_optics} and~\ref{subsec:si_rod_measure}, respectively.}
 
-For source state $s$, write the integrated pixel signal as $I_{p,s}$. Its average over the finite beam, $\overline I_p$, is the weighted sum
+Changing the incident direction moves the center of the Ewald sphere. Changing the wavelength also changes its radius. Even for parallel rays of the same wavelength, moving $\mathbf r_{\mathrm{hit}}$ changes the directions a pixel accepts. We therefore find the accepted arcs separately for each incident ray $s$. We denote this set by $\mathcal A_{p,hk\ell,s}$ and the limits of each arc $a$ by $\gamma_{a,-}$ and $\gamma_{a,+}$. Weighting the pixel intensity $I_{p,s}$ by the fraction $w_s$ of the incident beam gives
 \begin{equation}
- \overline I_p=\sum_s w_s I_{p,s},
+ \overline I_p=\sum_s w_s I_{p,s}
+ =C\sum_s w_s\sum_{hk\ell}
+   \frac{|F_{hk\ell}(\lambda_s)|^2}{k_s^2|\mathbf G_{hk\ell}|}
+   \sum_{a\in\mathcal A_{p,hk\ell,s}}
+   \int_{\gamma_{a,-}}^{\gamma_{a,+}}
+   A_{hk\ell}\!\left(\alpha_{G,s}(\gamma)\right)\,d\gamma .
 \label{eq:si_pixel_source_average}
 \end{equation}
-\reviewtext{PFM26-02-SI-W}{Keep wavelength-dependent geometry within each source contribution and one common experimental scale outside the average.}{The normalized weights $w_s$ describe incident-photon probabilities before sample and detector acceptance. Each $I_{p,s}$ uses its own wavelength, incident direction and scattering point, including $k_s^{-2}$ in Eq.~\eqref{eq:si_discrete_circle_signal} and the energy-dependent atomic factors. The same proportionality scale applies to every source state. At a single fixed wavelength, $k^{-2}$ is a common factor, but it remains inside a wavelength average.} Section~\ref{sec:si_ordered_comparisons} constructs profiles from these integrated pixel signals.
-\Needspace{8\baselineskip}
-\subsection{Detector and Ewald-selection illustration settings}
-\label{subsec:si_detector_figure_settings}
+{We multiply the fraction of the incident fluence $\Phi_{\rm inc}$ in each spectral line by the direction and wavelength weights, which sum to unity within the line. A ray missing the sample or pixel retains its weight $w_s$ and contributes zero there. For each direction, $I_{p,s}$ includes the average over the corresponding Gaussian distribution of transverse positions. This preserves the measured correlation between beam position and divergence.} Section~\ref{sec:si_ordered_comparisons} describes how we form the profiles from these pixel counts.
+\par\endgroup
 
-\paragraph{Detector angles.}
-The detector-angle drawing shows successive rotations about different axes. The matrices $\mathbf R_x$ and $\mathbf R_z$ denote rotations about laboratory $x$ and $z$. In the drawing, $\gamma_D$ turns the normal about $z$, and $\beta_D$ tilts it about the carried $x$ axis. Starting from outward normal $\hat{\mathbf n}_0=-\hat{\mathbf y}$, its final normal is $\hat{\mathbf n}_{\mathrm{det}}=\mathbf R_z(\gamma_D)\mathbf R_x(\beta_D)\hat{\mathbf n}_0$. The $\gamma_D$ arc ends at $\mathbf R_z(\gamma_D)\hat{\mathbf n}_0$, and the $\beta_D$ arc turns about the carried axis $\mathbf R_z(\gamma_D)\hat{\mathbf x}$. Both guide rays are reversed to place the arcs outside the detector. Detector calculations use the calibrated geometry in Sec.~\ref{sec:si_geometric_ray_acceptance}.
-
-\paragraph{Bragg arcs and pixel acceptance.}
-The Bragg-arc/pixel panels use $G=1.6$, Lorentzian fraction $\rho=0.28$, $k=|\mathbf k_i|=2$ and incidence $3^\circ$. \reviewcontinuation{PFM26-02}{The structural weight, polarization and optical weights are unity, and intensity is shown in relative units. The curve uses the $1/(k^2G)$ measure in Eq.~\eqref{eq:si_discrete_circle_signal}.} The detector is perpendicular to the incident ray, with zero exit refraction.
-
-\reviewtext{PFM21-13}{Connect the translucent sphere drawing and continuous intersection curve to their geometric meanings.}{The blue Ewald sphere and purple Bragg sphere are translucent. A solid teal curve traces their geometric intersection, with the pixel-accepted segment highlighted in orange.} Let $A_{\max}$ be the maximum density. Purple represents $A_{hk\ell}$ using the logarithmic contrast $\ln(1+15A_{hk\ell}/A_{\max})/\ln16$ and surface lighting. Only the upper hemisphere is colored. The lower hemisphere remains neutral, with the full-sphere normalization and color scale retained.
-
-\paragraph{Discrete Bragg reflections mapped to two detector poses.}
-Two detector orientations map the same scattering ensemble to different arc shapes and positions. \reviewtext{PFM21-18}{Specify the schematic lattice and the Gaussian normal-profile width used by the detector-mapping renderer.}{The construction uses a schematic hexagonal reciprocal lattice. Reflections $(h,k)=(1,0),(1,1)$ at $\ell=2,3,4$, plus $(003)$ and $(006)$, each have unit weight. Writing the ring radius as $G_R(r)$, the scales are $G_R(1)=1$, $|\mathbf c^*|=0.5$ and $k=3.4$. Incidence is $20^\circ$, with Gaussian normal spread $\sigma=3^\circ$ ($\rho=0$), independent uniform basal orientation, unit optical weights and straight exit rays.} \reviewtext{PFM21-19}{Distinguish the fixed incident ray in the figure from the finite-beam average used in the full calculation.}{The example uses one monochromatic incident ray at a fixed scattering point. Beam size, divergence and wavelength spread are introduced through the source average in Eq.~\eqref{eq:si_pixel_source_average}.} \reviewcontinuation{PFM26-02}{An Ewald-circle segment of angle $d\gamma$ receives weight $A_{hk\ell}(\alpha_G)d\gamma/(k^2G)$, using the angular density defined above and relative intensity units.}
-
+\Needspace{16\baselineskip}
+Unless fitted separately, the Cu $K\alpha_1$ and $K\alpha_2$ fractions are 0.658762 and 0.341238.
 \begin{center}
 \small
-\begin{tabularx}{\linewidth}{@{}p{0.27\linewidth}X@{}}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
 \toprule
-Setting & Value or procedure \\
+Figure & Incident directions and wavelengths used in the beam average \\
 \midrule
-Reference detector & Perpendicular to the incident ray at unit sample distance. Horizontal range $[-0.9,0.9]$, vertical range $[0,2.37]$. \\
-Pixels and beam center & $240\times316$ square pixels of pitch $0.0075$. Beam center at column 120, row 316 in both poses. \\
-Second detector pose & Rotate $-5^\circ$ about the positive column axis, then $15^\circ$ about the rotated upward axis, around the direct-beam intersection. The first rotation moves the upper edge away from the sample. \\
-Integration & Accumulate 524,288 equally spaced samples per exact Ewald circle into native pixels. Doubling from 262,144 changes either detector's total intensity by less than $4\times10^{-6}$ relatively. \\
-Display & Sum $2\times2$ native-pixel blocks, retaining native coordinates. A shared logarithmic range from $10^{-4}$ to one times the common maximum block sum preserves relative contrast. \\
+10(a) & Eight Gauss--Hermite wavelengths per line. Within each line the direction with positive horizontal and negative vertical deviations had weight 0.42590 and each of the other three had weight 0.19137 (Sec.~S3.4).\\
+13 & Joint integration over position and direction with ten Gauss--Hermite wavelengths per line (Sec.~\ref{subsec:si_joined_profile_fit}).\\
+14 & Four directions per line. For Bi$_2$Se$_3$, $K\alpha_1$ at 1.540581~\AA\ and $K\alpha_2$ at 1.544428~\AA\ carried 65.56\% and 34.44\% of the incident intensity, respectively.\\
+15 & Four directions per line. For Bi$_2$Te$_3$, Cu $K\beta$ at 1.392234~\AA\ carried 0.211\%. We divided the remainder between $K\alpha_1$ at 1.540591~\AA\ and $K\alpha_2$ at 1.544577~\AA\ in the ratio 68.40 to 31.60. Only these two lines had an added wavelength spread of 0.000636~\AA\ (one standard deviation).\\
+20 and 22 & We paired each of eight angular deviations selected by Latin hypercube sampling\cite{McKay1979} with its opposite, giving 16 directions per Cu $K\alpha$ line and 32 source states per film.\\
 \bottomrule
 \end{tabularx}
 \end{center}
-A marks the same positive-horizontal, zero-tilt crossing of $(r,\ell)=(1,3)$ in both poses. Native arrays retain full resolution.
+
+\Needspace{8\baselineskip}
+\subsection{Geometry of Figs.~3, 11 and 12}
+\label{subsec:si_detector_figure_settings}
+
+\paragraph{Detector angles.}
+The inset in Fig.~3 shows how we tilt the detector in two steps. We rotate the detector normal $\hat{\mathbf n}_0=-\hat{\mathbf y}$ through $\gamma_D$ about $z$ and then through $\beta_D$ about the rotated $x$ axis. With $\mathbf R_z$ and $\mathbf R_x$ rotations about laboratory $z$ and $x$, the first arc ends at $\mathbf R_z(\gamma_D)\hat{\mathbf n}_0$. The second turns about $\mathbf R_z(\gamma_D)\hat{\mathbf x}$, giving $\hat{\mathbf n}_{\mathrm{det}}=\mathbf R_z(\gamma_D)\mathbf R_x(\beta_D)\hat{\mathbf n}_0$. We reverse both guide rays to draw the arcs outside the detector. For the calculations we use the calibrated geometry in Sec.~\ref{sec:si_geometric_ray_acceptance}.
+
+\paragraph{Bragg arcs and pixel acceptance.}
+To calculate the area shaded in Fig.~11(c) we use one ray incident on the film at $3^\circ$. We use $G=1.6$ and $k=2$ in the same reciprocal-length units, with $\widetilde{\alpha}_G=50^\circ$. The normal distribution has Gaussian width $\sigma=5^\circ$, Lorentzian width $\Gamma=12^\circ$ and Lorentzian fraction $\rho=0.28$. {With unit structural, polarization and optical weights and $C=1$ in relative units, Eq.~\eqref{eq:si_discrete_circle_signal} gives $0.15625\,A_{hk\ell}(\alpha_G(\gamma))$ per radian [Fig.~11(c)].}
+
+We place the detector perpendicular to the beam and neglect exit refraction. We measure $\gamma$ from $+x'$ toward $+z'$. In units of the sample-to-detector distance, the pixel spans $0.70\leq x'\leq0.84$ and $0.69\leq z'\leq0.83$. The orange arc in Fig.~11(b) crosses $z'=0.69$ and $x'=0.70$ at $\gamma_-=0.6944$ and $\gamma_+=0.8643$ rad, respectively. The area under the curve between these limits gives $0.00877$ in relative units [Fig.~11(c)].
+
+{In both views of Fig.~11(a) the teal ring lies on the blue Ewald sphere and the purple Bragg sphere. We preserve ray directions and choose the detector distance for clarity.} We shade the upper hemisphere by $\ln(1+15A_{hk\ell}/A_{\max})/\ln16$ with surface lighting and leave the lower half neutral. We normalize $A_{hk\ell}$ and find its maximum $A_{\max}$ over the full sphere.
+
+\paragraph{The same reflections at two detector orientations.}
+In Fig.~12 we tilt the detector while keeping the scattered rays fixed. {For the schematic hexagonal lattice we give unit weight to $(h,k)=(1,0),(1,1)$ at $\ell=2,3,4$, and to $(003)$ and $(006)$. In common reciprocal-length units the ring radius $G_R(1)=1$ for $r=1$, $|\mathbf c^*|=0.5$ and $k=3.4$. We use $20^\circ$ incidence, a Gaussian tilt distribution with $\sigma=3^\circ$ ($\rho=0$), independent uniform basal rotation, unit optical weights and straight exit rays.} {We use one monochromatic ray and one scattering point. Equation~\eqref{eq:si_pixel_source_average} introduces the beam size, divergence and wavelength spread.} {An interval $d\gamma$ along a Debye ring contributes $A_{hk\ell}(\alpha_G)d\gamma/(k^2G)$ in relative units.}
+
+In both images $A$ marks the zero-tilt crossing of $(r,\ell)=(1,3)$ on the positive horizontal side.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.07}
+\begin{tabularx}{\linewidth}{@{}p{0.22\linewidth}X@{}}
+\toprule
+Setting & Detector geometry and integration in Fig.~12\\
+\midrule
+Reference plane & Normal to the beam at unit distance. The horizontal and vertical ranges are $[-0.9,0.9]$ and $[0,2.37]$.\\
+Pixels & $240\times316$ squares of pitch $0.0075$, with the beam center at column 120, row 316 in both images.\\
+Tilt & About the beam center we rotate by $-5^\circ$ about the positive column axis, moving the top away from the sample, then by $15^\circ$ about the rotated upward axis.\\
+Ring integration & Doubling the number of equally spaced contributions per ring from 262,144 to 524,288 changes each detector total by less than $4\times10^{-6}$ of its value.\\
+Display & We sum $2\times2$ pixels for display only. Both log scales span $10^{-4}$ to 1 times the common maximum sum.\\
+\bottomrule
+\end{tabularx}
+\end{center}

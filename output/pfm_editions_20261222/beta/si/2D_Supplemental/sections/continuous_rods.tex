@@ -1,0 +1,70 @@
+\Needspace{16\baselineskip}
+\section{Finite stacks and continuous rod intensity}
+\label{sec:si_continuous_rods}
+
+In Fig.~11 we collected part of a Debye ring at one Bragg order $\ell$. In Fig.~16 we also see intensity between the orders along $r=1$. In a finite stack the waves scattered by successive layers need not cancel there.\cite{AlsNielsenMcMorrow2001} We therefore allow $L$ to vary continuously along the rod.
+
+At each $L$, basal rotation traces a ring about the crystallite normal. Together the rings form the cylinder in Fig.~19(b). As we follow its intersection with the Ewald sphere, we move along the rod from one $L$ to the next. The $r=0$ rod lies on the rotation axis and remains a line.
+
+\subsection{Interference between layers}
+
+To find how the intensity varies with $L$, we add the waves scattered by the layers. At each point $\mathbf G_{hk}(L)=h\mathbf a^*+k\mathbf b^*+L\mathbf c^*$ along the rod, the position $\mathbf t_n$ of layer $n$ sets its phase. Its amplitude $F_{hk,n}$ includes displacement and anomalous scattering factors at wavelength $\lambda_s$. For $N$ layers scattering coherently we obtain
+\begin{equation}
+A_{N,hk}(L,\lambda_s)=\sum_{n=0}^{N-1}F_{hk,n}(L,\lambda_s)
+\exp[i\mathbf G_{hk}(L)\cdot\mathbf t_n].
+\label{eq:si_finite_stack_amplitude}
+\end{equation}
+We use the same phase convention for an atom at $\mathbf r_a$, $\exp(i\mathbf G\cdot\mathbf r_a)$. In rhombohedrally centered Bi$_2$Se$_3$, successive layers separated by $c/3$ also shift in the basal plane. On the $(0,0)$ rod this shift leaves the phase unchanged. On a non-specular rod it can change the interference between layers.
+
+\par\begingroup
+We write the relative intensity per unit $L$ as $S_{hk}=\mathcal C_{\mathrm{str}}|A_{N,hk}|^2$, with $\mathcal C_{\mathrm{str}}=1$ per stack or $1/N$ per layer. For disordered stacks we first average $|A_{N,hk}|^2$ over sequences. We use the same normalization for all populations before weighting them by their respective fractions. For PbI$_2$ we report the intensity per I--Pb--I trilayer (Sec.~\ref{sec:si_pbi2_transition}).
+\par\endgroup
+
+\subsection{From a rod segment to a pixel}
+\label{subsec:si_rod_measure}
+
+A pixel fixes a range of outgoing directions. For each direction $\hat{\mathbf r}$ we work back to the point $\mathbf q=k\hat{\mathbf r}-\mathbf k_i$ on the Ewald sphere. Its height along $\hat{\mathbf n}_c$ gives $q_z=\mathbf q\cdot\hat{\mathbf n}_c$. Tilting the crystallite changes the $L$ sampled at this point. We assign $L_{\mathrm{proj}}$ to the pixel using the substrate normal and the internal phase transfer (Sec.~S5).
+
+The same rod segment must carry the same intensity whether we measure its length in $L$ or in $q_z$. Thus $S_{hk}\,dL=S_{q,hk}\,dq_z$. One unit of $L$ spans $|\mathbf c^*|=2\pi/c$, giving
+\begin{equation}
+q_z=|\mathbf c^*|L,\qquad
+S_{hk}=|\mathbf c^*|S_{q,hk}.
+\label{eq:si_rod_measure_conversion}
+\end{equation}
+The larger the radius $G_R$, the farther a rod segment moves for a given basal rotation. For $G_R>0$, an arc $G_R\,d\beta$ and height $|\mathbf c^*|\,dL$ enclose an area $dA_{\mathrm{cyl}}$ on the cylinder. With uniform basal rotation this area receives the fraction $d\beta/(2\pi)$ of the segment intensity. Including the relative rod population $P_{hk}$ gives the intensity per unit area $\rho_{\mathrm{cyl},hk}$,
+\begin{equation}
+dA_{\mathrm{cyl}}=G_R|\mathbf c^*|\,d\beta\,dL,\qquad
+\rho_{\mathrm{cyl},hk}=\frac{P_{hk}S_{hk}}{2\pi G_R|\mathbf c^*|}.
+\label{eq:si_cylinder_density}
+\end{equation}
+Integrating around the cylinder recovers $P_{hk}S_{hk}\,dL$. We sum over rods of the same radius and treat the axial rod separately.
+
+At fixed $\hat{\mathbf n}_c$ we can now locate the crossings in Fig.~19(c). The components of the incident wavevector normal and parallel to the layers are $k_n=\mathbf k_i\cdot\hat{\mathbf n}_c$ and $\mathbf k_i-k_n\hat{\mathbf n}_c$, respectively. We denote the magnitude of the latter by $k_\parallel$ and measure $\beta$ from this projection when $k_\parallel>0$. Expanding $|\mathbf k_i+\mathbf G'|^2=k^2$ gives
+\[
+ 2G_R k_\parallel\cos\beta=-(G_R^2+q_z^2+2k_n q_z).
+\]
+For $k_\parallel>0$ the ring crosses the sphere twice when $|\cos\beta|<1$. The crossings coincide at $|\cos\beta|=1$. For $k_\parallel=0$ the entire ring lies on the sphere when the right side vanishes.
+
+As we vary $\hat{\mathbf n}_c$, different cylinders pass through the same point $\mathbf q$. The signed distance from $\mathbf q$ to the cylinder is $f=|\mathbf q\times\hat{\mathbf n}_c|-G_R$. The factor $\delta(f)$ selects the cylinders through $\mathbf q$. For each we sample the rod at $L=q_z/|\mathbf c^*|$. Averaging over the normals gives the relative intensity per outgoing steradian,
+\[
+ \frac{dI^{\mathrm{rel}}_{hk}}{d\Omega_f}(\hat{\mathbf r})
+ =\int \rho_{\mathrm{cyl},hk}(L)\,\delta(f)\,dP_{\mathrm{normal}} .
+\]
+The pixel collects the part of each intersection within its solid angle $\Omega_p$ (Sec.~\ref{subsec:si_pixel_acceptance}). On the Ewald sphere we measure $s$ along the intersection and $u$ perpendicular to it. An area $ds\,du$ on this sphere of radius $k$ subtends $d\Omega_f=ds\,du/k^2$.
+
+At a shallow crossing we travel farther across the sphere for the same change in $f$. To account for this we project the cylinder normal $\hat{\mathbf m}=(\mathbf q-q_z\hat{\mathbf n}_c)/G_R$ onto the tangent plane of the sphere. If $\theta_{\mathrm{cut}}$ is the angle between $\hat{\mathbf m}$ and the sphere normal $\hat{\mathbf r}$, the projection has length $|\partial f/\partial u|=|\hat{\mathbf m}\times\hat{\mathbf r}|=\sin\theta_{\mathrm{cut}}$. Integrating $\delta(f)$ across a transverse crossing leaves $ds/(k^2\sin\theta_{\mathrm{cut}})$. For $P_{hk}=1$ this gives the integral over the accepted segments $\Gamma_p(\hat{\mathbf n}_c)$ in Sec.~4.2 of the main text.
+\Needspace{10\baselineskip}
+\subsection{Rod intensities and pixel acceptance in Fig.~19}
+To follow three peaks from a rod onto the Ewald sphere in Fig.~19(a--d), we place a Gaussian of width $\sigma_L=0.16$ at each of $L=1$, 2 and 3. Dividing by their sum at $L=2$ sets $S_{hk}(2)=1$,
+\begin{equation}
+ S_{hk}(L)=\frac{1}{Z_L}\sum_{j=1}^{3}\exp\!\left[-\frac{(L-j)^2}{2\sigma_L^2}\right],
+ \qquad Z_L=1+2\exp\!\left[-\frac{1}{2\sigma_L^2}\right].
+ \label{eq:si_cylinder_illustration_profile}
+\end{equation}
+Here $G_R=|\mathbf c^*|=1$, $k=3.4$, $0.15\le L\le3.55$ and incidence is $20^\circ$. In (c) the aligned cylinder (dashed) and two tilts ($\alpha=9^\circ$, $\phi=35^\circ$, $215^\circ$) have opacities 0.9, 1 and 0.65. In (d) the $3^\circ$ and $9^\circ$ Gaussian tilt components, each normalized on the $18^\circ$ cone, have weights 82\% and 18\%. Opacity is 12 times the orientation probability times $S_{hk}(L)$, capped at one.
+
+In Fig.~19(e) we follow one ray at $4.7693^\circ$ incidence with $\lambda=1.540592425$~\AA. For each of the 91 rods at 12 radii we average over the tilts and stacking sequences of Sample~III (Sec.~S7.4). We set the optical and polarization weights to one. The width of the square pixel is 0.20 times the perpendicular detector distance. It subtends 0.02261~sr.
+
+Two points on a rod can lie at the same distance $G=|\mathbf q|>G_R$ from the origin. We therefore include both $L=\pm\sqrt{G^2-G_R^2}/|\mathbf c^*|$. At each $L$ we find the orientation density $A$ from Eq.~\eqref{eq:si_mosaic_tilt_average} for $P>0$ and its fixed-tilt limit for $P=0$. On each branch $|dG/dL|=|\mathbf c^*|^2|L|/G$. Dividing $S_{hk}(L)A\,|dL|$ by $G^2|dG|$ gives $S_{hk}(L)A/(G|\mathbf c^*|^2|L|)$ per steradian. We integrate in $L$ to include $L=0$ where the branches of a nonaxial rod meet.
+
+For display we omit $2\theta<0.15^\circ$, raise the patch by $k/8$ and average in $2\theta$ with a Gaussian ($\sigma=0.375^\circ$) weighted by solid angle. The logarithmic scale spans 12 to 200 relative units after multiplication by 0.004.

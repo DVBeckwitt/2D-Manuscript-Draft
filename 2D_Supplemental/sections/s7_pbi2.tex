@@ -2,25 +2,13 @@
 \section{PbI\texorpdfstring{$_2$}{2} stacking-disorder model}
 \label{sec:si_pbi2_transition}
 
-Stacking faults change the interference between I--Pb--I trilayers and redistribute
-intensity along a rod. The PbI$_2$ calculation assigns probabilities to the
-allowed changes in lateral position and orientation, then averages the
-scattering from finite stacks.
+In Fig.~18 we shift the upper two trilayers of a four-trilayer stack. The spacing stays the same, yet the intensity along $r=1$ changes. To see why, we follow the phase of each wave across the shifted interface.
 
-\subsection{Trilayer amplitudes and six-state basis}
+\subsection{Position and orientation of one trilayer}
 
-Each trilayer has one of three lateral positions, called registries, and one of
-two orientations. The registries $\rho=0,1,2$ have fractional translations
-$(0,0)$, $(1/3,2/3)$ and $(2/3,1/3)$, respectively. These translations give
-different phases on stacking-sensitive rods. The orientations $\sigma=+,-$
-exchange the upper and lower iodine-plane positions at fixed Pb registry.\cite{Palosz1990}
-Here $\sigma$ labels orientation, distinct from the mosaic width.
+We specify the lateral position, or registry, of an I--Pb--I trilayer\cite{Palosz1990} by the position of its Pb plane. The three registries $\rho=0,1,2$ correspond to fractional basal coordinates $(0,0)$, $(1/3,2/3)$ and $(2/3,1/3)$, respectively. At the same Pb registry we can interchange the lateral positions of the upper and lower iodine planes. This reverses the trilayer orientation, which we label $\sigma=+,-$. Here $\sigma$ is distinct from the mosaic width.
 \Needspace{8\baselineskip}
-The atomic scattering weights $f_{\mathrm{Pb}}$ and $f_{\mathrm I}$ depend on
-$G=|\mathbf G_{hk}(L)|$ and source wavelength $\lambda_s$, using the atomic-factor convention in Sec.~\ref{sec:si_structure_factor_conventions}.
-With the Pb plane as origin, let $\Delta z_{\mathrm{I-Pb}}$ be the normal
-Pb--I offset and $\eta=\Delta z_{\mathrm{I-Pb}}/c$ its fractional value.
-The amplitudes $F_+$ and $F_-$ for the two trilayer orientations are
+Taking the Pb plane as our origin, the iodine planes lie at fractional heights $\pm\eta$, where $\eta=\Delta z_{\mathrm{I-Pb}}/c$ and $\Delta z_{\mathrm{I-Pb}}$ is the normal Pb--I separation. We add the amplitudes from the three planes, using the atomic scattering weights $f_{\mathrm{Pb}}$ and $f_{\mathrm I}$ at $G=|\mathbf G_{hk}(L)|$ and wavelength $\lambda_s$ (Sec.~\ref{sec:si_structure_factor_conventions}). The two orientations give
 \begin{align}
  F_+(h,k,L)={}&f_{\mathrm{Pb}}+
  f_{\mathrm I}\exp\!\left\{2\pi i\left[\frac{2h+k}{3}+L\eta\right]\right\}
@@ -29,37 +17,23 @@ The amplitudes $F_+$ and $F_-$ for the two trilayer orientations are
  F_-(h,k,L)={}&F_+(h,k,-L).
  \label{eq:si_pbi2_Fminus}
 \end{align}
-The scattering-weight arguments are suppressed below.
+Changing the sign of $L$ interchanges the height phases of the two iodine planes. We leave the dependence of the atomic weights on $G$ and $\lambda_s$ implicit.
 
-A forward registry step contributes the phase
-$\omega_{hk}=\exp[2\pi i(h+2k)/3]$ defined in the main text.
-A state is labeled $\rho F_\sigma$ and has amplitude
-$\omega_{hk}^{\rho}F_\sigma$. The three positions and two orientations give six
-states.
+Advancing the registry by one step multiplies the amplitude by $\omega_{hk}=\exp[2\pi i(h+2k)/3]$. We label the six possible states $\rho F_\sigma$. The digit gives the registry and the sign gives the orientation. Thus $0F_+$ scatters with amplitude $F_+$ and $1F_+$ with $\omega_{hk}F_+$. In general the amplitude is $\omega_{hk}^{\rho}F_\sigma$.
 
 \Needspace{10\baselineskip}
-\subsection{Interface law and rod-dependent matrix}
+\subsection{From one interface to the transition matrix}
 
-Each interface either preserves the trilayer orientation or reverses it.
-The probability $a$, distinct from the basal lattice constant, describes an
-event preserving registry and orientation. Probabilities $b_+$ and $b_-$ describe
-registry shifts by $+1$ and $-1$ while preserving orientation. Every allowed
-orientation flip includes a registry shift. The two flip probabilities are
-$d_+$ and $d_-$. For $d_+$, an $F_+\rightarrow F_-$
-step advances the registry and an $F_-\rightarrow F_+$ step returns it.
-The directions are interchanged for $d_-$. Exactly one of the five events occurs, so the
-interface probability vector $\boldsymbol{\theta}$ has nonnegative entries
-that sum to one:
+In 2H and 6H the orientation of successive trilayers stays the same (Fig.~17). We can retain the registry with probability $a$ or shift it by $+1$ or $-1$ modulo three with probabilities $b_+$ and $b_-$. Here $a$ is a probability, distinct from the basal lattice constant.
+
+In 4H the orientation reverses at each step (Fig.~21). We allow two ways to reverse it, each accompanied by a shift. With probability $d_+$ we advance the registry for $+\to-$ and step back for $-\to+$. With probability $d_-$ we interchange the two shifts. At each interface we take one of these five steps. Their probabilities are nonnegative and sum to one,
 \begin{equation}
  \boldsymbol{\theta}=(a,b_+,b_-,d_+,d_-),\qquad
  a+b_++b_-+d_++d_-=1.
  \label{eq:si_pbi2_interface_law}
 \end{equation}
 
-To calculate interference, each interface probability is multiplied by the
-phase from its registry shift. These contributions form a two-orientation
-matrix. Rows give the current orientation and columns the next, in the order
-$(+,-)$:
+For the steps from $+$ to $+$ we weight $1,\omega_{hk},\omega_{hk}^{-1}$ by $a,b_+,b_-$, respectively. Their sum gives $M_{++}$ of Sec.~4.1. A reversal also changes the amplitude of the next trilayer from $F_+$ to $F_-$ or vice versa. We therefore keep a separate sum for each starting and ending orientation. The rows of $M$ give the starting orientation and the columns give the ending orientation, both in the order $(+,-)$,
 \begin{equation}
  M(\omega_{hk})=
  \begin{pmatrix}
@@ -68,35 +42,46 @@ $(+,-)$:
  \end{pmatrix}.
  \label{eq:si_pbi2_Momega}
 \end{equation}
-Diagonal entries preserve orientation and off-diagonal entries reverse it.
-Setting the registry phase to one gives the ordinary transition probabilities,
-$P=M(1)$, used to calculate the orientation populations.
+For example, a $d_+$ step contributes $d_+\omega_{hk}$ to $M_{+-}$ and $d_+\omega_{hk}^{-1}$ to $M_{-+}$. Setting the phase factor to one gives the transition probabilities $P=M(1)$ irrespective of registry.
 
-\subsection{Correlations for a finite stack}
+\subsection{Interference between pairs of trilayers}
 
-Interference between two trilayers depends on their amplitudes and the phase
-accumulated between them. For separation by $\Delta$ interfaces, the matrix power
-$M^\Delta$ sums the allowed sequences of $\Delta$ interfaces with their
-probabilities and registry phases.\cite{HendricksTeller1942,KakinokiKomura1965,Hart2018}
-For a stack of $N$ trilayers, let $\boldsymbol{\pi}^{\mathrm{ori}}_0$ be the
-starting orientation probabilities, a nonnegative row vector whose entries
-sum to one. The orientation probabilities in layer $n$ form the row vector
-$\boldsymbol{\pi}^{\mathrm{ori}}_n=\boldsymbol{\pi}^{\mathrm{ori}}_0P^n$.
-Let $\sigma$ and $\sigma'$ label the earlier and later trilayer orientations,
-with amplitudes $F_\sigma$ and $F_{\sigma'}$. Writing the population components as
-$\pi^{\mathrm{ori}}_{n,\sigma}$, the averaged amplitude product for layers
-$n$ and $n+\Delta$, denoted $K_{n,\Delta}$, is
+We number the four trilayers in Fig.~18 from 0 to 3. With spacing $d$ and $q_z=2\pi L/c$, the wave scattered by trilayer $n$ has amplitude $A_n=F_{\sigma_n}\omega_{hk}^{\rho_n}e^{iq_znd}$. Squaring the magnitude of their sum pairs each wave with every other wave. We group the pairs by the number $\Delta$ of interfaces between them,
+\[
+ \left|\sum_{n=0}^{3}A_n\right|^2
+ =\sum_{n=0}^{3}|A_n|^2+2\operatorname{Re}\!\Bigl[
+ \,\underbrace{A_0^*A_1+A_1^*A_2+A_2^*A_3}_{\Delta=1}
+ +\underbrace{A_0^*A_2+A_1^*A_3}_{\Delta=2}
+ +\underbrace{A_0^*A_3}_{\Delta=3}\,\Bigr].
+\]
+The first sum gives the individual intensities. Each pair occurs with its complex conjugate, giving twice its real part. We have three pairs separated by $d$, two by $2d$ and one by $3d$. In Fig.~18 only one adjacent pair spans the fault, but both pairs separated by $2d$ and the pair separated by $3d$ span it. Shifting trilayers 2 and 3 together leaves their relative phase unchanged.
+
+We now allow a registry step at each interface while keeping all four trilayers in the $+$ orientation, as in the 2H and 6H model. Each interface independently contributes the same mean registry factor $M_{++}=a+b_+\omega_{hk}+b_-\omega_{hk}^{-1}$. For a pair separated by $2d$ we multiply the two factors to obtain $M_{++}^2$. Averaging the expansion above and dividing by four gives the intensity per trilayer per unit $L$,
+\[
+ S_{hk}(L)=|F_+(h,k,L)|^2
+ \left[1+\tfrac{1}{2}\operatorname{Re}\!\left(
+ 3M_{++}e^{iq_zd}+2M_{++}^2e^{2iq_zd}+M_{++}^3e^{3iq_zd}
+ \right)\right].
+\]
+The coefficients count pairs. The powers of $M_{++}$ count the interfaces between the two trilayers of each pair.
+
+For $N$ trilayers the first member of a pair can lie anywhere from $n=0$ to $N-1-\Delta$. This gives $N-\Delta$ pairs at separation $\Delta d$.\cite{KakinokiKomura1954,KakinokiKomura1965} Each has the same height factor $e^{iq_zd\Delta}$. The registry factor $\omega_{hk}^{\rho_{n+\Delta}-\rho_n}$ depends only on the intervening shifts.
+
+Once we allow reversals, we also need the orientation of each member of the pair. For stacks with parent sequence $j$ we specify the probabilities of starting in $+$ and $-$ by the row vector $\boldsymbol{\pi}^{\mathrm{ori}}_0$. Its entries are nonnegative and sum to one. Applying the same transition probabilities at each interface gives $\boldsymbol{\pi}^{\mathrm{ori}}_n=\boldsymbol{\pi}^{\mathrm{ori}}_0P^n$ at trilayer $n$.\cite{Hart2018}
+
+Two $+$ trilayers separated by $2d$ can now have either a $+$ or a $-$ trilayer between them. The two contributions give $(M^2)_{++}=M_{++}^2+M_{+-}M_{-+}$. Across $\Delta$ interfaces, $[M^\Delta]_{\sigma\sigma'}$ sums the phases of all paths from $\sigma$ to $\sigma'$, each weighted by its probability.\cite{HendricksTeller1942,KakinokiKomura1965} We multiply by the two scattering amplitudes and average over the starting orientation. Apart from the height factor, the mean pair product is
 \begin{equation}
- K_{n,\Delta}=\sum_{\sigma,\sigma'\in\{+,-\}}
+ \begin{aligned}
+ K_{n,\Delta}
+ &=\left\langle F_{\sigma_n}^*F_{\sigma_{n+\Delta}}
+       \omega_{hk}^{\rho_{n+\Delta}-\rho_n}\right\rangle_j\\
+ &=\sum_{\sigma,\sigma'\in\{+,-\}}
  \pi^{\mathrm{ori}}_{n,\sigma}F_\sigma^*
- [M(\omega_{hk})^\Delta]_{\sigma\sigma'}F_{\sigma'}.
+ [M(\omega_{hk})^\Delta]_{\sigma\sigma'}F_{\sigma'} .
+ \end{aligned}
  \label{eq:si_pbi2_pair_kernel}
 \end{equation}
-All $N$ layers contribute individual-layer intensity, while
-$N-\Delta$ pairs contribute interference at separation $\Delta$. For a
-population $j$ associated with a periodic parent stacking form (a polytype), their
-averages give the individual-layer intensity $S_{\mathrm{self},hk}^{(j)}$
-and the pair correlation $C_{hk}^{(j)}$ used in the main text:
+We average the individual intensities over $N$ trilayers to obtain $S_{\mathrm{self},hk}^{(j)}$. For each separation we average $K_{n,\Delta}$ over the $N-\Delta$ starting positions to obtain $C_{hk}^{(j)}$,
 \begin{align}
  S_{\mathrm{self},hk}^{(j)}(L,\lambda_s)
  &=\frac{1}{N}\sum_{n=0}^{N-1}
@@ -108,82 +93,81 @@ and the pair correlation $C_{hk}^{(j)}$ used in the main text:
  \qquad 1\leq\Delta<N.
  \label{eq:si_pbi2_main_correlation}
 \end{align}
-For trilayer spacing $d$ and normal momentum transfer $q_z=2\pi L/c$,
-the distance between the layers adds the phase $e^{iq_zd\Delta}$.
-Let $I_N^{(j)}$ be the complete-stack intensity before disorder averaging.
-The main-text pair sum uses the intensity per trilayer,
-$S_{hk}^{(j)}=\langle I_N^{(j)}\rangle/N$.
-Population labels and source wavelength are implicit in
-$F_\pm$, $M$, $P$ and $K_{n,\Delta}$. The finite sums include the reduced
-number of pairs near the stack ends.
+We now multiply the mean for each separation by the number of pairs and restore the height factor. Adding all separations gives the intensity per trilayer per unit $L$, $\langle |A_{N,hk}|^2\rangle_j/N$ (Sec.~\ref{sec:si_continuous_rods}),
+\begin{equation}
+ S_{hk}^{(j)}(L,\lambda_s)
+ =S_{\mathrm{self},hk}^{(j)}(L,\lambda_s)
+ +\frac{2}{N}\operatorname{Re}\sum_{\Delta=1}^{N-1}
+ (N-\Delta)C_{hk}^{(j)}(\Delta;L,\lambda_s)e^{iq_zd\Delta}.
+ \label{eq:si_pbi2_pair_sum}
+\end{equation}
+Starting in $+$ and setting $d_+=d_-=0$ recovers the 2H and 6H model. Now $S_{\mathrm{self},hk}^{(j)}=|F_+|^2$ and Eq.~\eqref{eq:si_pbi2_pair_kernel} gives $K_{n,\Delta}=|F_+|^2M_{++}^\Delta$ for every starting position. Suppressing the population and wavelength indices, Eq.~\eqref{eq:si_pbi2_pair_sum} reduces to
+\[
+ S_{hk}(L)=|F_+(h,k,L)|^2
+ \left[1+\frac{2}{N}\operatorname{Re}\sum_{\Delta=1}^{N-1}
+ (N-\Delta)M_{++}^{\Delta}e^{iq_zd\Delta}\right].
+\]
+\Needspace{10\baselineskip}
+\subsection{Fault probability and fraction of stacks}
 
-\subsection{Polytype-rich fault templates and population mixture}
-
-The fault probability $\epsilon_j$ specifies how often an interface departs
-from parent sequence $j$. The alternative events specify the type of fault.
-The parent-event vectors $\mathbf e_{2H}$, $\mathbf e_{4H}$ and $\mathbf e_{6H}$
-select $a$, $d_+$ and $b_+$, respectively
-(Table~\ref{tab:si_parent_cycles}). Let $\mathbf q_j$ be the probability vector
-over alternative events. The interface probability vector
-$\boldsymbol{\theta}_j$ assigns probability $1-\epsilon_j$ to the parent
-event and distributes $\epsilon_j$ among the alternatives:
+A fault changes the interference within a stack. For separate, incoherent stacks we add the intensities. We first specify the probability $\epsilon_j$ of departing from the parent sequence $j$ at one interface. The unit vectors $\mathbf e_{2H}$, $\mathbf e_{6H}$ and $\mathbf e_{4H}$ select the parent steps $a$, $b_+$ and $d_+$, respectively (Table~\ref{tab:si_parent_cycles}). We take the parent step with probability $1-\epsilon_j$. Given a fault, we choose among the remaining steps with probabilities $\mathbf q_j$. Thus
 \begin{equation}
  \boldsymbol{\theta}_j(\epsilon_j)
  =(1-\epsilon_j)\mathbf e_j+\epsilon_j\mathbf q_j,
- \qquad j\in\{2H,4H,6H\}.
+ \qquad j\in\{2H,6H,4H\}.
  \label{eq:si_pbi2_fault_parameterization}
 \end{equation}
-The meaning of $0\leq\epsilon_j\leq1$
-therefore depends on the chosen alternatives $\mathbf q_j$. Here each of the
-four alternatives has probability $\epsilon_j/4$. In the order
-$(a,b_+,b_-,d_+,d_-)$,
+The effect of a given $0\leq\epsilon_j\leq1$ depends on which alternative steps we allow. Here we assign each of the four alternatives probability $\epsilon_j/4$ per interface. In the order $(a,b_+,b_-,d_+,d_-)$ we have
 \begin{align}
  \mathbf q_{2H}&=\left(0,\frac14,\frac14,\frac14,\frac14\right),\\
- \mathbf q_{4H}&=\left(\frac14,\frac14,\frac14,0,\frac14\right),\\
- \mathbf q_{6H}&=\left(\frac14,0,\frac14,\frac14,\frac14\right).
+ \mathbf q_{6H}&=\left(\frac14,0,\frac14,\frac14,\frac14\right),\\
+ \mathbf q_{4H}&=\left(\frac14,\frac14,\frac14,0,\frac14\right).
  \label{eq:si_pbi2_fault_templates}
 \end{align}
-Different parent-rich stacks are assumed to scatter incoherently, so their
-calculated intensities add with population fractions
-$w_j\geq0$ and $w_{2H}+w_{4H}+w_{6H}=1$.
-This gives three fault probabilities and two independent population weights.
-Stack length $N$, scale and broadening are separate parameters.
-When the data do not separately constrain the three fault probabilities, the
-starting model uses $\epsilon_{2H}=\epsilon_{4H}=\epsilon_{6H}$.
-The detector/profile prediction and scale/background treatment are specified
-in Sec.~\ref{subsec:si_detector_derived_objectives}.
+For the opposite registry shifts in Sec.~S8.2 we interchange the $b_+$ and $b_-$ entries for 6H and the $d_+$ and $d_-$ entries for 4H in both $\mathbf e_j$ and $\mathbf q_j$. This gives five ordered sequences before we introduce faults.
+For incoherent stacks of equal length we weight each intensity by the fraction $w_j$ of stacks with parent $j$. Since $w_j\geq0$ and $w_{2H}+w_{6H}+w_{4H}=1$, we have two independent weights and three fault probabilities for one population per parent. In Sec.~\ref{subsec:si_detector_derived_objectives} we allow several populations within a family, each with its own fault probability.
 
-\subsection{Deterministic and phase-insensitive checks}
+Figure~19(e) uses the stacking and tilt distributions of Sample~III (Fig.~22). Each entry gives the fraction of all stacks with the indicated sequence and tilt distribution. The 2H columns give the fault probability $\epsilon_j$. The ordered 4H and 6H columns give the step repeated at every interface. The Gaussian widths $\sigma$ and Lorentzian width $\Gamma$ refer to the distributions in Sec.~S3.1.
+\begin{center}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\hline
+& \multicolumn{3}{c}{2H} & \multicolumn{2}{c}{4H} & \multicolumn{2}{c}{6H}\\
+Tilt width & $\epsilon_j=0$ & $0.20$ & $0.50$ & $d_+$ & $d_-$ & $b_+$ & $b_-$\\
+\hline
+$\sigma=1.2769^\circ$ & 0.1853 & 0.1239 & 0.1761 & 0.1237 & 0.0092 & 0.0000 & 0.1210\\
+$\sigma=2.7228^\circ$ & 0.0406 & 0.0271 & 0.0386 & 0.0271 & 0.0020 & 0.0021 & 0.0265\\
+$\Gamma=0.3811^\circ$ & 0.0243 & 0.0162 & 0.0231 & 0.0162 & 0.0012 & 0.0000 & 0.0158\\
+\hline
+\end{tabular}
+\end{center}
+For this illustration we start at $0F_+$ and use 45 equally spaced trilayers with $a=4.53772$~\AA, $d=c=7.03246$~\AA\ and $\eta=0.29995$. All sites are fully occupied and the atomic displacements are zero.
 
-At zero disorder, only the parent event remains. Repeating it generates the
-ordered cycles in Table~\ref{tab:si_parent_cycles}.
+\subsection{Ordered sequences and rods insensitive to stacking}
+
+Setting $\epsilon_j=0$ repeats the parent step at every interface. Starting at $0F_+$, we return to this state after one trilayer in 2H, three in 6H and two in 4H (Table~\ref{tab:si_parent_cycles}).
 \begin{table}[!htbp]
 \centering\small
-\caption{Ordered PbI$_2$ cycles from the initial state $0F_+$ when the parent event has unit probability.}
+\caption{Ordered PbI$_2$ sequences. Starting at $0F_+$, we repeat the same step at each interface until the initial state recurs.}
 \label{tab:si_parent_cycles}
 \begin{tabular}{lll}
 \toprule
 Parent & Parent event & State cycle from $0F_+$\\
 \midrule
 2H & $a=1$ & $0F_+\rightarrow0F_+$\\
-4H & $d_+=1$ & $0F_+\rightarrow1F_-\rightarrow0F_+$\\
 6H & $b_+=1$ & $0F_+\rightarrow1F_+\rightarrow2F_+\rightarrow0F_+$\\
+4H & $d_+=1$ & $0F_+\rightarrow1F_-\rightarrow0F_+$\\
 \bottomrule
 \end{tabular}
 \end{table}
 \FloatBarrier
-The $d_-=1$ and $b_-=1$ limits generate the opposite-handed 4H and 6H cycles.
+The $b_-=1$ and $d_-=1$ limits reverse the registry shifts in the 6H and 4H cycles, respectively.
+We use the label 6H following Alberti et al., who apply it to $R\bar{3}m$ PbI$_2$.\cite{Alberti2019}
+Beckmann distinguishes 6H and 6R.\cite{Beckmann2010Polytypes}
+Wolpert et al.\ list the ideal CdCl$_2$ sequence with fixed trilayer orientation and the same shift at each step as 3R or 6R.\cite{Wolpert2023Polytypism}
 
-\begin{reviewchange}{G07}{PFM29-26: retain the crystallite-specular and phase-insensitive conclusions, with a citation for the standard finite-stack Laue factor.}
-For integer $m$, the allowed events give identical amplitudes and phases on
-rods with \mbox{$h+2k=3m$}. Here $\omega_{hk}=1$. Writing the common trilayer
-amplitude as $F$ gives $F_+=F_-=F$.
-Equation~\eqref{eq:si_pbi2_pair_kernel} then gives
-$K_{n,\Delta}=|F|^2$ for every allowed transition law. The intensity reduces
-to the standard finite-stack Laue factor, the squared coherent sum for
-equally spaced identical layers,\cite{AlsNielsenMcMorrow2001}
-with the normalization above. This includes the crystallite-specular $r=0$
-rod and the $r=3$ family. At fixed stack length and trilayer structure,
-every allowed event law gives the same intensity on these rods.
-The calculated $r=0$ oscillations are finite-stack fringes.
-\end{reviewchange}
+\par\begingroup
+The same shift that changes the intensity along $r=1$ in Fig.~18 leaves the phase unchanged whenever $h+2k=3m$ for integer $m$. Then $\omega_{hk}=1$ and $2h+k$ is also a multiple of three. Both iodine planes have the same basal phase in Eq.~\eqref{eq:si_pbi2_Fplus}, so interchanging them leaves $F_+=F_-=F$. Equation~\eqref{eq:si_pbi2_pair_kernel} gives $K_{n,\Delta}=|F|^2$ for every choice of interface probabilities.
+
+Only the height phases remain in the pair sum. We obtain the usual Laue factor for equally spaced identical layers,\cite{AlsNielsenMcMorrow2001} multiplied by $|F|^2/N$. At fixed stack length, trilayer structure and spacing, all allowed sequences therefore give the same intensity on the crystallite-specular $r=0$ rod and the $r=3$ family. The oscillations calculated along $r=0$ are finite-stack fringes.
+\par\endgroup
