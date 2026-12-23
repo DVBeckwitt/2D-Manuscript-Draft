@@ -20,6 +20,9 @@
     .download { font-size: .9rem; white-space: nowrap }
     .meta { display: block; margin-top: .25rem }
     .meta { font-size: .88rem; color: #496072 }
+    .sources { border-top: 1px solid #bdcdcf; margin-top: 1.5rem; padding-top: 1rem }
+    .sources h2 { margin: 0 0 .6rem; font: 500 1.35rem/1.3 Georgia, serif }
+    .sources div { display: flex; gap: .55rem 1.75rem; flex-wrap: wrap; font-size: .94rem }
     aside { border-top: 1px solid #bdcdcf; padding-top: 1.4rem; margin-top: 1rem }
     aside p { max-width: 62ch; margin: .8rem 0 0; color: #385365; font-size: .94rem }
     aside .file { border: 0; padding: 0 }
@@ -32,13 +35,13 @@
 <body>
   <main>
     <header>
-      <p class="kicker">Manuscript draft &nbsp; / &nbsp; 18 December 2026</p>
+      <p class="kicker">Manuscript draft &nbsp; / &nbsp; 22 December 2026</p>
       <h1>Quantitative Modeling of X-ray Diffraction Images for Probing Texture and Stacking Disorder in Layered Thin Films</h1>
     </header>
     <div class="file">
       <div>
         <a class="read" href="view.html?file=main.pdf">Manuscript</a>
-        <span class="meta">34 pages · 16.5 MB</span>
+        <span class="meta">33 pages · 14.1 MB</span>
       </div>
       <a class="download" href="main.pdf" download aria-label="Download the manuscript PDF">Download PDF</a>
     </div>
@@ -53,13 +56,20 @@
       <div class="file">
         <div>
           <a class="read" href="view.html?file=beta_main.pdf">Beta manuscript and supporting information</a>
-          <span class="meta">72 pages · 20.5 MB</span>
+          <span class="meta">72 pages · 18.8 MB</span>
         </div>
         <a class="download" href="beta_main.pdf" download aria-label="Download the beta manuscript PDF">Download PDF</a>
       </div>
       <p>Temporary draft for internal use only. The beta includes synthetic illustrations and empirical fits for figure review. See the <a href="view.html?file=beta_main.pdf#page=33">note on page 33</a>. Use the main manuscript for comparisons with the physics model.</p>
       <a href="view.html?file=beta_main.pdf#page=34">Go to Part II. Supporting Information</a>
     </aside>
+    <section class="sources" aria-labelledby="source-title">
+      <h2 id="source-title">LaTeX sources and figures</h2>
+      <div>
+        <a href="main-source.zip" download>Manuscript and supplement (ZIP, 15.8 MB)</a>
+        <a href="beta-source.zip" download>Beta and supplement (ZIP, 16.7 MB)</a>
+      </div>
+    </section>
   </main>
 </body>
 </html>
