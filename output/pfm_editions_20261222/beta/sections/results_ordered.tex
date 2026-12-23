@@ -11,11 +11,11 @@
   \caption*{{Crystal structure of Bi$_2$Se$_3$. (a) The outline marks one hexagonal cell within the repeated basal lattice. Each repeat along $c$ contains three quintuple layers (QLs). Van der Waals gaps separate the facing Se planes of adjacent QLs.\cite{Callaert2019} (b) The teal brackets link the bottom QL to the enlarged view of its five planes along $a$. {Sticks join nearest-neighbor Bi (dark blue) and Se (gold) atoms.} Bi$_2$Te$_3$ has the same sequence with Te in place of Se.\cite{Steiner2014}}}
 \end{figure}
 
-For each film we jointly fitted pixel intensities in selected regions of the $5^\circ$, $10^\circ$ and $15^\circ$ images, with one intensity scale per exposure (Figs.~\ref{fig:ordered_bi2se3_test} and~\ref{fig:ordered_bi2te3_test}). We used the same parameters to calculate intensities elsewhere on the detector.
+For each film we jointly fitted the full $5^\circ$, $10^\circ$ and $15^\circ$ detector images using all unmasked pixels and one scale per exposure. Figures~\ref{fig:ordered_bi2se3_test} and~\ref{fig:ordered_bi2te3_test} show profiles from selected bands.
 \par\endgroup
 
 \par\begingroup
-The $r=1$, 3 and 4 features curve across detector rows. To follow each one we map the center of every unmasked pixel back through the film surface (Sec.~\ref{sec:detector_mapping}). The real internal transfer $\mathbf q_{\mathrm{int}}=\mathbf k'_f-\mathbf k'_i$ has a component $q_{\mathrm{int},z}=\mathbf q_{\mathrm{int}}\cdot\hat{\mathbf n}_s$ along the substrate normal. Its height in units of $2\pi/c$ is
+The substrate blocks low-angle scattering (gray in Fig.~\ref{fig:ordered_bi2se3_test}). As incidence increases, this cutoff moves to larger $2\theta$. For the curved $r=1$, 3 and 4 bands we use only pixels above the film horizon. We map their centers back through the surface (Sec.~\ref{sec:detector_mapping}). The real internal transfer $\mathbf q_{\mathrm{int}}=\mathbf k'_f-\mathbf k'_i$ has a component $q_{\mathrm{int},z}=\mathbf q_{\mathrm{int}}\cdot\hat{\mathbf n}_s$ along the substrate normal. Its height in units of $2\pi/c$ is
 \begin{equation}
   {L_{\mathrm{proj}}=\frac{q_{\mathrm{int},z}c}{2\pi}}.
   \label{eq:lproj_detector_mapping}
@@ -36,7 +36,7 @@ For $(00\ell)$ we bin pixel centers within $|\phi_f|\leq10^\circ$ by $2\theta$ i
   {}
   {}
   \captionsetup{font={footnotesize,stretch=1.0},skip=5pt}
-  \caption[Bi2Se3 detector regions and profiles at three incidence angles]{Bi$_2$Se$_3$ at (a) $5^\circ$, (b) $10^\circ$ and (c) $15^\circ$ incidence (5 min each). The axial peak shifts from $(003)$ to $(006)$ to $(009)$. We bin $L_{\mathrm{proj}}$ in steps of 0.1 for $r=1$ and 0.05 for $r=3,4$, retaining 0.1 at the ends, at A and where a half is empty. Axial bins span $0.075^\circ$ in $2\theta$. Dark points give net counts per pixel $\pm$ counting error and orange curves show the ``Simulated fit'' $\pm$ conditional SE. White dashes mark $L_{\mathrm{proj}}=10,16$ and blue dashes mark Bragg positions. A marks an $r=4$ bin.}
+  \caption[Bi2Se3 detector regions and profiles at three incidence angles]{Bi$_2$Se$_3$ at (a) $5^\circ$, (b) $10^\circ$ and (c) $15^\circ$ incidence (5 min each). Gray marks the substrate cutoff. The axial peak shifts from $(003)$ to $(006)$ to $(009)$. We bin $L_{\mathrm{proj}}$ in steps of 0.1 for $r=1$ and 0.05 for $r=3,4$, retaining 0.1 at the ends, at A and where a half is empty. Axial bins span $0.075^\circ$ in $2\theta$. Dark points show net counts per pixel $\pm$ counting error. Orange curves show the ``Simulated fit'' $\pm$ conditional SE. White dashes mark $L_{\mathrm{proj}}=10,16$ and blue dashes mark Bragg positions. A marks an $r=4$ bin.}
   \label{fig:ordered_bi2se3_test}
 \end{figure}
 \endgroup

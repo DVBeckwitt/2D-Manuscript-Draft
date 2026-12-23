@@ -21,7 +21,7 @@ Direct-beam widths at several distances & Beam width and angular divergence\\
 Debye rings of hexagonal boron nitride (hBN) & Beam center, sample-to-detector distance and detector orientation\\
 {Positions of indexed $(00\ell)$ and non-specular reflections at several motor settings} & Sample mounting, beam and sample heights and alignment of the goniometer axes\\
 Arc shapes and intensities away from the specular direction & Widths and relative weights of the mosaic components\\
-Integrated counts for several reflections & One ordered structure per film and one intensity scale per image\\
+Counts in all unmasked pixels across each image & One ordered structure per film and one intensity scale per image\\
 Intensity along each rod & Stacking probabilities, relative populations and, if varied, coherent stack length for the fixed ordered structure\\
 \bottomrule
 \end{tabularx}
@@ -40,7 +40,7 @@ The widths of the non-specular arcs mainly constrain the narrow part of the mosa
 \subsection{Integrated intensities and profile fits}
 \label{subsec:si_detector_derived_objectives}
 
-One exposure scale multiplies the calculated intensities of all the reflections in an image. Their ratios therefore test how well one structure accounts for the different reflections of a film. The profiles in Sec.~\ref{sec:si_ordered_comparisons} give mean counts per pixel. For the integrated intensity of a reflection we sum the counts over its entire selected region.
+For each ordered film we fitted all unmasked pixels in the three images jointly. The three exposures share one set of crystallite population fractions. Each has its own scale, which preserves the intensity ratios between reflections. The profiles in Sec.~\ref{sec:si_ordered_comparisons} give mean counts per pixel. For the integrated intensity of a reflection we sum the counts over its region.
 
 For reflection $i$ in image $e$ we select the pixels whose centers lie in the detector region $\Omega_{ei}$. At column $c_D$ and row $r_D$ we subtract the local background $b_{ei}$ from the measured counts $I_e^{\mathrm{meas}}$. Integrating the calculated count density per unit pixel area $I_{\mathrm{det},e}^{\mathrm{calc}}$ over these same pixels gives the corresponding calculated intensity. The measured and calculated totals are
 \begin{align}
