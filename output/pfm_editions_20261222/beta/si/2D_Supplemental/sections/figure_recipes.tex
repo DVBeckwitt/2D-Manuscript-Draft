@@ -131,23 +131,23 @@ To show the tails we used $\sigma=1.15^\circ$, $\Gamma=3.00^\circ$ and $\rho=0.7
 \Needspace{7\baselineskip}
 \subsection{The \texorpdfstring{$(003)$}{(003)} arc and the radial streaks in Bi\texorpdfstring{$_2$}{2}Se\texorpdfstring{$_3$}{3}}
 \label{subsec:si_measured_transverse_profile}
-We can follow the intensity about $(003)$ in two directions. Along the Debye ring we vary $\phi_f$ at nearly constant $2\theta$ [Fig.~8(b)]. Along the radial streak we vary $2\theta$ near the plane of incidence [Fig.~10(b)].
+We can follow the intensity about $(003)$ in two directions. Along the Debye ring we vary $\phi_f$ at nearly constant $2\theta$ [Fig.~8(b)]. Along the radial streak we vary $2\theta$ near the plane of incidence (Fig.~10).
 
 At $5^\circ$ incidence we selected $9.1^\circ\leq2\theta\leq9.6^\circ$ and $-8^\circ\leq\phi_f\leq6^\circ$ for the arc. We subtracted the recorded dark level of $12.418$ counts per pixel and averaged over the accepted detector area in $0.5^\circ$ bins of $\phi_f$.
 
 As we increase the incidence from $5^\circ$ to $10^\circ$ to $15^\circ$, the most pronounced radial streak shifts from $(003)$ to $(006)$ to $(009)$. We recorded the three five-minute exposures on 1 August 2024. A separate scan of the direct beam and five axial orders placed these peaks at $9.26^\circ$, $18.59^\circ$ and $28.04^\circ$ in $2\theta$.
 
-To see which layer tilts contribute, we resolve $\mathbf Q$ in the plane of incidence [Fig.~10(c)]. We take $Q_\parallel$ along the projection of $\mathbf k_i$ onto the substrate and $Q_z$ along $\hat{\mathbf n}_s$. For $\lambda=1.5418$~\AA\ and $c=28.636$~\AA, we have
+To see which layer tilts contribute, we resolve $\mathbf Q$ in the plane of incidence. We take $Q_\parallel$ along the projection of $\mathbf k_i$ onto the substrate and $Q_z$ along $\hat{\mathbf n}_s$. For $\lambda=1.5418$~\AA\ and $c=28.636$~\AA, we have
 \[
  Q_\parallel=k[\cos(2\theta-\theta_i)-\cos\theta_i],\qquad
  Q_z=k[\sin(2\theta-\theta_i)+\sin\theta_i],\qquad
  G_z=2\pi\ell/c .
 \]
-The Bragg arcs have radii $2\pi\ell/c$. Each Ewald section crosses the untilted rod at $Q_z=2k\sin\theta_i$. We enlarged the horizontal scale by a factor of 2.8.
+The Bragg arcs have radii $2\pi\ell/c$. Each Ewald section crosses the untilted rod at $Q_z=2k\sin\theta_i$.
 
 The layer normal has one direction along a given rod. As we follow the Ewald section, the tilt varies as $|\theta-\theta_i|$. We sample the greatest density of normals at $2\theta=2\theta_i$, closest to $(003)$, $(006)$ and $(009)$ in turn.
 
-The shading in Fig.~10(c) gives $\omega(|\theta-\theta_i|)/\omega(0)$. For this illustration we weighted opposite normals equally in Eq.~\eqref{eq:si_mosaic_orientation_probability} and used $\sigma=1.15^\circ$, $\Gamma=0.30^\circ$ and $\rho=0.21167$ from the earlier single-length $5^\circ$ fit. Section~\ref{subsec:si_joined_profile_fit} gives the separate joint fit for Fig.~13.
+For the earlier relative-density illustration $\omega(|\theta-\theta_i|)/\omega(0)$ we weighted opposite normals equally in Eq.~\eqref{eq:si_mosaic_orientation_probability} and used $\sigma=1.15^\circ$, $\Gamma=0.30^\circ$ and $\rho=0.21167$ from the earlier single-length $5^\circ$ fit. Section~\ref{subsec:si_joined_profile_fit} gives the separate joint fit for Fig.~13.
 
 In the plane of incidence the three strongest wings sample tilts below $0.61^\circ$, where the relative density exceeds $60\%$. The other six sample tilts above $4.39^\circ$, where it falls below $0.23\%$. Including $|\Delta\phi_f|\leq1^\circ$ (Sec.~S3.4) lowers the minimum for the first three to $39.4\%$ and leaves the maximum for the other six unchanged.
 
@@ -181,7 +181,7 @@ At $15^\circ$ the mean contrast within $0.14^\circ$ of $(003)$ changes from $376
 \paragraph{Display of the measured images.}
 We calculated the profiles before smoothing or rescaling the images. In Fig.~8 we retained the detector proportions and used $\operatorname{asinh}(I/10)$ for the overview and $\operatorname{asinh}(I/100)$ for the detail, with limits of 20--800 and 0--90000 counts per pixel, respectively.
 
-For the images in Fig.~10(b) we placed the background bands $7^\circ$--$9^\circ$ from the plane of incidence. For display only, we filled the residual on the low-angle side of $(006)$ at $10^\circ$ using the four-neighbor average of $\operatorname{asinh}(I/7)$ with the measured boundary fixed. At $15^\circ$ we left the residual near $(003)$ unfilled. We then smoothed the images with a Gaussian of standard deviation $0.8$ pixel and used bilinear interpolation. The common $\operatorname{asinh}(I/7)$ scale in Fig.~10 spans $-200$ to $10^5$ counts per pixel. Blue indicates negative values after subtraction. We smoothed the colors with a Gaussian of standard deviation $1/120$ of the image width.
+For Fig.~10 the background bands lie $7^\circ$--$9^\circ$ from the plane of incidence. The measured panels use the display treatment described at the end of the article. The calculated panels show unsmoothed native pixel values on the same $-30$ to $10^5$ counts per pixel scale.
 
 \Needspace{9\baselineskip}
 \subsection{Mosaic weighting of axial scattering in Bi\texorpdfstring{$_2$}{2}Se\texorpdfstring{$_3$}{3}}
@@ -203,18 +203,16 @@ We weight each squared amplitude by the density of normals $D_j=\omega_j^d/(2\pi
 \begin{figure}[!ht]
 \centering
 \includegraphics[width=\linewidth]{figures/bi2se3_fringe_visibility.pdf}
-\caption{Bi$_2$Se$_3$ intensity per pixel area for one ray at $1.54059$~\AA. Averaging over the fitted distribution of coherent thicknesses (bottom) fills the minima seen for 11 repeats (top). Both rows use the same mosaic, exposure scales and $\operatorname{asinh}(I/7)$ scale from 0 to $10^5$. In Fig.~10(a) we also average over the beam and integrate over each pixel.}
+\caption{Bi$_2$Se$_3$ intensity per pixel area for one ray at $1.54059$~\AA. Averaging over the fitted distribution of coherent thicknesses (bottom) fills the minima seen for 11 repeats (top). Both rows use the same mosaic, exposure scales and $\operatorname{asinh}(I/7)$ scale from 0 to $10^5$. In Fig.~10 we also average over the beam and integrate over each pixel.}
 \label{fig:si_fringe_visibility}
 \end{figure}
 
 \paragraph{Comparison with the nine measured regions in Fig.~10.}
-To compare the calculation with Fig.~10(b), we centered each order on its strongest exposure and fitted 32,440 signed pixels before smoothing, excluding the two residual regions. Where the background bands include scattering from the film, subtracting their mean removes some of the signal. Shen et al.\ accounted for this loss in calculating liquid-surface scattering.\cite[SI Sec.~S8]{Shen2024OffSpecular} We used the same bands for the measurement and calculation and the same smoothing and interpolation for display (Sec.~S3.3).
+We centered each order on its strongest exposure and fitted 32,440 signed, unsmoothed pixels outside the two residual regions. Applying the same background bands to measured and calculated counts accounts for film scattering in the bands.\cite[SI Sec.~S8]{Shen2024OffSpecular} We fitted one intensity scale per exposure and minimized the average of the nine regional means of $\sqrt{1+u^2}-1$, where $u$ is the difference of $\operatorname{asinh}(I/7)$ for measured and calculated counts per pixel.
 
-We gave each of the nine regions equal weight and used one scale per exposure. For each pixel we took the difference $u$ between measured and calculated $\operatorname{asinh}(I/7)$, with $I$ in counts per pixel. We minimized the average of the nine regional means of $\sqrt{1+u^2}-1$. For small differences this quantity varies as $u^2/2$. For large differences it grows nearly linearly.
+The mean incidences are $5.368^\circ$, $10.361^\circ$ and $15.358^\circ$, with $c=28.639$~\AA. We average over the Cu doublet ($0.7\%$ fractional FWHM per line), beam position and direction, and each $100~\mu$m pixel. In the earlier fit with termination cut 2 (Sec.~\ref{subsec:si_joined_profile_fit}), 11 coherent repeats gave the smallest discrepancy ($31.5$~nm, $\sigma=1.33^\circ$), $0.12\%$ below that for 10.
 
-For the August exposures we used mean incidence angles of $5.368^\circ$, $10.361^\circ$ and $15.358^\circ$, $c=28.639$~\AA\ and termination cut 2 (Sec.~\ref{subsec:si_joined_profile_fit}). We averaged over the Cu doublet ($0.7\%$ fractional FWHM per line), beam position and direction, and each $100~\mu$m pixel. Of the stacks with 4 to 32 coherent repeats, 11 gave the smallest discrepancy ($31.5$~nm, $\sigma=1.33^\circ$), only $0.12\%$ below that for 10.
-
-Allowing a Gaussian distribution over these integers gave a mean of 8.39 repeats ($24.0$~nm) and a standard deviation of 2.96 repeats ($8.5$~nm). We used the resulting directed mosaic ($\sigma=1.34^\circ$, $\Gamma=0.10^\circ$, Lorentzian fraction 0.295) in both rows of Fig.~\ref{fig:si_fringe_visibility}.
+The earlier Gaussian distribution of repeat counts has mean 8.39 ($24.0$~nm) and SD 2.96 ($8.5$~nm). Figure~\ref{fig:si_fringe_visibility} uses its directed mosaic ($\sigma=1.34^\circ$, $\Gamma=0.10^\circ$, Lorentzian fraction 0.295). For Fig.~10 the refit uses an effective coherent stack boundary at fractional height 0.10. The Gaussian weights over 4--32 integer repeats have center 4.000 (lower bound) and width 7.743 (mean 9.86, SD 4.74). Normalized Gaussian tilt densities of standard deviations $0.663^\circ$, $1.412^\circ$, $2.500^\circ$ have weights 0.42971, 0.49941, 0.06819. The Lorentzian of half-width $2.000^\circ$ has weight 0.00269. The three relative exposure scales are 0.95855, 1.25903 and 2.02950 in the original normalization. The beam, optics and detector mapping remain fixed.
 
 \begin{table}[!htbp]
 \centering
@@ -225,14 +223,15 @@ Allowing a Gaussian distribution over these integers gave a mean of 8.39 repeats
 \toprule
 Incidence & Reflection & Measured & Range after subtraction & Calculated\\
 \midrule
-$5^\circ$  & $(003)$ & 141.2 & 134.3--143.5 & 77.8\\
-$10^\circ$ & $(006)$ & 293.7 & 285.3--295.8 & 188.6\\
-$15^\circ$ & $(009)$ & 10.6 & 10.3--10.8 & 1.8\\
+$5^\circ$  & $(003)$ & 141.2 & 134.3--143.5 & 103.3\\
+$10^\circ$ & $(006)$ & 293.7 & 285.3--295.8 & 291.9\\
+$15^\circ$ & $(009)$ & 10.6 & 10.3--10.8 & 6.9\\
 \bottomrule
 \end{tabular*}
 \end{table}
 
-Averaging over thicknesses fills the minima but improves the fit by only $0.7\%$. We underestimate all three wings (Table~\ref{tab:si_wing_contrast}). This distribution is illustrative. The coherent thickness may differ from the film thickness.\cite{Miller2022Laue}
+\Needspace{5\baselineskip}
+Averaging over thicknesses filled the minima in the earlier model and lowered the discrepancy by $0.7\%$. The joint refit lowers the mean robust loss from 0.1870 to 0.1756. The $(009)$ wing at $15^\circ$ remains underestimated (Table~\ref{tab:si_wing_contrast}). The thickness distribution is illustrative. The coherent thickness may differ from the film thickness.\cite{Miller2022Laue}
 
 \Needspace{13\baselineskip}
 \paragraph{Contributions above $(003)$ in Fig.~13.}
