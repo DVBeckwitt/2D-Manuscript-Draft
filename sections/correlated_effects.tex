@@ -86,14 +86,14 @@ To find which crystallites contribute to a pixel, we trace the ray back into the
 
 For each ray we account for the illuminated volume and the polarization factor for unpolarized X-rays.\cite{Gasser2025Corrections} We also include Fresnel transmission on entry and exit. Both paths contribute to the attenuation,\cite{RobinsonTweet1992} which we average over the film thickness [SI Eq.~(S13)].
 
-\Needspace{0.56\textheight}
-We illustrate a diffraction point A on the $(103)$ Debye ring in Fig.~\ref{fig:ewald_to_detector_mapping}(a). The corresponding ray strikes the detector at the open circle in (b). Tilting the detector moves the same ray's point of incidence nine columns to the right and twelve rows up [Fig.~\ref{fig:ewald_to_detector_mapping}(c)].
+\Needspace{0.45\textheight}
+For the fixed ray at A on the $(103)$ Debye ring [Fig.~\ref{fig:ewald_to_detector_mapping}(a)], tilting the detector shifts the point of incidence nine columns right and twelve rows up [Fig.~\ref{fig:ewald_to_detector_mapping}(b,c)].
 
 \begin{figure}[H]
   \centering
   \captionsetup{font={footnotesize,stretch=1.0}}
   {\includegraphics[width=\linewidth]{figures/geometry/ewald_bragg_to_detector_mapping.pdf}}
-  \caption{(a) We follow one diffracted ray $\mathbf k_f$ at A on the $(103)$ Debye ring (dashed). (b,c) As we tilt the detector about the beam center (triangle), the projected arc shifts and the same ray strikes a different pixel (open circles). {We use one X-ray at $20^\circ$ incidence and a hexagonal lattice with Gaussian mosaic spread $\sigma=3^\circ$ (SI Sec.~S1.4).} We normalize the signal per radian in (a) to its maximum and the $2\times2$ pixel sums in (b,c) to their common maximum.}
+  \caption{(a) A marks the tip of $\mathbf k_f$ on the dashed $(103)$ Debye ring. (b,c) Open circles mark where the same ray strikes the detector before and after a tilt about the beam center (triangle). {We use one X-ray at $20^\circ$ incidence and a hexagonal lattice with Gaussian mosaic spread $\sigma=3^\circ$ (SI Sec.~S1.4).} We scale the signal per radian in (a) to its peak and the $2\times2$ pixel sums in (b,c) to their common peak.}
   \label{fig:ewald_to_detector_mapping}
 \end{figure}
 
