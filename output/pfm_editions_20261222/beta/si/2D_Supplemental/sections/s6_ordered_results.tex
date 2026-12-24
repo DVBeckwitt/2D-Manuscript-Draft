@@ -20,7 +20,9 @@ To locate A on the detector we follow the ray from the sample to the center of e
 
 {The in-plane component $q_{\mathrm{int},R}=(|\mathbf q_{\mathrm{int}}|^2-q_{\mathrm{int},z}^2)^{1/2}$ determines the band.} At A we select $3.28989\leq q_{\mathrm{int},R}<3.71489$~\AA$^{-1}$. A rectangle in $(q_{\mathrm{int},R},L_{\mathrm{proj}})$ follows the curvature of the band on the detector [Fig.~\ref{fig:si_profile_construction}(a,b)]. Equal steps in $L_{\mathrm{proj}}$ can span different arc lengths on the Ewald sphere from one band to the next. Dividing the counts by the area sampled gives the mean per pixel in either band.
 
-For Figs.~14 and 15 we include a whole pixel if its center falls within the region. More generally, a boundary can divide a pixel between two bins [Fig.~\ref{fig:si_profile_construction}(c)].\cite{Ashiotis2015} Half a pixel then contributes half its signal and half its area. Let $s_p$ and $n_p$ be the signal and accepted area of pixel $p$, respectively, with area measured in pixels. The fraction $M_{bp}$ in bin $b$ and the weight $\mu_{\nu b}$ of that bin in interval $\nu$ give the pixel weight $a_{\nu p}$. The mean intensity in the region of interest is\cite{Kieffer2020}
+For the non-specular profiles in Fig.~14 we first select pixels where each band overlaps the detector regions used in the original fit. If an interval in $L_{\mathrm{proj}}$ would otherwise be empty, we use valid pixels from the rest of the band within that interval. In Fig.~15 we use all valid pixels in each selected non-specular band.
+
+We assign each retained pixel in full to the bin containing its center. More generally, a boundary can divide a pixel between two bins [Fig.~\ref{fig:si_profile_construction}(c)].\cite{Ashiotis2015} Half a pixel then contributes half its signal and half its area. Let $s_p$ and $n_p$ be the signal and accepted area of pixel $p$, respectively, with area measured in pixels. The fraction $M_{bp}$ in bin $b$ and the weight $\mu_{\nu b}$ of that bin in interval $\nu$ give the pixel weight $a_{\nu p}$. The mean intensity in the region of interest is\cite{Kieffer2020}
 \begin{equation}
 I_{\nu}^{\mathrm{ROI}}=
 \frac{\sum_p a_{\nu p}s_p}
@@ -29,12 +31,12 @@ I_{\nu}^{\mathrm{ROI}}=
  a_{\nu p}=\sum_b \mu_{\nu b}M_{bp}.
 \label{eq:si_profile_average}
 \end{equation}
-We omit empty bins and use the same weights to propagate the counting uncertainty (Sec.~\ref{subsec:si_uncertainty}).
+We omit any remaining empty bins and propagate counting errors with the same weights (Sec.~\ref{subsec:si_uncertainty}).
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.9\linewidth]{figures/profile_construction_guide.pdf}
-\caption{The dark portion of the teal band gives one profile point. The region curves across the detector in (a) and spans a fixed interval in $L_{\mathrm{proj}}$ in (b). Gray lines mark pixel or bin edges and the dashed line follows the band center. In (c) the same fraction of each pixel contributes to the signal $S_\nu$ and the sampled area $N_\nu$. Their ratio gives the mean counts per pixel. For Figs.~14 and 15 each pixel contributes to the bin containing its center.}
+\caption{The dark portion of the teal band gives one profile point. The region curves across the detector in (a) and spans a fixed interval in $L_{\mathrm{proj}}$ in (b). Gray lines mark pixel or bin edges and the dashed line follows the band center. In (c) the same fraction of each pixel contributes to the signal $S_\nu$ and the sampled area $N_\nu$. Their ratio gives the mean counts per pixel. In Figs.~14 and 15 each retained pixel contributes to the bin containing its center.}
 \label{fig:si_profile_construction}
 \end{figure}
 
@@ -44,7 +46,7 @@ We omit empty bins and use the same weights to propagate the counting uncertaint
 We treat the two sides separately. Columns below the reference column lie on the left ($+$) and the remaining columns on the right ($-$). For each side and reflection family we use the band limits in Table~\ref{tab:si_ordered_profile_regions}. The set $\mathcal P_\nu$ contributing to a calculated interval starting at $L_\nu$ is
 \begin{equation}
 \begin{aligned}
-\mathcal P_\nu=\{p:\;&p\text{ is valid and on the selected side},\\
+\mathcal P_\nu=\{p:\;&p\text{ is retained on the selected side},\\
 &q_{R,\min}\leq q_{\mathrm{int},R}(p)<q_{R,\max},\\
 &L_\nu\leq L_{\mathrm{proj}}(p)<L_\nu+0.2\}.
 \end{aligned}
@@ -144,7 +146,7 @@ For each exposure we fitted the background on a grid centered at column 1453.12 
 
 At $15^\circ$ the exit angle for $(003)$ is $9.26^\circ-15.36^\circ=-6.10^\circ$ in the incidence plane. The calculated intensity there is zero. For the 95 bins below $L=5.08$ we used the measured $5^\circ$ image after background subtraction, with the same shift and a scale of 0.1476 (Sec.~S3.3). Omitting eight reserved pixels and 242 near $(003)$ leaves 6,381 pixels outside the fit. We add the weights of each reused pixel before squaring them to propagate its variance.
 
-The axial bands above the film omit 3, 11 and 3 reserved pixels, 114 and 130 pixels affected by earlier peaks at $10^\circ$ and $15^\circ$, and 150 filled for display in Fig.~10 at $10^\circ$. Of 40 full non-specular bins outside the fit, 35 overlap earlier images and five lie outside the selected windows. These contain 19,334, 102,833 and 17,998 pixels, respectively. Another 30 measured half-bins lack a matching calculation, 19 on the left and 11 on the right.
+The axial bands above the film omit 3, 11 and 3 reserved pixels, 114 and 130 pixels affected by earlier peaks at $10^\circ$ and $15^\circ$, and 150 interpolated for display in Fig.~10 at $10^\circ$. Of 40 full non-specular bins outside the fit, 35 overlap earlier images and five lie outside the selected windows. These contain 19,334, 102,833 and 17,998 pixels, respectively. Another 30 measured half-bins lack a matching calculation, 19 on the left and 11 on the right.
 \par\endgroup
 
 \paragraph{Bi$_2$Te$_3$.}

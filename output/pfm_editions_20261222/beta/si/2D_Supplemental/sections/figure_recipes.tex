@@ -91,7 +91,7 @@ The square root is now $P\sin y$ and cancels the same factor in $du_n$, giving
  \label{eq:si_mosaic_cone_average}
 \end{equation}
 \end{subequations}
-In Fig.~7(e) we measure $\psi_G$ about $\hat{\mathbf u}=\mathbf G'/G$ from the smallest tilt. Since $y$ starts at the largest tilt, $\psi_G=\pi-y$ on this half of the circle.
+This is the average of $\omega(\alpha)/(2\pi)$ over rotations $y$ about $\hat{\mathbf u}=\mathbf G'/G$ in Fig.~7(e) [main-text Eq.~(11)].
 
 For an isotropic powder $\omega=1/2$ gives $A_{hk\ell}=1/(4\pi)$. For $P=0$ all contributing normals have the same tilt $\alpha=\arccos(c_Gu_G)$ and $A_{hk\ell}=\omega(\alpha)/(2\pi)$. In particular, every basal rotation contributes to positive $(00\ell)$ at $\alpha=\alpha_G$.
 \par\endgroup
@@ -107,20 +107,20 @@ Each upper hemisphere in (c) contains half the weight. Where surfaces overlap we
 We chose $\hat{\mathbf u}=(0,-G_R/G,G_z/G)$ on the gold band. With $k/G=2.5$ and $\mathbf k_i/G=\sqrt{(k/G)^2-1/4}\,\hat{\mathbf x}-\hat{\mathbf u}/2$ we have $|\mathbf k_i+\mathbf G'|=k$. The Ewald sphere therefore passes through this point in (d). The outgoing vectors run from $-\mathbf k_i/G$ to the rim of the Debye cone.
 
 \paragraph{Two crystallites contributing at the same tilt.}
-In Fig.~7(e) the two normals at $\alpha=36^\circ$ lie on opposite sides of the plane containing $\hat{\mathbf u}$ and $\hat{\mathbf n}_{\rm sub}$. Each gives a different pair $(\beta(\alpha),\phi(\alpha))$ for this same $\hat{\mathbf u}$. Here $\alpha_G=\widetilde{\alpha}_G=50^\circ$.
+In Fig.~7(e) the two normals at $\alpha=36^\circ$ lie on opposite sides of the plane containing $\hat{\mathbf u}$ and $\hat{\mathbf n}_s$. Each gives a different pair $(\beta(\alpha),\phi(\alpha))$ for this same $\hat{\mathbf u}$. Here $\alpha_G=\widetilde{\alpha}_G=41.82^\circ$.
 
-To distinguish the two crossings in Eq.~\eqref{eq:si_mosaic_ring_average} we use the triple product $Y=(\hat{\mathbf u}\times\hat{\mathbf n}_c)\cdot\hat{\mathbf n}_{\rm sub}=-P\sin\psi_G$. Its magnitude is $|du_G/d\beta|$ in Eq.~\eqref{eq:si_mosaic_tilt_average}. Its sign tells us on which side of the plane the normal lies,
+To distinguish the two crossings in Eq.~\eqref{eq:si_mosaic_ring_average} we use the triple product $Y=(\hat{\mathbf u}\times\hat{\mathbf n}_c)\cdot\hat{\mathbf n}_s$. Its magnitude is $|du_G/d\beta|$ in Eq.~\eqref{eq:si_mosaic_tilt_average}. Its sign distinguishes the two sides of the plane,
 \[
- Y_\pm=\mp\sqrt{(1-c_G^2)(1-u_G^2)-(u_n-c_Gu_G)^2},
+ Y_\pm=\mp P\sin y=\mp\sqrt{(1-c_G^2)(1-u_G^2)-(u_n-c_Gu_G)^2},
 \]
-where the upper sign corresponds to $0<\psi_G<\pi$ for a right-handed rotation about $\hat{\mathbf u}$.
+where the upper sign gives the filled point in Fig.~7(e) and the lower sign gives the open point.
 
-In the basal plane we measure $\Delta\beta$ between the projections of $\hat{\mathbf n}_{\rm sub}$ and $\hat{\mathbf u}$, starting at the top of the ring. In the substrate plane we measure $\Delta\phi$ from the projection of $\hat{\mathbf u}$ to that of $\hat{\mathbf n}_c$. The signed cross product $Y_\pm$ and the dot product of each pair fix the quadrant,
+In the basal plane we measure $\Delta\beta$ between the projections of $\hat{\mathbf n}_s$ and $\hat{\mathbf u}$, starting at the top of the ring. In the substrate plane we measure $\Delta\phi$ from the projection of $\hat{\mathbf u}$ to that of $\hat{\mathbf n}_c$. The signed cross product $Y_\pm$ and the dot product of each pair fix the quadrant,
 \[
  \Delta\beta_\pm(\alpha)=\operatorname{atan2}(Y_\pm,u_G-c_Gu_n),\qquad
  \Delta\phi_\pm(\alpha)=\operatorname{atan2}(Y_\pm,c_G-u_Gu_n).
 \]
-In Fig.~7(e), $\Delta\beta=\Delta\phi=-74.18^\circ$ for the filled normal and $+74.18^\circ$ for the open one. Adding the respective reference angles gives $\beta,\phi$ modulo $2\pi$. The two solutions coincide at $Y=0$ unless a projection vanishes, leaving its azimuth undefined.
+For the filled point $\Delta\beta=\Delta\phi=-68.71^\circ$ and for the open point both offsets are $+68.71^\circ$. Adding the respective reference angles gives $\beta,\phi$ modulo $2\pi$. The two solutions coincide at $Y=0$ unless a projection vanishes, leaving its azimuth undefined.
 
 \Needspace{8\baselineskip}
 \paragraph{Selecting the $(006)$ reflection.}
@@ -181,7 +181,7 @@ At $15^\circ$ the mean contrast within $0.14^\circ$ of $(003)$ changes from $376
 \paragraph{Display of the measured images.}
 We calculated the profiles before smoothing or rescaling the images. In Fig.~8 we retained the detector proportions and used $\operatorname{asinh}(I/10)$ for the overview and $\operatorname{asinh}(I/100)$ for the detail, with limits of 20--800 and 0--90000 counts per pixel, respectively.
 
-For Fig.~10 the background bands lie $7^\circ$--$9^\circ$ from the plane of incidence. The measured panels use the display treatment described at the end of the article. The calculated panels include the detector response (Sec.~S3.4) and use no display smoothing. We show both on the same $-30$ to $10^5$ counts per pixel scale.
+For Fig.~10 we subtracted bands $7^\circ$--$9^\circ$ from the incidence plane. We omitted two regions from the fit because they retained signal from earlier exposures. For display only, we interpolated the 150 pixels near $(006)$ at $10^\circ$ by solving Laplace's equation for $\operatorname{asinh}(I/7)$ with the measured boundary values. For the 242 pixels near $(003)$ at $15^\circ$ we averaged the measured counts 20 columns to either side in the same row. All other pixels retain their unsmoothed values. The calculated images include the detector response (Sec.~S3.4).
 
 \Needspace{9\baselineskip}
 \subsection{Mosaic weighting of axial scattering in Bi\texorpdfstring{$_2$}{2}Se\texorpdfstring{$_3$}{3}}
@@ -195,7 +195,7 @@ For an axial reflection the layer normal lies along $\mathbf Q$ or opposite to i
 \]
 In the plane of incidence, $\Delta\phi_f=0$ and $\alpha=|\theta-\theta_i|$. Reversing the layer normal gives $\pi-\alpha$ and reverses the sign of the internal phase transfer along it. For a stack of $N$ repeats with termination $t$, let $S_{Nt,+}$ and $S_{Nt,-}$ be the corresponding squared amplitudes averaged over atomic displacements [Eqs.~\eqref{eq:si_finite_stack_amplitude} and~\eqref{eq:si_internal_phase_coordinate}]. The repeat length is $c/3$ in Fig.~10 and $c$ in Fig.~\ref{fig:si_fringe_visibility}.
 
-For mosaic component $j$ the density of normals is $D_j=\omega_j^d/(2\pi)$ [Eq.~\eqref{eq:si_directed_normal_components}]. Let $w_{Ntj}$ be the joint probability of stack length, termination and component $j$. Before averaging over the beam and integrating over each pixel, we sum
+Let $D_j$ denote the directed density of normals per steradian for component $j$ and $w_{Ntj}$ the joint weight of stack length, termination and component. For the earlier calculation in Fig.~S2, $D_j=\omega_j^d/(2\pi)$ [Eq.~\eqref{eq:si_directed_normal_components}]. Before averaging over the beam and integrating over each pixel, we sum
 \[
  \sum_{N,t,j}w_{Ntj}\left[S_{Nt,+}D_j(\alpha)+S_{Nt,-}D_j(\pi-\alpha)\right].
 \]
@@ -208,34 +208,34 @@ For mosaic component $j$ the density of normals is $D_j=\omega_j^d/(2\pi)$ [Eq.~
 \end{figure}
 
 \paragraph{Comparison with the nine measured regions in Fig.~10.}
-We centered each order on its strongest exposure. We fitted 32,440 signed, unsmoothed pixel counts outside the two residual regions, with one scale per exposure. We used the same background bands for the data and calculation.\cite[SI Sec.~S8]{Shen2024OffSpecular} We minimized the mean of the nine regional averages of $\sqrt{1+u^2}-1$, where $u$ is the difference in $\operatorname{asinh}(I/7)$ between measured and calculated counts per pixel.
+We used the same background bands for the data and calculation.\cite[SI Sec.~S8]{Shen2024OffSpecular} For 32,440 signed pixel counts we averaged $\sqrt{1+u^2}-1$ within each region, then equally over the nine regions, giving 0.1703. Here $u$ is the difference in $\operatorname{asinh}(I/7)$ between calculation and measurement. We also fitted the individual wing rows, peak height and summed counts of the strongest order at each incidence. Its mean wing contrast set the scale for all three orders (Table~\ref{tab:si_wing_contrast}).
 
-For Fig.~10 we started in the van der Waals gap at $z=c/6$ and ended in a gap after $N$ complete quintuple layers of thickness $c/3$ ($c=28.639$~\AA). We normalized each Gaussian over the integers $12\leq N\leq96$. The four contributing distributions have centers $(12,24,60,82)$, standard deviations $(7,9,14,11)$ in layers and weights $(0.4392,0.1645,0.1517,0.2446)$, respectively. The mean coherent thickness is 40.42 layers (38.58\,nm).
+Each stack begins in the gap at $z=c/6$ and ends after $N$ whole quintuple layers of thickness $c/3$ ($c=28.604$~\AA). We fitted nonnegative weights summing to one for $1\le N\le52$, multiplying each stack intensity directly. The weighted mean is 35.62 layers (33.96\,nm).
 
-The directed Gaussian tilt densities have standard deviations $(0.5,0.8,1.2,1.7,2.1,2.5)^\circ$ and weights $(0.29713,0.26148,0.29455,0.04187,0.07531,0.02966)$. The Lorentzian components with half-widths $0.035^\circ$ and $2^\circ$ have negligible weights. At mean incidences of $5.368^\circ$, $10.361^\circ$ and $15.358^\circ$ the relative scales are 0.72772, 1.32216 and 1.76979.
+All stacks share one spherical Pearson VII density $D(\alpha)\propto[1+A(1-\cos\alpha)]^{-m}$, normalized over the sphere. With $A=(2^{1/m}-1)/[1-\cos(W/2)]$, the fitted full width at half maximum is $W=1.479^\circ$ and $m=2.376$.
 
-The fitted outward shift of the outermost Se plane at each end reached the upper bound of $0.24$~\AA. Within each quintuple layer the two Se--Bi pairs move in opposite directions along $c$ about the central Se plane. We used Gaussian displacements with covariance $(0.03968~\text{\AA})^2\exp(-m/2)$ for layers $m$ repeats apart.
+The fitted outward shifts of both terminal Se planes reached the upper bound of $0.30$~\AA. Within each layer the two Se--Bi pairs move oppositely along $c$ about the central Se plane. Their Gaussian displacement amplitude has covariance $(0.1454~\text{\AA})^2\exp(-s/72.7)$ for layers $s$ repeats apart. The correlation length exceeds the longest stack and is poorly constrained.
 
 \begin{table}[!htbp]
 \centering
 \small
-\caption{Mean contrast in the strongest high-angle wing at each incidence, in counts per pixel. The range gives the measured means as we varied the subtractions in Sec.~\ref{subsec:si_measured_transverse_profile}. The calculation includes beam averaging and pixel integration.}
+\caption{High-angle wing contrast in counts per pixel. Each measured mean sets the exposure scale. The range reflects the subtraction choices in Sec.~\ref{subsec:si_measured_transverse_profile}. The last column gives the mean absolute difference between measured and fitted contrasts across the rows of each wing.}
 \label{tab:si_wing_contrast}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ccrrr@{}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ccrrrr@{}}
 \toprule
-Incidence & Reflection & Measured & Range after subtraction & Calculated\\
+Incidence & Reflection & Measured & Range & Fitted & Row error\\
 \midrule
-$5^\circ$  & $(003)$ & 141.2 & 134.3--143.5 & 76.7\\
-$10^\circ$ & $(006)$ & 293.7 & 285.3--295.8 & 256.2\\
-$15^\circ$ & $(009)$ & 10.6 & 10.3--10.8 & 10.8\\
+$5^\circ$  & $(003)$ & 141.2 & 134.3--143.5 & 141.2 & 3.56\\
+$10^\circ$ & $(006)$ & 293.7 & 285.3--295.8 & 293.7 & 11.07\\
+$15^\circ$ & $(009)$ & 10.6 & 10.3--10.8 & 10.6 & 1.54\\
 \bottomrule
 \end{tabular*}
 \end{table}
 
 \Needspace{5\baselineskip}
-For Fig.~10 we averaged over beam position and direction, the Cu doublet ($0.7\%$ fractional FWHM per line) and each $100~\mu$m pixel. The detector model spreads $1.71\%$ of the signal with a normalized Gaussian ($\sigma=10$ pixels, cutoff $\pm30$ pixels per axis). We lack a separate calibration of this response and the line width.
+We varied the beam widths, divergence, alignment and detector geometry in the fit. For central rays incident at $5.433^\circ$, $10.296^\circ$ and $15.396^\circ$, the relative scales were 0.702, 1.525 and 1.400. For each Cu line we combined fractional widths of $0.70\%$ and $0.35\%$ (FWHM) with weights 0.9342 and 0.0658. After integration over each $100~\mu$m pixel we spread $0.807\%$ of the intensity with a Gaussian ($\sigma=10$ pixels, cutoff $\pm30$ pixels per axis).
 
-For whole layers the displacements and detector response reduced the mean loss from 0.1966 to 0.1765. Only the $(009)$ wing falls within the measured range (Table~\ref{tab:si_wing_contrast}). The fit does not determine the displacements or thickness distribution uniquely.
+We also varied atomic heights, Se occupancies and displacement factors. Several parameters reached their bounds. These data do not uniquely determine the structure or the instrumental response.
 
 Both rows of Fig.~\ref{fig:si_fringe_visibility} use cut 2 (Sec.~\ref{subsec:si_joined_profile_fit}) and the earlier mosaic ($\sigma=1.34^\circ$, $\Gamma=0.10^\circ$, Lorentzian fraction 0.295). The best single thickness, 11 cells (31.5\,nm, $\sigma=1.33^\circ$), gave $0.12\%$ less error than 10. Averaging over cell counts (mean 8.39, SD 2.96) reduced the error by $0.7\%$. The coherent thickness may differ from the film thickness.\cite{Miller2022Laue}
 

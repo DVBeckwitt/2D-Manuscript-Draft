@@ -34,8 +34,13 @@ Viewed from $\mathbf r_{\mathrm{hit}}$, the four edges of the pixel enclose a so
 \par\endgroup
 
 \Needspace{6\baselineskip}
+\begingroup
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{5pt}
 \par\begingroup
-Each $\gamma$ selects a point $\mathbf G'(\gamma)$ whose Bragg-direction density we calculated in the previous section by summing over all contributing crystallites [Eq.~\eqref{eq:bragg_direction_probability}]. Multiplying this density by $|F_{hk\ell}|^2$ gives the intensity per steradian on the Bragg sphere,
+At each point $\mathbf G'(\gamma)$ on the ring, we multiply the Bragg-direction density from Eq.~\eqref{eq:bragg_direction_probability} by $|F_{hk\ell}|^2$ to obtain the structural weight per steradian on the Bragg sphere,
 \begin{equation}
   \frac{dI_{hk\ell}}{d\Omega_G}
   = |F_{hk\ell}|^2\frac{dP_{hk\ell}}{d\Omega_G}
@@ -46,7 +51,13 @@ Each $\gamma$ selects a point $\mathbf G'(\gamma)$ whose Bragg-direction density
 
 \Needspace{6\baselineskip}
 \par\begingroup
-{The Lorentz factor $1/(k^2G)$ and the scale $C$ convert the intensity at $\alpha_G(\gamma)$ to the signal per radian of $\gamma$ (SI Sec.~S1.3),}
+{At fixed incidence, the crystallites span a range of rocking angles about the normal to the scattering plane. The corresponding Lorentz factor is $1/[k^3\sin(2\theta)]$.\cite{Gasser2026Lorentz} Since $\mathbf G'$ makes an angle $\pi/2+\theta$ with $\mathbf k_i$, the tip of $\mathbf G'/G$ traces an arc of length $\cos\theta\,d\gamma$ as $\gamma$ increases by $d\gamma$. With $G=2k\sin\theta$, the Lorentz factor per radian of $\gamma$ is
+\[
+  \frac{\cos\theta}{k^3\sin(2\theta)}
+  =\frac{1}{2k^3\sin\theta}
+  =\frac{1}{k^2G}.
+\]
+Multiplying Eq.~\eqref{eq:bragg_sphere_intensity_main} by this factor and the scale $C$ gives the signal per radian of $\gamma$ (SI Sec.~S1.3),}
 \begin{equation}
   \frac{dI_{\rm arc}}{d\gamma}
     = \frac{C}{k^2G}
@@ -80,7 +91,8 @@ Integrating Eq.~\eqref{eq:selected_arc_intensity_main} from $\gamma_-$ to $\gamm
  \frac{|\hat{\mathbf n}_{\rm det}\cdot\hat{\mathbf r}|}{r^2}\,dx'\,dz' .
  \label{eq:pixel_mean_signal_per_solid_angle}
 \end{equation}
-Here $r$ is the distance from $\mathbf r_{\mathrm{hit}}$ to the detector element $dx'\,dz'$ along $\hat{\mathbf r}$.
+Here $r$ is the distance from $\mathbf r_{\mathrm{hit}}$ to the detector element $dx'\,dz'$ along $\hat{\mathbf r}$.\par
+\endgroup
 
 To find which crystallites contribute to a pixel, we trace the ray back into the film. Refraction changes only the component of the wavevector normal to the surface. At a Bragg point the real phase vectors inside the film give $\mathbf q_{\mathrm{int}}=\mathbf k'_f-\mathbf k'_i=\mathbf G'$. Taking $|\mathbf k'_f|=|\mathbf k'_i|$ gives us an Ewald sphere, an approximation in an absorbing film (SI Sec.~S4).
 
@@ -130,7 +142,7 @@ We assume that the reflecting interfaces follow the crystallite layers. Since th
 \endgroup
 
 \par\begingroup
-In Fig.~\ref{fig:reflectivity_profile} we allow rays to leave each local interface, neglecting shadowing and further propagation through the film or substrate (SI Sec.~S4.2).
+{Reversing a finite stack can change which layer is exposed at the surface. In Fig.~\ref{fig:reflectivity_profile} we therefore treat $+\hat{\mathbf n}_c$ and $-\hat{\mathbf n}_c$ separately.} We allow rays to leave each local interface, neglecting shadowing and further propagation through the film or substrate (SI Sec.~S4.2).
 
 At low angles we calculate the reflectivity $R_{\mathrm P}$ by Parratt recursion,\cite{Parratt1954} including absorption and N\'evot--Croce roughness factors at both interfaces.\cite{NevotCroce1980} At higher angles we use the kinematic diffraction from the finite stack, $R_{\mathrm{kin}}$.
 
